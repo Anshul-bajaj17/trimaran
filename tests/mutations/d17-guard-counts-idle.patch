@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -768,7 +768,7 @@
+     unsigned open_requests = 0;
+     unsigned ctl_out = 0;
+ 
+-    if (!g.serving || rq != NULL) {
++    if (!g.serving || (rq != NULL && g.deadline_ms == 0)) { /* DEFECT: open intake does not reset the clock */
+         closed_since = 0;
+         overdue_since = 0;
+         return 0;

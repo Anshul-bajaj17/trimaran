@@ -1,0 +1,11 @@
+--- a/demo/counter/counter_svc.c
++++ b/demo/counter/counter_svc.c
+@@ -501,7 +501,7 @@
+ 
+     /* Not root, and no ability but the one our code keeps for its name (include/tmr/privilege.h). Before anything else is done. */
+ 
+-    if (tmr_service_not_root("counter_svc") != 0) {
++    if (0 && tmr_service_not_root("counter_svc") != 0) { /* DEFECT: the service gives nothing up */
+ 
+         return 1;
+ 

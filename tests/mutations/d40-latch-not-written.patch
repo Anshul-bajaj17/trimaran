@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -501,7 +501,7 @@
+     }
+     k.rec.phase = TK_SAFE_STOP;
+     snprintf(k.rec.reason, sizeof k.rec.reason, "%s", reason);
+-    written();
++    (void)pthread_mutex_unlock(&k.mtx);
+     tmr_warn("keep: safe_stop latched reason=%s", reason);
+ }
+ 

@@ -1,0 +1,11 @@
+--- a/src/libreplica/tmr_replica.c
++++ b/src/libreplica/tmr_replica.c
+@@ -77,7 +77,7 @@
+      * any_sender opens the service's own requests to everybody; a control message is taken from
+      * the parent only, whatever any_sender says.
+      */
+-    if (ctl || !ops->any_sender) {
++    if (!ops->any_sender) {
+         int who = from_whom(rcvid);
+ 
+         /* A reader may ask for the state and for its digest. It may change nothing and ask for nothing else. */

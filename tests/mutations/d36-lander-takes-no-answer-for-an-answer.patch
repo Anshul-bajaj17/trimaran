@@ -1,0 +1,11 @@
+--- a/demo/lander/lander_sim.c
++++ b/demo/lander/lander_sim.c
+@@ -396,7 +396,7 @@
+             printf("lander_sim: %s tick=%u guidance answers again, after %u ticks without an answer; flying by "
+                    "guidance\n", service, (unsigned)req.tick, (unsigned)(req.tick - client.backup_since));
+         }
+-        throttle = client_throttle(&client, req.tick, answered, rep.throttle, req.alt_mm, req.vel_mmps);
++        throttle = client_throttle(&client, req.tick, 1 /* DEFECT: no fallback */, rep.throttle, req.alt_mm, req.vel_mmps);
+         down = lander_step(&l, throttle);
+         hash = lander_hash(hash, &l, throttle);
+ 

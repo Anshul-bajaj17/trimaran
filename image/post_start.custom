@@ -1,0 +1,15 @@
+# Trimaran: the boot check (image/boot_check.sh in the repository; PLAN.md section 8).
+# Starts the proxy with three replicas, kills one under load, checks the result, and stops them again.
+# Its verdict is printed on the console; the log is /tmp/tmr/boot_check.log.
+# The security policy (image/tmr.secpol), when scripts/image.sh put one into the image: in force from here
+# on, for every boot. The boot check then requires the proxy and its replicas to have the policy's types.
+if [ -f /proc/boot/secpol.bin ]; then
+    if secpolpush; then
+        echo "Trimaran: the security policy is in force (/proc/boot/secpol.bin)"
+    else
+        echo "Trimaran: THE SECURITY POLICY WAS NOT LOADED (secpolpush failed)"
+    fi
+fi
+if [ -f /tmp/tmr/boot_check.sh ]; then
+    sh /tmp/tmr/boot_check.sh boot
+fi

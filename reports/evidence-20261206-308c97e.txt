@@ -1,0 +1,357 @@
+Evidence that the project builds for and runs on QNX 8.0, 2026-12-06 17:39:08 UTC
+== 1. the build ==
+commit: 308c97e
+QNX_HOST=qnx800/host/linux/x86_64  QNX_TARGET=qnx800/target/qnx   (relative to the home directory)
+-- qcc -V (the targets this SDP builds for) --
+cc: targets available in /home/anshul/qnx800/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntox86_64_gpp
+	12.2.0,gcc_ntoaarch64le
+-- the compiler behind qcc -Vgcc_ntox86_64 --
+ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0
+-- the proxy as built: build/x86_64/tmr_proxy --
+ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=b6eba63e0ffae234262cd6505c53f63b, with debug_info, not stripped
+      [Requesting program interpreter: /usr/lib/ldqnx-64.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libslog2.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsecpol.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+-- programs built for the target --
+counter_client counter_svc counter_svc_v_answer counter_svc_v_state ctl_client dash dose_svc edge_client faultctl guidance_svc lander_sim policy_probe prio_check pump_dash pump_sim pumpctl restarter tmr_proxy 
+== 2 and 3. the target, and a protected group on it ==
+== system ==
+QNX tmr-qemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:847MB/1023MB BootTime:Dec 06 17:38:55 UTC 2026
+Processes: 25, Threads: 146
+Processor1: 721582 Intel 686 F6M186S2 3242MHz FPU 
+Processor2: 721582 Intel 686 F6M186S2 3242MHz FPU 
+Processor3: 721582 Intel 686 F6M186S2 3242MHz FPU 
+Processor4: 721582 Intel 686 F6M186S2 3242MHz FPU 
+-- programs on the target: /tmp/tmr --
+Trimaran commit 308c97e, image built 2026-12-06 17:27 UTC
+-- the image's boot check at the last boot that ran it (boot_check.log) --
+== boot check: Trimaran commit 308c97e, image built 2026-12-06 17:27 UTC ==
+counter_client: requests=2000 correct=2000 wrong=0 errors=0
+BOOT PASS
+checks: 17 ok, 0 failed
+== a protected group: tmr_proxy -s 100 counter ./counter_svc ==
+-- names (name_attach): /dev/name/local --
+counter
+counter.r0.g1
+counter.r1.g1
+counter.r2.g1
+-- the resource manager's files: /dev/tmr/counter --
+total 0
+--w-------  1 root root 0 2026-12-06 17:39 ctl
+-r--r--r--  1 990  990  0 2026-12-06 17:39 status
+-- processes and threads, idle --
+pid tid ppid name thread prio state blocked-on:
+ 2797593   1 2666518 tmr_proxy          voter                 50r RECEIVE        1                           
+ 2797593   2 2666518 tmr_proxy          status                10r RECEIVE        2                           
+ 2797593   3 2666518 tmr_proxy          worker0               10r CONDVAR        (0x2ef1bca37c)              
+ 2797593   4 2666518 tmr_proxy          worker1               10r CONDVAR        (0x2ef1bca5d4)              
+ 2797593   5 2666518 tmr_proxy          worker2               10r CONDVAR        (0x2ef1bca82c)              
+ 2805787   1 2797593 counter_svc        1                     10r RECEIVE        1                           
+ 2805788   1 2797593 counter_svc        1                     10r RECEIVE        1                           
+ 2805789   1 2797593 counter_svc        1                     10r RECEIVE        1                           
+-- cat /dev/tmr/counter/status --
+group=counter
+mode=TRIPLEX
+restart=resync
+state_contract=yes
+deadline_ms=100
+start_ms=2000
+resync_ms=1000
+scrub_every=100
+restart_budget=5
+supervisor_prio=50
+replica_prio=5
+sequenced=0
+received=0
+voted=0
+no_majority=0
+refused=0
+rejected=0
+faults_detected=0
+faults_masked=0
+detect_crash=0
+detect_timeout=0
+detect_mismatch=0
+suspects=0
+pulses_dropped=0
+unblock_ignored=0
+starts=3
+restarts=0
+starts_failed=0
+replicas_failed=0
+resyncs_started=0
+resyncs_completed=0
+resyncs_aborted=0
+snapshot_mismatch=0
+detect_scrub=0
+scrubs_started=0
+scrubs_completed=0
+scrubs_aborted=0
+scrub_mismatch=0
+ctl_accepted=0
+ctl_refused=0
+operator_restarts=0
+group_resets=0
+reset_in_progress=0
+resync_step=idle
+resync_slot=-1
+replica.0.state=HEALTHY
+replica.0.gen=1
+replica.0.pid=2805787
+replica.0.name=counter.r0.g1
+replica.0.starts=1
+replica.0.attempts=1
+replica.0.agreed=0
+replica.1.state=HEALTHY
+replica.1.gen=1
+replica.1.pid=2805788
+replica.1.name=counter.r1.g1
+replica.1.starts=1
+replica.1.attempts=1
+replica.1.agreed=0
+replica.2.state=HEALTHY
+replica.2.gen=1
+replica.2.pid=2805789
+replica.2.name=counter.r2.g1
+replica.2.starts=1
+replica.2.attempts=1
+replica.2.agreed=0
+== a client at priority 12; the replica in slot 2 is killed while it runs ==
+-- processes and threads, with the client's request in flight or between two --
+pid tid ppid name thread prio state blocked-on:
+ 2797593   1 2666518 tmr_proxy          voter                 12r RECEIVE        1                           
+ 2797593   2 2666518 tmr_proxy          status                10r RECEIVE        2                           
+ 2797593   3 2666518 tmr_proxy          worker0               12r CONDVAR        (0x2ef1bca37c)              
+ 2797593   4 2666518 tmr_proxy          worker1               12r CONDVAR        (0x2ef1bca5d4)              
+ 2797593   5 2666518 tmr_proxy          worker2               12r CONDVAR        (0x2ef1bca82c)              
+ 2805787   1 2797593 counter_svc        1                     12r RECEIVE        1                           
+ 2805788   1 2797593 counter_svc        1                     12r RECEIVE        1                           
+ 2805789   1 2797593 counter_svc        1                     12r RECEIVE        1                           
+ 2883610   1 2666518 counter_client     1                     12r NANOSLEEP                                  
+-- sent SIGKILL to pid 2805789 (slot 2); the client's last line then: 'progress 500' --
+counter_client: unknown op answered with Invalid argument: ok
+counter_client: acked_sum=96950 first_total=0 last_total=96950 interleaved=0
+counter_client: requests=2000 correct=2000 wrong=0 errors=0
+PASS
+  ok:   client: requests=2000 correct=2000 wrong=0 errors=0
+  ok:   status device: slot 2 is HEALTHY gen=2 name=counter.r2.g2
+  ok:   status device: faults_masked=1
+  ok:   status device: resyncs_completed=1
+== the operator's file: echo 'restart 0' >/dev/tmr/counter/ctl ==
+  ok:   status device: slot 0 is HEALTHY gen=2 name=counter.r0.g2
+  ok:   status device: ctl_accepted=1
+  ok:   status device: faults_detected=1
+-- processes and threads afterwards --
+pid tid ppid name thread prio state blocked-on:
+ 2797593   1 2666518 tmr_proxy          voter                 50r RECEIVE        1                           
+ 2797593   2 2666518 tmr_proxy          status                10r RECEIVE        2                           
+ 2797593   3 2666518 tmr_proxy          worker0               12r CONDVAR        (0x2ef1bca37c)              
+ 2797593   4 2666518 tmr_proxy          worker1               12r CONDVAR        (0x2ef1bca5d4)              
+ 2797593   5 2666518 tmr_proxy          worker2               12r CONDVAR        (0x2ef1bca82c)              
+ 2805788   1 2797593 counter_svc        1                     50r RECEIVE        1                           
+ 3117086   1 2797593 counter_svc        1                     50r RECEIVE        1                           
+ 3391514   1 2797593 counter_svc        1                     50r RECEIVE        1                           
+-- cat /dev/tmr/counter/status --
+group=counter
+mode=TRIPLEX
+restart=resync
+state_contract=yes
+deadline_ms=100
+start_ms=2000
+resync_ms=1000
+scrub_every=100
+restart_budget=5
+supervisor_prio=50
+replica_prio=5
+sequenced=2002
+received=2002
+voted=2002
+no_majority=0
+refused=0
+rejected=0
+faults_detected=1
+faults_masked=1
+detect_crash=1
+detect_timeout=0
+detect_mismatch=0
+suspects=0
+pulses_dropped=0
+unblock_ignored=0
+starts=5
+restarts=2
+starts_failed=0
+replicas_failed=0
+resyncs_started=2
+resyncs_completed=2
+resyncs_aborted=0
+snapshot_mismatch=0
+detect_scrub=0
+scrubs_started=19
+scrubs_completed=19
+scrubs_aborted=0
+scrub_mismatch=0
+ctl_accepted=1
+ctl_refused=0
+operator_restarts=1
+group_resets=0
+reset_in_progress=0
+resync_step=idle
+resync_slot=-1
+replica.0.state=HEALTHY
+replica.0.gen=2
+replica.0.pid=3391514
+replica.0.name=counter.r0.g2
+replica.0.starts=2
+replica.0.attempts=1
+replica.0.agreed=2002
+replica.1.state=HEALTHY
+replica.1.gen=1
+replica.1.pid=2805788
+replica.1.name=counter.r1.g1
+replica.1.starts=1
+replica.1.attempts=0
+replica.1.agreed=2002
+replica.2.state=HEALTHY
+replica.2.gen=2
+replica.2.pid=3117086
+replica.2.name=counter.r2.g2
+replica.2.starts=2
+replica.2.attempts=0
+replica.2.agreed=1989
+  ok:   totals equal what the clients had acknowledged, 96950 (group=96950 slot0=96950 slot1=96950 slot2=96950)
+== slog2info -b tmr_proxy, the lines of this proxy (pid 2797593) ==
+Dec 06 17:39:09.494              tmr_proxy.2797593               events*     0  not root: uid=990 gid=990 abilities=pathspace public_channel spawn, and the policy's settypeid and channel_connect
+Dec 06 17:39:09.494              tmr_proxy.2797593               events      0  security policy: in force; this process has its type from it (tmr_proxy_t), and what it starts has the replicas' (tmr_replica_t)
+Dec 06 17:39:09.495              tmr_proxy.2797593               events      0  status device: /dev/tmr/counter/status
+Dec 06 17:39:09.495              tmr_proxy.2797593               events      0  starting: slot=0 gen=1 name=counter.r0.g1 attempt=1 of 5 state=RESTARTING
+Dec 06 17:39:09.495              tmr_proxy.2797593               events      0  starting: slot=1 gen=1 name=counter.r1.g1 attempt=1 of 5 state=RESTARTING
+Dec 06 17:39:09.495              tmr_proxy.2797593               events      0  starting: slot=2 gen=1 name=counter.r2.g1 attempt=1 of 5 state=RESTARTING
+Dec 06 17:39:09.510              tmr_proxy.2797593               events      0  replica slot=2 gen=1 pid=2805789 name=counter.r2.g1 state=HEALTHY
+Dec 06 17:39:09.510              tmr_proxy.2797593               events      0  replica slot=1 gen=1 pid=2805788 name=counter.r1.g1 state=HEALTHY
+Dec 06 17:39:09.510              tmr_proxy.2797593               events      0  replica slot=0 gen=1 pid=2805787 name=counter.r0.g1 state=HEALTHY
+Dec 06 17:39:09.510              tmr_proxy.2797593               events      0  state contract: all three replicas answered PING; a replica that is taken out is restarted and given the state of the other two
+Dec 06 17:39:09.510              tmr_proxy.2797593               events      0  serving name=counter mode=TRIPLEX deadline_ms=100 restart=resync state_contract=yes resync_ms=1000 restart_budget=5 start_ms=2000 supervisor_prio=50 replica_prio=5 scrub_every=100
+Dec 06 17:39:10.309              tmr_proxy.2797593               events      1  fault: slot=2 gen=1 pid=2805789 kind=send_error(Bad file descriptor) seq=562 state=FAULTY masked=yes mode=DUPLEX
+Dec 06 17:39:10.309              tmr_proxy.2797593               events      0  replica slot=2 pid=2805789 ended by signal 9
+Dec 06 17:39:10.309              tmr_proxy.2797593               events      0  replica slot=2 gen=1 pid=2805789 name=counter.r2.g1 state=DOWN
+Dec 06 17:39:10.309              tmr_proxy.2797593               events      0  starting: slot=2 gen=2 name=counter.r2.g2 attempt=1 of 5 state=RESTARTING
+Dec 06 17:39:10.321              tmr_proxy.2797593               events      0  replica slot=2 gen=2 pid=3117086 name=counter.r2.g2 state=RESYNCING
+Dec 06 17:39:10.321              tmr_proxy.2797593               events      0  resync: slot=2 gen=2 step=drain intake closed
+Dec 06 17:39:10.321              tmr_proxy.2797593               events      0  resync: slot=2 gen=2 step=snapshot from slots 0 and 1
+Dec 06 17:39:10.321              tmr_proxy.2797593               events      0  resync: slot=2 gen=2 step=install bytes=8 digest=8aa2f8b644d40141 from slot=0 bytes=8 digest=8aa2f8b644d40141 and slot=1 bytes=8 digest=8aa2f8b644d40141
+Dec 06 17:39:10.321              tmr_proxy.2797593               events      0  resync: slot=2 gen=2 step=verify
+Dec 06 17:39:10.322              tmr_proxy.2797593               events      0  replica slot=2 gen=2 pid=3117086 name=counter.r2.g2 state=HEALTHY
+Dec 06 17:39:10.322              tmr_proxy.2797593               events      0  resync completed: slot=2 gen=2 bytes=8 digest=8aa2f8b644d40141 state=HEALTHY mode=TRIPLEX
+Dec 06 17:39:12.026              tmr_proxy.2797593               events      0  operator: restart slot=0 accepted
+Dec 06 17:39:12.026              tmr_proxy.2797593               events      0  operator: slot=0 gen=1 pid=2805787 taken out to be replaced state=FAULTY mode=DUPLEX
+Dec 06 17:39:12.026              tmr_proxy.2797593               events      0  replica slot=0 pid=2805787 ended by signal 9
+Dec 06 17:39:12.026              tmr_proxy.2797593               events      0  replica slot=0 gen=1 pid=2805787 name=counter.r0.g1 state=DOWN
+Dec 06 17:39:12.026              tmr_proxy.2797593               events      0  starting: slot=0 gen=2 name=counter.r0.g2 attempt=1 of 5 state=RESTARTING
+Dec 06 17:39:12.038              tmr_proxy.2797593               events      0  replica slot=0 gen=2 pid=3391514 name=counter.r0.g2 state=RESYNCING
+Dec 06 17:39:12.038              tmr_proxy.2797593               events      0  resync: slot=0 gen=2 step=drain intake closed
+Dec 06 17:39:12.038              tmr_proxy.2797593               events      0  resync: slot=0 gen=2 step=snapshot from slots 1 and 2
+Dec 06 17:39:12.038              tmr_proxy.2797593               events      0  resync: slot=0 gen=2 step=install bytes=8 digest=26dc7bfee4c62ee8 from slot=1 bytes=8 digest=26dc7bfee4c62ee8 and slot=2 bytes=8 digest=26dc7bfee4c62ee8
+Dec 06 17:39:12.038              tmr_proxy.2797593               events      0  resync: slot=0 gen=2 step=verify
+Dec 06 17:39:12.038              tmr_proxy.2797593               events      0  replica slot=0 gen=2 pid=3391514 name=counter.r0.g2 state=HEALTHY
+Dec 06 17:39:12.038              tmr_proxy.2797593               events      0  resync completed: slot=0 gen=2 bytes=8 digest=26dc7bfee4c62ee8 state=HEALTHY mode=TRIPLEX
+  ok:   slog2 holds the fault as an event of this proxy
+  ok:   slog2 holds the operator's command
+== the proxy's log from the moment it served ==
+tmr_proxy: fault: slot=2 gen=1 pid=2805789 kind=send_error(Bad file descriptor) seq=562 state=FAULTY masked=yes mode=DUPLEX
+tmr_proxy: replica slot=2 pid=2805789 ended by signal 9
+tmr_proxy: replica slot=2 gen=1 pid=2805789 name=counter.r2.g1 state=DOWN
+tmr_proxy: starting: slot=2 gen=2 name=counter.r2.g2 attempt=1 of 5 state=RESTARTING
+tmr_proxy: replica slot=2 gen=2 pid=3117086 name=counter.r2.g2 state=RESYNCING
+tmr_proxy: resync: slot=2 gen=2 step=drain intake closed
+tmr_proxy: resync: slot=2 gen=2 step=snapshot from slots 0 and 1
+tmr_proxy: resync: slot=2 gen=2 step=install bytes=8 digest=8aa2f8b644d40141 from slot=0 bytes=8 digest=8aa2f8b644d40141 and slot=1 bytes=8 digest=8aa2f8b644d40141
+tmr_proxy: resync: slot=2 gen=2 step=verify
+tmr_proxy: replica slot=2 gen=2 pid=3117086 name=counter.r2.g2 state=HEALTHY
+tmr_proxy: resync completed: slot=2 gen=2 bytes=8 digest=8aa2f8b644d40141 state=HEALTHY mode=TRIPLEX
+tmr_proxy: operator: restart slot=0 accepted
+tmr_proxy: operator: slot=0 gen=1 pid=2805787 taken out to be replaced state=FAULTY mode=DUPLEX
+tmr_proxy: replica slot=0 pid=2805787 ended by signal 9
+tmr_proxy: replica slot=0 gen=1 pid=2805787 name=counter.r0.g1 state=DOWN
+tmr_proxy: starting: slot=0 gen=2 name=counter.r0.g2 attempt=1 of 5 state=RESTARTING
+tmr_proxy: replica slot=0 gen=2 pid=3391514 name=counter.r0.g2 state=RESYNCING
+tmr_proxy: resync: slot=0 gen=2 step=drain intake closed
+tmr_proxy: resync: slot=0 gen=2 step=snapshot from slots 1 and 2
+tmr_proxy: resync: slot=0 gen=2 step=install bytes=8 digest=26dc7bfee4c62ee8 from slot=1 bytes=8 digest=26dc7bfee4c62ee8 and slot=2 bytes=8 digest=26dc7bfee4c62ee8
+tmr_proxy: resync: slot=0 gen=2 step=verify
+tmr_proxy: replica slot=0 gen=2 pid=3391514 name=counter.r0.g2 state=HEALTHY
+tmr_proxy: resync completed: slot=0 gen=2 bytes=8 digest=26dc7bfee4c62ee8 state=HEALTHY mode=TRIPLEX
+counter_svc: counter.r0.g2 holds total=96950
+counter_svc: counter.r1.g1 holds total=96950
+counter_svc: counter.r2.g2 holds total=96950
+tmr_proxy: replica slot=0 gen=2 pid=3391514 name=counter.r0.g2 state=HEALTHY
+tmr_proxy: replica slot=1 gen=1 pid=2805788 name=counter.r1.g1 state=HEALTHY
+tmr_proxy: replica slot=2 gen=2 pid=3117086 name=counter.r2.g2 state=HEALTHY
+tmr_proxy: stats group=counter mode=TRIPLEX received=2003 voted=2003 no_majority=0 refused=0 rejected=0 faults_detected=1 faults_masked=1 pulses_dropped=0 unblock_ignored=0 detect_crash=1 detect_timeout=0 detect_mismatch=0 suspects=0 starts=5 restarts=2 starts_failed=0 replicas_failed=0 resyncs_started=2 resyncs_completed=2 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=19 scrubs_completed=19 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=1 ctl_refused=0 operator_restarts=1 group_resets=0
+  ok:   proxy exit status 0
+  ok:   proxy: no_majority=0
+  ok:   proxy: refused=0
+EVIDENCE PASS
+exit status on target: 0
+== 4. the scenario suite, S1 to S41 ==
+transcript: reports/target-tests-20261206-308c97e-evidence.txt
+Scenario tests on the target, 2026-12-06 17:39:14 UTC
+== build ==
+ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0
+commit: 308c97e
+== summary ==
+  PASS  s01_no_faults
+  PASS  s02_kill_one
+  PASS  s02m_kill_mid_request
+  PASS  s03_freeze
+  PASS  s04_corrupt_reply
+  PASS  s05_state_bit_flip
+  PASS  s06_fault_during_resync
+  PASS  s07_two_faults
+  PASS  s08_priority
+  PASS  s09_client_edges
+  PASS  s10_multi_priority
+  PASS  s11_restart_budget
+  PASS  s12_faults_under_load
+  PASS  s13_status_device
+  PASS  s14_resync_step_faults
+  PASS  s15_requests_during_resync
+  PASS  s16_no_state_contract
+  PASS  s17_state_contract
+  PASS  s18_random_faults
+  PASS  s19_replica_direct_access
+  PASS  s20_stop_in_flight
+  PASS  s21_guard_quiet
+  PASS  s22_lander_scenes
+  PASS  s23_state_scrub
+  PASS  s24_operator_ctl
+  PASS  s25_pump_scenes
+  PASS  s26_demo_screens
+  PASS  s27_not_root
+  PASS  s28_policy
+  PASS  s29_proxy_killed
+  PASS  s30_takeover
+  PASS  s31_takeover_faults
+  PASS  s32_takeover_access
+  PASS  s33_random_proxy_kills
+  PASS  s34_deadline_without_k
+  PASS  s35_long_names
+  PASS  s36_ping_magic
+  PASS  s37_guard_limit
+  PASS  s38_resync_default
+  PASS  s39_priority_bound
+  PASS  s40_takeover_stops_old
+  PASS  s41_scrub_duplex
+ALL PASS
+exit status on target: 0
+== result: PASS ==
+checks in that transcript: 4437 ok, 0 failed
+exit status of the suite: 0
+== result: PASS ==

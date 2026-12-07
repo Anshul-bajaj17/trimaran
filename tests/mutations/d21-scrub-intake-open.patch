@@ -1,0 +1,12 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -169,6 +169,9 @@
+ 
+ bool resync_busy(void)
+ {
++    if (resync_scrubbing()) {
++        return false; /* DEFECT: requests are taken during a scrub */
++    }
+     return rs.step != RESYNC_IDLE || ctl_outstanding();
+ }
+ 

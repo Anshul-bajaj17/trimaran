@@ -1,0 +1,12 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -759,9 +759,6 @@
+         begin_safe_stop();
+         return;
+     case TK_START_READ:
+-        (void)pthread_mutex_lock(&k.mtx);
+-        k.rec.starts++;
+-        written();
+         tmr_log("keep: start=read");
+         if (!read_and_decide()) {
+             begin_safe_stop();

@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -324,7 +324,7 @@
+         (void)fcntl(coid, F_SETFD, FD_CLOEXEC);
+         int got = ConnectServerInfo(0, coid, &info);
+ 
+-        if (got != coid || info.pid != l->who->pid) {
++        if (got != coid) {
+             kind = "other_pid";
+             other = got == coid ? info.pid : 0; /* our code reads info only when got is the coid it asked about */
+         } else {

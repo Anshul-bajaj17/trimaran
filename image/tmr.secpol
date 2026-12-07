@@ -1,0 +1,70 @@
+# The QNX security policy of Trimaran (PLAN.md 6.14; README, "With a security policy").
+#
+# scripts/image.sh compiles this file with secpolcompile, puts it into the image as /proc/boot/secpol.bin
+# and has the image run secpolpush with it at every boot, before the boot check.
+#
+# It names two kinds of process and says nothing about any other:
+#
+#   tmr_proxy_t    tmr_proxy. The proxy takes this type itself when it starts (secpol_transition_type()
+#                  with the name "tmr_proxy"), or is given it by a launcher (on -T tmr_proxy_t).
+#   tmr_replica_t  whatever a process of type tmr_proxy_t spawns: the replicas, whether or not the service
+#                  links libtmr_replica. No code and no option gives it; the policy does.
+#
+# This file names no other process of the image, whose type is "default", and asks for no limit on it:
+# this is not a policy for the whole system.
+
+type default;
+# What the rest of the system attaches and links is not this policy's business.
+allow_attach default /...;
+allow_link default /...;
+
+type tmr_proxy_t;
+type tmr_replica_t;
+
+# The proxy's way into its type from a process without one. It takes it as root, before it gives up root.
+derive_type default tmr_proxy tmr_proxy_t;
+# A process the proxy spawns is a replica.
+default_spawn_type tmr_proxy_t tmr_replica_t;
+
+# "A replica answers only its proxy": of all types only tmr_proxy_t may connect to a channel of type
+# tmr_replica_t (test S28).
+allow tmr_proxy_t tmr_replica_t:channel connect;
+
+# The proxy's two attachments, and nowhere else: its status and ctl files, and names (its own, which
+# clients open). Both channels are given the type "default", so that this policy places no limit on which
+# client connects to them.
+allow_attach tmr_proxy_t /dev/tmr/... default;
+allow_attach tmr_proxy_t /dev/name/local/... default;
+# A replica attaches its name and nothing else; the connect rule above is written for its type, tmr_replica_t.
+allow_attach tmr_replica_t /dev/name/local/...;
+
+# The proxy may give what it spawns the replicas' type, and no other.
+allow tmr_proxy_t self:ability {
+    nonroot
+    settypeid:tmr_replica_t
+};
+# Started as root, the proxy takes a user that is not root (-u), and then denies itself both for good.
+allow tmr_proxy_t self:ability {
+    unlock
+    setuid:1-
+    setgid
+};
+# PATHSPACE and the abilities below, all unlocked, so that the programs can deny themselves what they do not
+# need and lock the rest, as they do without a policy (tmr_drop_root()): the proxy ends with PATHSPACE,
+# PUBLIC_CHANNEL and SPAWN, a replica that links the library with PUBLIC_CHANNEL alone. This policy
+# allows a replica that denies itself nothing all twelve.
+allow tmr_proxy_t self:ability {
+    nonroot unlock
+    pathspace public_channel spawn prot_exec map_fixed
+    fork pgrp rconstraint runstate_burst prot_write_and_exec untrusted_exec sigev_thread
+};
+allow tmr_replica_t self:ability {
+    nonroot unlock
+    pathspace public_channel spawn prot_exec map_fixed
+    fork pgrp rconstraint runstate_burst prot_write_and_exec untrusted_exec sigev_thread
+};
+
+# Not ours: the type sshd_privsep_t, kept for the image's sshd, with the default abilities.
+type sshd_privsep_t;
+derive_type default privsep sshd_privsep_t;
+allow sshd_privsep_t self:ability { default_priv };

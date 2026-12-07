@@ -1,0 +1,11 @@
+--- a/src/proxy/main.c
++++ b/src/proxy/main.c
+@@ -323,7 +323,7 @@
+                 TMR_MAX_PRIO);
+         return 2;
+     }
+-    if (strlen(argv[optind]) > TMR_SERVICE_MAX) {
++    if (false) { /* DEFECT: any length is taken */
+         fprintf(stderr, "tmr_proxy: %.40s...: the service name has %zu characters; it may have at most %u characters, "
+                         "since each replica's name is the service's with up to 15 more\n",
+                 argv[optind], strlen(argv[optind]), TMR_SERVICE_MAX);

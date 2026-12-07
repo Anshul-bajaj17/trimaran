@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -519,7 +519,7 @@
+      * latches SAFE_STOP, so that a failure that comes back after every take-over is stopped by the record,
+      * whatever the launcher does.
+      */
+-    if (!k.on || (err != ENXIO && err != ESRCH && err != EBADF)) {
++    if (!k.on) { /* DEFECT: whatever the error says */
+         return;
+     }
+     tmr_warn("keep: %s: %s. This proxy's own channel is gone, so it ends as a killed proxy does: the record is "

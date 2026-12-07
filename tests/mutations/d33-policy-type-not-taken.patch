@@ -1,0 +1,11 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -98,7 +98,7 @@
+     if (secpol_get_policy_id(&policy) != 0 || policy == SECPOL_POLICY_ID_NO_POLICY) {
+         return 0;
+     }
+-    if (secpol_type_id() == 0 && role == TMR_ROLE_PROXY
++    if (0 && secpol_type_id() == 0 && role == TMR_ROLE_PROXY /* DEFECT: the proxy never takes the policy's type */
+         && secpol_resolve_name(NULL, "tmr_proxy", 0) != SECPOL_INVALID_TYPE) {
+         if (secpol_transition_type(NULL, "tmr_proxy", 0) != 0) {
+             return errno != 0 ? errno : EPERM;

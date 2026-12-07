@@ -1,0 +1,10 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -415,7 +415,6 @@
+                 iov_t riov[1];
+ 
+                 /* Zero-filled, so that bytes a replica announces and does not write cannot pass for a state. */
+-                memset(rp->ctl_reply, 0, TMR_STATE_MAX);
+                 SETIOV(&siov[0], &hdr, sizeof hdr);
+                 SETIOV_CONST(&siov[1], payload, hdr.len);
+                 SETIOV(&riov[0], rp->ctl_reply, TMR_STATE_MAX);

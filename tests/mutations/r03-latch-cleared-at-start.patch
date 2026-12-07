@@ -1,0 +1,12 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -741,6 +741,9 @@
+     read_record(); /* with the lock held: what the record says now, not what it said when it was opened */
+     tmr_log("keep: record=%s phase=%s starts=%u budget=%u owners=%u", k.path, tk_phase_name(k.rec.phase), k.rec.starts,
+             g.restart_budget, k.rec.owners);
++    if (k.rec.phase == TK_SAFE_STOP) {
++        k.rec.phase = TK_SERVING; /* DEFECT: a latched SAFE_STOP is cleared at the start */
++    }
+     for (int i = 0; i < TMR_SLOTS; i++) {
+         bool owner = (k.rec.owners & (1u << i)) != 0;
+ 

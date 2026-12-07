@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -402,7 +402,7 @@
+         scrub_begin();
+     }
+     /* R4: the drain is over when no request is open. Often that is at once. */
+-    if (rs.step == RESYNC_DRAIN && voter_idle()) {
++    if (rs.step == RESYNC_DRAIN) {
+         snapshot();
+     }
+     /* A replica that became suspect during the drain has been cleared or taken out by now: the drain is

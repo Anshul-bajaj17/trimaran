@@ -1,0 +1,12 @@
+--- a/src/proxy/statusdev.c
++++ b/src/proxy/statusdev.c
+@@ -456,7 +456,8 @@
+ 
+     snprintf(path, sizeof path, "/dev/tmr/%s/status", g.service);
+     if (resmgr_attach(dpp, &rattr, path, _FTYPE_ANY, 0, &connect_funcs, &io_funcs, &attr) == -1) {
+-        tmr_fatal("status device: resmgr_attach(%s): %s", path, strerror(errno));
++        tmr_warn("status device: resmgr_attach(%s): %s", path, strerror(errno)); /* DEFECT: the proxy goes on */
++        return;
+     }
+     /*
+      * The operator's file: write-only, for root. The same thread serves both. The proxy's user is the

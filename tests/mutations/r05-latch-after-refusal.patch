@@ -1,0 +1,13 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -192,9 +192,9 @@
+         keep_decided();
+     } else if (r->no_majority_now) {
+         /* Never deliver an answer that two replicas did not produce (D10). */
+-        keep_latch("no_majority"); /* -k: in the record before the refusal */
+         keep_test_refusal();
+         (void)MsgError(rq->rcvid, EIO);
++        keep_latch("no_majority"); /* DEFECT: after the refusal */
+         rq->replied = true;
+         g.undecided--;
+         g.stats.no_majority++;

@@ -1,0 +1,22 @@
+viewer-test: demo-20261202-7d75675.jsonl.gz against demo-20261202-7d75675.txt, 5 scenes
+== scene 1, seed 1 ==
+== scene 2, seed 8 ==
+== scene 3, seed 1 ==
+== scene 4, seed 1 ==
+== scene 5, seed 1 ==
+viewer-test: 168 passed, 0 failed
+viewer-test PASS
+viewer-test live: demo-20261202-7d75675.jsonl.gz against demo-20261202-7d75675.txt, opened before the first line; last scene 5
+viewer-test live: 9 passed, 0 failed
+viewer-test live PASS
+viewer-test: demo-pump-20261127-f0dac82.jsonl.gz against demo-pump-20261127-f0dac82.txt, 5 scenes
+== scene 1, seed 1 ==
+== scene 2, seed 4 ==
+== scene 3, seed 1 ==
+== scene 4, seed 1 ==
+== scene 5, seed 1 ==
+viewer-test: 170 passed, 0 failed
+viewer-test PASS
+viewer-test live: demo-pump-20261127-f0dac82.jsonl.gz against demo-pump-20261127-f0dac82.txt, opened before the first line; last scene 5
+viewer-test live: 9 passed, 0 failed
+viewer-test live PASS

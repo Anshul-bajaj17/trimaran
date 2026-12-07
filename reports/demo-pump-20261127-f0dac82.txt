@@ -1,0 +1,49 @@
+demo-pump: a simulation; seeds=1:1 2:4 3:1 4:1 5:1 (scene:seed) pace_ms=40 late_ms=800 
+limits: prescribed_ul=50000 prescribed_rate_ul=125 over_infusion_above_ul=52500 under_infusion_below_ul=47500 over_infusion_rate_above_ul=137 run_capped_at_ul=150000 run_capped_at_ticks=1300
+census: flip=scene2 seeds=1..200 runs=200 as_prescribed=125 under_infusion=33 over_infusion=42 wrong_runs=101 late_runs=139
+census: flip=scene5 seeds=1..200 runs=200 as_prescribed=68 under_infusion=16 over_infusion=116 wrong_runs=200 late_runs=190
+QNX tmr-qemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+pumpctl: seed=1 scene=1 no faults
+pump_sim: service=dose.single seed=1 outcome=DELIVERED_AS_PRESCRIBED ticks=434 delivered_ul=50000 prescribed_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 hash=7e3be862dea2fa8f
+pump_sim: service=dose.tmr seed=1 outcome=DELIVERED_AS_PRESCRIBED ticks=434 delivered_ul=50000 prescribed_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 hash=7e3be862dea2fa8f
+restarter: restarted dose.single 0 times
+dose_svc: dose.single started pid=8781849 delivered_ul=0 prescribed_ul=50000
+tmr_proxy: stats group=dose.tmr mode=TRIPLEX received=435 voted=435 no_majority=0 refused=0 rejected=0 faults_detected=0 faults_masked=0 pulses_dropped=0 unblock_ignored=0 detect_crash=0 detect_timeout=0 detect_mismatch=0 suspects=0 starts=3 restarts=0 starts_failed=0 replicas_failed=0 resyncs_started=0 resyncs_completed=0 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+pumpctl: seed=4 scene=2 fault 1 of 1: tick=63 kind=flip slot=0 bit=104
+pump_sim: service=dose.single seed=4 outcome=OVER_INFUSION ticks=216 delivered_ul=50000 prescribed_ul=50000 max_rate_ul=381 wrong=113 refused=0 alarm_tick=0 finished=1 capped=0 hash=5bea23f198c7d173
+pump_sim: service=dose.tmr seed=4 outcome=DELIVERED_AS_PRESCRIBED ticks=434 delivered_ul=50000 prescribed_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 hash=2b4af9429b5e2f35
+restarter: restarted dose.single 0 times
+dose_svc: dose.single started pid=9060378 delivered_ul=0 prescribed_ul=50000
+tmr_proxy: stats group=dose.tmr mode=TRIPLEX received=435 voted=435 no_majority=0 refused=0 rejected=0 faults_detected=1 faults_masked=1 pulses_dropped=0 unblock_ignored=0 detect_crash=0 detect_timeout=0 detect_mismatch=1 suspects=0 starts=4 restarts=1 starts_failed=0 replicas_failed=0 resyncs_started=1 resyncs_completed=1 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+dose_svc: dose.single fault seed=4 tick=63 kind=flip bit=104
+dose_svc: dose.tmr.r0.g1 fault seed=4 tick=63 kind=flip bit=104
+pumpctl: seed=1 scene=3 fault 1 of 2: tick=190 kind=crash slot=1
+pumpctl: seed=1 scene=3 fault 2 of 2: tick=299 kind=hang slot=2
+pump_sim: service=dose.single seed=1 outcome=STOPPED_WITH_ALARM ticks=189 delivered_ul=23361 prescribed_ul=50000 max_rate_ul=125 wrong=0 refused=1 alarm_tick=190 finished=0 capped=0 hash=8d29ad623f070e86
+pump_sim: service=dose.tmr seed=1 outcome=DELIVERED_AS_PRESCRIBED ticks=434 delivered_ul=50000 prescribed_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 hash=7e3be862dea2fa8f
+restarter: restarted dose.single 1 times
+dose_svc: dose.single started pid=9338906 delivered_ul=0 prescribed_ul=50000
+dose_svc: dose.single started pid=9383962 delivered_ul=0 prescribed_ul=50000
+tmr_proxy: stats group=dose.tmr mode=TRIPLEX received=435 voted=435 no_majority=0 refused=0 rejected=0 faults_detected=2 faults_masked=2 pulses_dropped=0 unblock_ignored=0 detect_crash=1 detect_timeout=1 detect_mismatch=0 suspects=0 starts=5 restarts=2 starts_failed=0 replicas_failed=0 resyncs_started=2 resyncs_completed=2 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+dose_svc: dose.single fault seed=1 tick=190 kind=crash
+dose_svc: dose.tmr.r1.g1 fault seed=1 tick=190 kind=crash
+dose_svc: dose.tmr.r2.g1 fault seed=1 tick=299 kind=hang
+pumpctl: seed=1 scene=4 fault 1 of 2: tick=123 kind=flip slot=0 bit=96
+pumpctl: seed=1 scene=4 fault 2 of 2: tick=126 kind=hang slot=1
+pump_sim: service=dose.single seed=1 outcome=STOPPED_WITH_ALARM ticks=125 delivered_ul=15367 prescribed_ul=50000 max_rate_ul=125 wrong=3 refused=1 alarm_tick=126 finished=0 capped=0 hash=d1114a54b48fb05f
+pump_sim: service=dose.tmr seed=1 outcome=STOPPED_WITH_ALARM ticks=125 delivered_ul=15371 prescribed_ul=50000 max_rate_ul=125 wrong=0 refused=1 alarm_tick=126 finished=0 capped=0 hash=ab50298208ae1c6b
+restarter: restarted dose.single 0 times
+dose_svc: dose.single started pid=9633817 delivered_ul=0 prescribed_ul=50000
+tmr_proxy: stats group=dose.tmr mode=SAFE_STOP received=126 voted=125 no_majority=1 refused=0 rejected=0 faults_detected=2 faults_masked=1 pulses_dropped=0 unblock_ignored=0 detect_crash=0 detect_timeout=1 detect_mismatch=1 suspects=0 starts=4 restarts=0 starts_failed=1 replicas_failed=0 resyncs_started=0 resyncs_completed=0 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+dose_svc: dose.single fault seed=1 tick=123 kind=flip bit=96
+dose_svc: dose.single fault seed=1 tick=126 kind=hang
+dose_svc: dose.tmr.r0.g1 fault seed=1 tick=123 kind=flip bit=96
+dose_svc: dose.tmr.r1.g1 fault seed=1 tick=126 kind=hang
+pumpctl: seed=1 scene=5 fault 1 of 1: tick=83 kind=flip slot=0 bit=80
+pump_sim: service=dose.single seed=1 outcome=OVER_INFUSION ticks=958 delivered_ul=115536 prescribed_ul=50000 max_rate_ul=125 wrong=565 refused=0 alarm_tick=0 finished=1 capped=0 hash=50705d16e91f97f7
+pump_sim: service=dose.tmr seed=1 outcome=DELIVERED_AS_PRESCRIBED ticks=434 delivered_ul=50000 prescribed_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 hash=7e3be862dea2fa8f
+restarter: restarted dose.single 0 times
+dose_svc: dose.single started pid=9916442 delivered_ul=0 prescribed_ul=50000
+tmr_proxy: stats group=dose.tmr mode=TRIPLEX received=435 voted=435 no_majority=0 refused=0 rejected=0 faults_detected=1 faults_masked=1 pulses_dropped=0 unblock_ignored=0 detect_crash=0 detect_timeout=0 detect_mismatch=0 suspects=0 starts=4 restarts=1 starts_failed=0 replicas_failed=0 resyncs_started=1 resyncs_completed=1 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=1 scrubs_started=41 scrubs_completed=41 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+dose_svc: dose.single fault seed=1 tick=83 kind=flip bit=80
+dose_svc: dose.tmr.r0.g1 fault seed=1 tick=83 kind=flip bit=80

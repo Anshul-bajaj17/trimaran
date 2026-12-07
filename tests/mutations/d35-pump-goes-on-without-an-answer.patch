@@ -1,0 +1,11 @@
+--- a/demo/pump/pump_sim.c
++++ b/demo/pump/pump_sim.c
+@@ -310,7 +310,7 @@
+         dose_step(&oracle, &req, &want);
+         memset(&rep, 0, sizeof rep);
+         answered = ask(&req, &rep, watchdog_ms, why, sizeof why);
+-        if (!answered) {
++        if (0 && !answered) { /* DEFECT: no alarm, the pump goes on */
+             /* Any error from the dose service: stop the pump, raise the alarm, and stay stopped. */
+             alarm_tick = req.tick;
+             printf("pump_sim: %s tick=%u ALARM: no answer from the dose service (%s); the pump is stopped and "

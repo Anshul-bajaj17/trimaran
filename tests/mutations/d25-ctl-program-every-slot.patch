@@ -1,0 +1,18 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -574,9 +574,12 @@
+         refused = restart_refusal(slot, &failed);
+         if (refused == NULL) {
+             /* It starts nothing. The slot's worker reads the program when it next starts a generation. */
+-            (void)pthread_mutex_lock(&rp->mtx);
+-            memcpy(rp->program, path, sizeof rp->program);
+-            (void)pthread_mutex_unlock(&rp->mtx);
++            for (int i = 0; i < TMR_SLOTS; i++) { /* DEFECT: the program is set for every slot */
++                (void)pthread_mutex_lock(&g.replica[i].mtx);
++                memcpy(g.replica[i].program, path, sizeof g.replica[i].program);
++                (void)pthread_mutex_unlock(&g.replica[i].mtx);
++            }
++            (void)rp;
+             tmr_log("operator: program slot=%d accepted: its next generation is started from %s", slot, path);
+         }
+     } else {

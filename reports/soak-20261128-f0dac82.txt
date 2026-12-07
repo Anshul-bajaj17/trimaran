@@ -1,0 +1,105 @@
+Fault-free soak, 2026-11-28 09:26:31 UTC
+== build ==
+ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0
+commit: f0dac82
+== soak part 1: one client, 100000 requests, no faults, the proxy's defaults ==
+counter_client: unknown op answered with Invalid argument: ok
+counter_client: acked_sum=4899775 first_total=0 last_total=4899775 interleaved=0
+counter_client: requests=100000 correct=100000 wrong=0 errors=0
+PASS
+  ok:   client exit status 0
+  ok:   client: requests=100000 correct=100000 wrong=0 errors=0
+  ok:   totals equal what the clients had acknowledged, 4899775 (group=4899775 slot0=4899775 slot1=4899775 slot2=4899775)
+  ok:   status device: replica.0.agreed=100003
+  ok:   status device: slot 0 is HEALTHY gen=1 name=counter.r0.g1
+  ok:   status device: replica.1.agreed=100003
+  ok:   status device: slot 1 is HEALTHY gen=1 name=counter.r1.g1
+  ok:   status device: replica.2.agreed=100003
+  ok:   status device: slot 2 is HEALTHY gen=1 name=counter.r2.g1
+tmr_proxy: stats group=counter mode=TRIPLEX received=100003 voted=100003 no_majority=0 refused=0 rejected=0 faults_detected=0 faults_masked=0 pulses_dropped=0 unblock_ignored=0 detect_crash=0 detect_timeout=0 detect_mismatch=0 suspects=0 starts=3 restarts=0 starts_failed=0 replicas_failed=0 resyncs_started=0 resyncs_completed=0 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+  ok:   proxy: mode=TRIPLEX
+  ok:   proxy: faults_detected=0
+  ok:   proxy: faults_masked=0
+  ok:   proxy: detect_crash=0
+  ok:   proxy: detect_timeout=0
+  ok:   proxy: detect_mismatch=0
+  ok:   proxy: detect_scrub=0
+  ok:   proxy: suspects=0
+  ok:   proxy: no_majority=0
+  ok:   proxy: refused=0
+  ok:   proxy: rejected=0
+  ok:   proxy: restarts=0
+  ok:   proxy: starts_failed=0
+  ok:   proxy: replicas_failed=0
+  ok:   proxy: resyncs_started=0
+  ok:   proxy: scrubs_aborted=0
+  ok:   proxy: scrub_mismatch=0
+  ok:   proxy: unblock_ignored=0
+  ok:   proxy: starts=3
+  ok:   proxy: received=100003
+  ok:   proxy: voted=100003
+  ok:   proxy: replicas are HEALTHY HEALTHY HEALTHY
+  ok:   proxy exit status 0
+  ok:   the proxy's log has no fault, suspect or fatal line
+  ok:   proxy: scrubs_started=0
+== soak part 2: three clients at priorities 5, 15 and 30 at once, 50000 requests each, a scrub every 100 requests, no faults ==
+-- client at priority 5 --
+counter_client: unknown op answered with Invalid argument: ok
+counter_client: field=0:20 start=0 end=50000
+counter_client: acked_sum=50000 first_total=0 last_total=54975633817650000 interleaved=0
+counter_client: requests=50000 correct=50000 wrong=0 errors=0
+PASS
+  ok:   client: requests=50000 correct=50000 wrong=0 errors=0
+-- client at priority 15 --
+counter_client: unknown op answered with Invalid argument: ok
+counter_client: field=20:20 start=0 end=50000
+counter_client: acked_sum=52428800000 first_total=0 last_total=54975633817611784 interleaved=0
+counter_client: requests=50000 correct=50000 wrong=0 errors=0
+PASS
+  ok:   client: requests=50000 correct=50000 wrong=0 errors=0
+-- client at priority 30 --
+counter_client: unknown op answered with Invalid argument: ok
+counter_client: field=40:20 start=0 end=50000
+counter_client: acked_sum=54975581388800000 first_total=0 last_total=54975621668801261 interleaved=0
+counter_client: requests=50000 correct=50000 wrong=0 errors=0
+PASS
+  ok:   client: requests=50000 correct=50000 wrong=0 errors=0
+  ok:   every client exit status 0
+  ok:   totals equal what the clients had acknowledged, 54975633817650000 (group=54975633817650000 slot0=54975633817650000 slot1=54975633817650000 slot2=54975633817650000)
+  ok:   status device: replica.0.agreed=150007
+  ok:   status device: slot 0 is HEALTHY gen=1 name=counter.r0.g1
+  ok:   status device: replica.1.agreed=150007
+  ok:   status device: slot 1 is HEALTHY gen=1 name=counter.r1.g1
+  ok:   status device: replica.2.agreed=150007
+  ok:   status device: slot 2 is HEALTHY gen=1 name=counter.r2.g1
+  ok:   status device: scrub_every=100
+tmr_proxy: stats group=counter mode=TRIPLEX received=150007 voted=150007 no_majority=0 refused=0 rejected=0 faults_detected=0 faults_masked=0 pulses_dropped=0 unblock_ignored=0 detect_crash=0 detect_timeout=0 detect_mismatch=0 suspects=0 starts=3 restarts=0 starts_failed=0 replicas_failed=0 resyncs_started=0 resyncs_completed=0 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=1500 scrubs_completed=1500 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+  ok:   proxy: mode=TRIPLEX
+  ok:   proxy: faults_detected=0
+  ok:   proxy: faults_masked=0
+  ok:   proxy: detect_crash=0
+  ok:   proxy: detect_timeout=0
+  ok:   proxy: detect_mismatch=0
+  ok:   proxy: detect_scrub=0
+  ok:   proxy: suspects=0
+  ok:   proxy: no_majority=0
+  ok:   proxy: refused=0
+  ok:   proxy: rejected=0
+  ok:   proxy: restarts=0
+  ok:   proxy: starts_failed=0
+  ok:   proxy: replicas_failed=0
+  ok:   proxy: resyncs_started=0
+  ok:   proxy: scrubs_aborted=0
+  ok:   proxy: scrub_mismatch=0
+  ok:   proxy: unblock_ignored=0
+  ok:   proxy: starts=3
+  ok:   proxy: received=150007
+  ok:   proxy: voted=150007
+  ok:   proxy: replicas are HEALTHY HEALTHY HEALTHY
+  ok:   proxy exit status 0
+  ok:   the proxy's log has no fault, suspect or fatal line
+  ok:   scrubs were made: at least one for every 100 requests but the last (scrubs_started=1500)
+  ok:   every scrub that was started was completed (scrubs_completed=1500)
+SOAK PASS
+exit status on target: 0
+== result: PASS ==

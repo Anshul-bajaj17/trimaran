@@ -1,0 +1,19 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -204,7 +204,6 @@
+     tmr_log("resync: slot=%d gen=%u step=snapshot from slots %d and %d", rs.slot, (unsigned)rs.gen, rs.donor[0],
+             rs.donor[1]);
+     ctl_send(&g.replica[rs.donor[0]], TMR_CTL_GET_STATE, NULL, 0);
+-    ctl_send(&g.replica[rs.donor[1]], TMR_CTL_GET_STATE, NULL, 0);
+ }
+ 
+ /* R3: the cut. From here until the resync is over, the voter takes no client request. */
+@@ -450,7 +449,7 @@
+     bool a_ok = a >= 0 && a <= (long)TMR_STATE_MAX;
+     bool b_ok = b >= 0 && b <= (long)TMR_STATE_MAX;
+ 
+-    if (a_ok && b_ok && a == b && memcmp(d->ctl_reply, e->ctl_reply, (size_t)a) == 0) {
++    if (a_ok) {
+         rs.len = (size_t)a;
+         return true;
+     }

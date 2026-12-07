@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -598,7 +598,7 @@
+         }
+         rp->ctl_deadline_ns = 0; /* acted on once; the replica is killed, and the voter waits for its worker's CTL_DONE */
+         if (lc_votes(rp->lc.state) && rp->ctl_op == TMR_CTL_DIGEST) {
+-            voter_condemn(i, FAULT_TIMEOUT, "digest_timeout");
++            ; /* DEFECT: a replica that is late with its digest is kept */
+         } else if (lc_votes(rp->lc.state)) {
+             voter_condemn(i, FAULT_TIMEOUT, "get_state_timeout");
+         } else if (rp->lc.state == LC_RESYNCING) {

@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -600,7 +600,7 @@
+         if (lc_votes(rp->lc.state) && rp->ctl_op == TMR_CTL_DIGEST) {
+             voter_condemn(i, FAULT_TIMEOUT, "digest_timeout");
+         } else if (lc_votes(rp->lc.state)) {
+-            voter_condemn(i, FAULT_TIMEOUT, "get_state_timeout");
++            lifecycle_fail_start(rs.slot, "timeout"); /* DEFECT: the late donor is kept */
+         } else if (rp->lc.state == LC_RESYNCING) {
+             lifecycle_fail_start(i, "timeout");
+         }

@@ -1,0 +1,12 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -450,8 +450,7 @@
+             const char *kind = looks[i] != NULL && looks[i]->kind != NULL ? looks[i]->kind : "no_answer";
+ 
+             tmr_warn("takeover: slot=%d gen=%u pid=%d cannot be checked (%s); left alone", p->slot, (unsigned)p->gen,
+-                     (int)p->pid, kind);
+-            continue;
++                     (int)p->pid, kind); /* DEFECT: and it is stopped all the same */
+         }
+         (void)kill(p->pid, SIGKILL);
+         p->stopped = true;

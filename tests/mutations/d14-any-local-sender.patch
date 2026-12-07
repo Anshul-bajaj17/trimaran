@@ -1,0 +1,11 @@
+--- a/src/libreplica/tmr_replica.c
++++ b/src/libreplica/tmr_replica.c
+@@ -52,7 +52,7 @@
+     if (MsgInfo(rcvid, &info) == -1 || info.nd != ND_LOCAL_NODE) {
+         return FROM_NOBODY;
+     }
+-    if (info.pid == proxy) {
++    if (info.pid == proxy || info.nd == ND_LOCAL_NODE) {
+         if (proxy_type == 0) {
+             proxy_type = info.type_id;
+         }

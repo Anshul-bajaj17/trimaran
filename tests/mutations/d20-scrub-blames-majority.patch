@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -354,7 +354,7 @@
+             /* Two agree and one differs: that one's state is wrong, though no answer has shown it yet. */
+             tmr_warn("scrub: seq=%llu slot=%d holds %s; slots %d and %d hold %s", seq, odd,
+                      digest_text(odd, ta, sizeof ta), a < b ? a : b, a < b ? b : a, digest_text(a, tb, sizeof tb));
+-            voter_condemn(odd, FAULT_SCRUB, "scrub_digest");
++            voter_condemn(a, FAULT_SCRUB, "scrub_digest"); /* DEFECT: one of the two that agree */
+         }
+         return;
+     }

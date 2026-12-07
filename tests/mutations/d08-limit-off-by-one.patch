@@ -1,0 +1,13 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -447,8 +447,8 @@
+     const replica_t *e = &g.replica[rs.donor[1]];
+     long a = rs.rc[d->slot];
+     long b = rs.rc[e->slot];
+-    bool a_ok = a >= 0 && a <= (long)TMR_STATE_MAX;
+-    bool b_ok = b >= 0 && b <= (long)TMR_STATE_MAX;
++    bool a_ok = a >= 0 && a < (long)TMR_STATE_MAX;
++    bool b_ok = b >= 0 && b < (long)TMR_STATE_MAX;
+ 
+     if (a_ok && b_ok && a == b && memcmp(d->ctl_reply, e->ctl_reply, (size_t)a) == 0) {
+         rs.len = (size_t)a;

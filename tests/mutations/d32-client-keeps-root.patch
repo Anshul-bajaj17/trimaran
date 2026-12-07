@@ -1,0 +1,11 @@
+--- a/demo/lander/lander_sim.c
++++ b/demo/lander/lander_sim.c
+@@ -247,7 +247,7 @@
+     int opt;
+ 
+     /* Not root, a user of its own, and no ability (include/tmr/privilege.h). */
+-    if (tmr_client_not_root("lander_sim") != 0) {
++    if (0 && tmr_client_not_root("lander_sim") != 0) { /* DEFECT: the client stays what it was started as */
+         return 1;
+     }
+     while ((opt = getopt(argc, argv, "S:s:p:w:D:i:K")) != -1) {

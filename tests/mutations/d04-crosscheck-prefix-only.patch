@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -450,7 +450,7 @@
+     bool a_ok = a >= 0 && a <= (long)TMR_STATE_MAX;
+     bool b_ok = b >= 0 && b <= (long)TMR_STATE_MAX;
+ 
+-    if (a_ok && b_ok && a == b && memcmp(d->ctl_reply, e->ctl_reply, (size_t)a) == 0) {
++    if (a_ok && b_ok && memcmp(d->ctl_reply, e->ctl_reply, (size_t)(a < b ? a : b)) == 0) {
+         rs.len = (size_t)a;
+         return true;
+     }

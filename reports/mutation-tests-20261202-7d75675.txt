@@ -1,0 +1,1220 @@
+Mutation test, 2026-12-02 06:37:35 UTC
+== build ==
+ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0
+commit: 7d75675
+== the unchanged code: the tests that are aimed at the defects must pass ==
+  pass  s14_resync_step_faults (S14_ONLY=badget,badget0): 38 checks, none failed
+  pass  s14_resync_step_faults (S14_ONLY=badset): 19 checks, none failed
+  pass  s15_requests_during_resync: 32 checks, none failed
+  pass  s14_resync_step_faults (S14_ONLY=longget0,longget2): 40 checks, none failed
+  pass  s14_resync_step_faults (S14_ONLY=longset): 19 checks, none failed
+  pass  s14_resync_step_faults (S14_ONLY=thin): 22 checks, none failed
+  pass  s14_resync_step_faults (S14_ONLY=slowdrain): 19 checks, none failed
+  pass  s12_faults_under_load (S12_FAULTS=3): 62 checks, none failed
+  pass  s14_resync_step_faults (S14_ONLY=always,differ): 41 checks, none failed
+  pass  s06_fault_during_resync: 95 checks, none failed
+  pass  s14_resync_step_faults (S14_ONLY=empty): 16 checks, none failed
+  pass  s17_state_contract: 54 checks, none failed
+  pass  s19_replica_direct_access: 67 checks, none failed
+  pass  s18_random_faults (S18_ROUNDS=4 S18_MIN_TRIPLEX=1): 36 checks, none failed
+  pass  s21_guard_quiet: 51 checks, none failed
+  pass  s23_state_scrub (S23_ONLY=1): 99 checks, none failed
+  pass  s23_state_scrub (S23_ONLY=3): 8 checks, none failed
+  pass  s23_state_scrub (S23_ONLY=7): 12 checks, none failed
+  pass  s23_state_scrub (S23_ONLY=4): 42 checks, none failed
+  pass  s24_operator_ctl (S24_ONLY=4): 66 checks, none failed
+  pass  s24_operator_ctl (S24_ONLY=5): 105 checks, none failed
+  pass  s24_operator_ctl (S24_ONLY=7): 167 checks, none failed
+  pass  s27_not_root (S27_ONLY=2): 13 checks, none failed
+  pass  s27_not_root (S27_ONLY=1): 20 checks, none failed
+  pass  s27_not_root (S27_ONLY=1,4): 46 checks, none failed
+  pass  s27_not_root (S27_ONLY=5): 22 checks, none failed
+  pass  s27_not_root (S27_ONLY=7): 18 checks, none failed
+  pass  s28_policy (S28_ONLY=1 S28_NEED_POLICY=1): 23 checks, none failed
+  pass  s28_policy (S28_ONLY=5 S28_NEED_POLICY=1): 15 checks, none failed
+  pass  s29_proxy_killed (S29_ONLY=2): 12 checks, none failed
+  pass  s29_proxy_killed (S29_ONLY=1): 12 checks, none failed
+  pass  s30_takeover (S30_ONLY=2 S30_NEED_POLICY=1): 84 checks, none failed
+  pass  s31_takeover_faults (S31_ONLY=1 S31_NEED_POLICY=1): 108 checks, none failed
+  pass  s31_takeover_faults (S31_ONLY=3,4 S31_NEED_POLICY=1): 91 checks, none failed
+  pass  s31_takeover_faults (S31_ONLY=5 S31_NEED_POLICY=1): 30 checks, none failed
+  pass  s30_takeover (S30_ONLY=9 S30_NEED_POLICY=1): 2 checks, none failed
+  pass  s32_takeover_access (S32_ONLY=2 S32_NEED_POLICY=1): 19 checks, none failed
+  pass  s32_takeover_access (S32_ONLY=3 S32_NEED_POLICY=1): 31 checks, none failed
+  pass  s30_takeover (S30_ONLY=6 S30_NEED_POLICY=1): 44 checks, none failed
+  pass  s33_random_proxy_kills (S33_ROUNDS=4 S33_MIN_TAKEBACKS=4 S33_NEED_POLICY=1): 198 checks, none failed
+  pass  s33_random_proxy_kills (S33_ROUNDS=2 S33_MIN_TAKEBACKS=1 S33_MIN_CHOSE=0 S33_NEED_POLICY=1): 93 checks, none failed
+  pass  s31_takeover_faults (S31_ONLY=10 S31_NEED_POLICY=1): 10 checks, none failed
+  pass  s31_takeover_faults (S31_ONLY=9 S31_NEED_POLICY=1): 22 checks, none failed
+  pass  s31_takeover_faults (S31_ONLY=11 S31_NEED_POLICY=1): 7 checks, none failed
+  pass  s34_deadline_without_k (S34_ONLY=1): 7 checks, none failed
+  pass  s31_takeover_faults (S31_ONLY=2 S31_NEED_POLICY=1): 91 checks, none failed
+  pass  s31_takeover_faults (S31_ONLY=3 S31_NEED_POLICY=1): 64 checks, none failed
+  pass  s30_takeover (S30_ONLY=1 S30_NEED_POLICY=1): 35 checks, none failed
+  pass  s31_takeover_faults (S31_ONLY=4 S31_NEED_POLICY=1): 27 checks, none failed
+  pass  s30_takeover (S30_ONLY=2,3 S30_NEED_POLICY=1): 110 checks, none failed
+  pass  s30_takeover (S30_ONLY=10 S30_NEED_POLICY=1): 8 checks, none failed
+  pass  s35_long_names (S35_ONLY=2): 4 checks, none failed
+  pass  s35_long_names (S35_ONLY=1): 15 checks, none failed
+== d01-crosscheck-skipped: GET_STATE goes to the first healthy replica only; its state is installed without the cross-check ==
+tests: s14_resync_step_faults   options: S14_ONLY=badget,badget0
+  |   FAIL: status device: slot 1 is HEALTHY gen=2 name=counter.r1.g2, expected HEALTHY gen=3 name=counter.r1.g3
+  |   FAIL: the resync of generation 2 was given up at step snapshot: no line of the proxy's log matches '^tmr_proxy: resync aborted: slot=1 gen=2 step=snapshot kind=(snapshot_mismatch) mode=DUPLEX$'
+  |   FAIL: the resync of generation 3 was completed: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=1 gen=3 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: resyncs_started=1, expected 2
+  |   FAIL: proxy: resyncs_aborted=0, expected 1
+  |   FAIL: proxy: snapshot_mismatch=0, expected 1
+  |   FAIL: proxy: starts_failed=0, expected 1
+  |   FAIL: counter_svc lines 'giving a wrong state': 0, expected 1
+  |   FAIL: no resync was completed afterwards (mode=TRIPLEX resyncs_completed=2 resyncs_aborted=0)
+  |   FAIL: the resync of generation 2 was given up at step snapshot: no line of the proxy's log matches '^tmr_proxy: resync aborted: slot=1 gen=2 step=snapshot kind=(snapshot_mismatch) mode=DUPLEX$'
+  |   FAIL: proxy: resyncs_aborted=0, expected 1
+  |   FAIL: proxy: resyncs_completed=2, expected 1
+  |   FAIL: proxy: snapshot_mismatch=0, expected 1
+  |   FAIL: proxy: starts_failed=0, expected 1
+  |   FAIL: proxy: restarts=2, expected 1
+  |   FAIL: proxy: faults_detected=2, expected 1
+  |   FAIL: proxy: faults_masked=2, expected 1
+  | S14 FAIL
+  |   FAIL  s14_resync_step_faults
+  caught    d01-crosscheck-skipped: 17 failed checks in s14_resync_step_faults
+== d02-verify-no-compare: The check after install does not compare length or bytes ==
+tests: s14_resync_step_faults   options: S14_ONLY=badset
+  |   FAIL: no resync was completed afterwards (mode=TRIPLEX resyncs_completed=2 resyncs_aborted=0)
+  |   FAIL: the resync of generation 2 was given up at step verify: no line of the proxy's log matches '^tmr_proxy: resync aborted: slot=2 gen=2 step=verify kind=(verify_mismatch) mode=DUPLEX$'
+  |   FAIL: proxy: resyncs_aborted=0, expected 1
+  |   FAIL: proxy: resyncs_completed=2, expected 1
+  |   FAIL: proxy: starts_failed=0, expected 1
+  |   FAIL: proxy: restarts=2, expected 1
+  |   FAIL: proxy: faults_detected=2, expected 1
+  |   FAIL: proxy: faults_masked=2, expected 1
+  | S14 FAIL
+  |   FAIL  s14_resync_step_faults
+  caught    d02-verify-no-compare: 8 failed checks in s14_resync_step_faults
+== d03-admit-one-in-snapshot: One client request is taken during the snapshot ==
+tests: s15_requests_during_resync   the output must have a line matching: FAIL: step [a-z]*: intake was not seen closed
+  |   FAIL: step snapshot: intake was not seen closed: both clients waiting to be received at 0 of 5 looks; received was 252 at the cut, 253 before and 253 after the looks; resync_step=snapshot
+  |   FAIL: step install: intake was not seen closed: both clients waiting to be received at 5 of 5 looks; received was 252 at the cut, 253 before and 253 after the looks; resync_step=install
+  |   FAIL: step verify: intake was not seen closed: both clients waiting to be received at 5 of 5 looks; received was 252 at the cut, 253 before and 253 after the looks; resync_step=verify
+  |   FAIL: the resync was not completed (resync_step=idle mode=TRIPLEX)
+  |   FAIL: status device: slot 1 is HEALTHY gen=3 name=counter.r1.g3, expected HEALTHY gen=2 name=counter.r1.g2
+  |   FAIL: proxy: resyncs_started=2, expected 1
+  |   FAIL: proxy: resyncs_completed=2, expected 1
+  |   FAIL: proxy: restarts=2, expected 1
+  |   FAIL: proxy: faults_detected=2, expected 1
+  |   FAIL: proxy: faults_masked=2, expected 1
+  | S15 FAIL
+  |   FAIL  s15_requests_during_resync
+  caught    d03-admit-one-in-snapshot: 10 failed checks in s15_requests_during_resync
+== d04-crosscheck-prefix-only: The cross-check compares only the bytes both snapshots have, not their lengths ==
+tests: s14_resync_step_faults   options: S14_ONLY=longget0,longget2
+  |   FAIL: the resync of generation 2 was given up at step snapshot: no line of the proxy's log matches '^tmr_proxy: resync aborted: slot=1 gen=2 step=snapshot kind=(snapshot_mismatch) mode=DUPLEX$'
+  |   FAIL: proxy: snapshot_mismatch=0, expected 1
+  |   FAIL: the two lengths differ by one: no line of the proxy's log matches '^tmr_proxy: snapshot mismatch: .*slot=0 gave 9 bytes .* slot=2 gave 8 bytes '
+  |   FAIL: status device: slot 1 is HEALTHY gen=2 name=counter.r1.g2, expected HEALTHY gen=3 name=counter.r1.g3
+  |   FAIL: the resync of generation 2 was given up at step snapshot: no line of the proxy's log matches '^tmr_proxy: resync aborted: slot=1 gen=2 step=snapshot kind=(snapshot_mismatch) mode=DUPLEX$'
+  |   FAIL: the resync of generation 3 was completed: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=1 gen=3 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: resyncs_started=1, expected 2
+  |   FAIL: proxy: resyncs_aborted=0, expected 1
+  |   FAIL: proxy: snapshot_mismatch=0, expected 1
+  |   FAIL: proxy: starts_failed=0, expected 1
+  |   FAIL: the two lengths differ by one: no line of the proxy's log matches '^tmr_proxy: snapshot mismatch: .*slot=0 gave 8 bytes .* slot=2 gave 9 bytes '
+  | S14 FAIL
+  |   FAIL  s14_resync_step_faults
+  caught    d04-crosscheck-prefix-only: 11 failed checks in s14_resync_step_faults
+== d05-verify-ignores-length: The check after install ignores the length ==
+tests: s14_resync_step_faults   options: S14_ONLY=longset
+  |   FAIL: status device: slot 2 is HEALTHY gen=2 name=counter.r2.g2, expected HEALTHY gen=3 name=counter.r2.g3
+  |   FAIL: the resync of generation 2 was given up at step verify: no line of the proxy's log matches '^tmr_proxy: resync aborted: slot=2 gen=2 step=verify kind=(verify_mismatch) mode=DUPLEX$'
+  |   FAIL: the resync of generation 3 was completed: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=2 gen=3 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: resyncs_started=1, expected 2
+  |   FAIL: proxy: resyncs_aborted=0, expected 1
+  |   FAIL: proxy: starts_failed=0, expected 1
+  | S14 FAIL
+  |   FAIL  s14_resync_step_faults
+  caught    d05-verify-ignores-length: 6 failed checks in s14_resync_step_faults
+== d06-no-zero-fill: The state buffer is not zeroed before a control message ==
+tests: s14_resync_step_faults   options: S14_ONLY=thin
+  |   FAIL: status device: slot 1 is HEALTHY gen=3 name=counter.r1.g3, expected HEALTHY gen=4 name=counter.r1.g4
+  |   FAIL: status device: snapshot_mismatch=0, expected 1
+  |   FAIL: the answer without bytes was not taken for a state: no line of the proxy's log matches '^tmr_proxy: snapshot mismatch: .*slot=0 gave 8 bytes digest=[0-9a-f]*, slot=2 gave 8 bytes digest=[0-9a-f]*;'
+  |   FAIL: the resync of generation 3 was given up at step snapshot: no line of the proxy's log matches '^tmr_proxy: resync aborted: slot=1 gen=3 step=snapshot kind=snapshot_mismatch mode=DUPLEX$'
+  |   FAIL: the resync of generation 4 was completed: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=1 gen=4 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: snapshot_mismatch=0, expected 1
+  |   FAIL: proxy: resyncs_started=2, expected 3
+  |   FAIL: proxy: resyncs_aborted=0, expected 1
+  |   FAIL: proxy: starts_failed=0, expected 1
+  | S14 FAIL
+  |   FAIL  s14_resync_step_faults
+  caught    d06-no-zero-fill: 9 failed checks in s14_resync_step_faults
+== d07-deadline-from-cut: The deadline of the copy runs from the cut, so a drain is charged to the two healthy replicas ==
+tests: s14_resync_step_faults   options: S14_ONLY=slowdrain
+  |   FAIL: the resync was not completed (mode=SAFE_STOP resyncs_completed=0 resyncs_aborted=1 slot 0: DOWN gen=2)
+  |   FAIL: client: 'counter_client: requests=19551 correct=255 wrong=0 errors=19296', expected every request correct, 0 wrong and 0 errors
+  |   FAIL: totals differ from what the clients had acknowledged, 255 (group= slot0= slot1= slot2=)
+  |   FAIL: status device: slot 0 is DOWN gen=2 name=counter.r0.g2, expected HEALTHY gen=2 name=counter.r0.g2
+  |   FAIL: status device: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: the resync of generation 2 was completed: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=0 gen=2 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: proxy: resyncs_aborted=1, expected 0
+  |   FAIL: proxy: resyncs_completed=0, expected 1
+  |   FAIL: proxy: starts_failed=1, expected 0
+  |   FAIL: proxy: restarts=0, expected 1
+  |   FAIL: proxy: faults_detected=3, expected 1
+  |   FAIL: proxy: refused=19297, expected 0
+  | S14 FAIL
+  |   FAIL  s14_resync_step_faults
+  caught    d07-deadline-from-cut: 13 failed checks in s14_resync_step_faults
+== d08-limit-off-by-one: A state of exactly 65,536 bytes is refused ==
+tests: s12_faults_under_load   options: S12_FAULTS=3
+  |   FAIL: fault 1 (kill in slot 0): the replica did not come back (restarts=0 mode=DUPLEX)
+  |   FAIL: all 9 faults were injected
+  |   FAIL: status device: mode=DUPLEX, expected TRIPLEX
+  |   FAIL: status device: restarts=0, expected 1
+  |   FAIL: status device: resyncs_completed=0, expected 1
+  |   FAIL: status device: resyncs_aborted=5, expected 0
+  |   FAIL: status device: starts_failed=5, expected 0
+  |   FAIL: three counter_svc processes are running: 2 were seen in /proc, not 3 (pids: 537948189 537948190)
+  |   FAIL: totals differ from what the clients had acknowledged, 100287624254611495 (group=100287624254611495 slot0= slot1=100287624254611495 slot2=100287624254611495)
+  |   FAIL: the state that was copied was 65,536 bytes each time
+  | S12 FAIL
+  |   FAIL  s12_faults_under_load
+  caught    d08-limit-off-by-one: 10 failed checks in s12_faults_under_load
+== d09-failed-resync-free: A resync that is given up does not count against the restart budget ==
+tests: s14_resync_step_faults   options: S14_ONLY=always,differ
+  |   FAIL: slot 1 did not become FAILED (state=RESTARTING)
+  |   FAIL: status device: replica.1.state=RESTARTING, expected FAILED
+  |   FAIL: proxy: resyncs_started=2644, expected 5
+  |   FAIL: proxy: resyncs_aborted=2644, expected 5
+  |   FAIL: proxy: starts_failed=2644, expected 5
+  |   FAIL: proxy: replicas_failed=0, expected 1
+  |   FAIL: slot 1 did not become FAILED (state=RESTARTING)
+  |   FAIL: status device: replica.1.state=RESYNCING, expected FAILED
+  |   FAIL: status device: snapshot_mismatch=2700, expected 5
+  |   FAIL: slog2: five snapshot mismatches, each a fault event (code 1)
+  |   FAIL: slog2: they are numbered 1 to 5, and the last number is what the status device shows
+  |   FAIL: proxy: snapshot_mismatch=2704, expected 5
+  |   FAIL: proxy: resyncs_started=2704, expected 5
+  |   FAIL: proxy: resyncs_aborted=2704, expected 5
+  |   FAIL: proxy: starts_failed=2704, expected 5
+  |   FAIL: proxy: replicas_failed=0, expected 1
+  | S14 FAIL
+  |   FAIL  s14_resync_step_faults
+  caught    d09-failed-resync-free: 16 failed checks in s14_resync_step_faults
+== d10-late-donor-kept: A healthy replica that misses the resync deadline is kept; only the new replica is given up ==
+tests: s06_fault_during_resync   the output must have a line matching: ^tmr_proxy: fatal: no request has been taken for
+  |   FAIL: the group did not go to SAFE_STOP (mode= resync_step=)
+  |   FAIL: client: the refusal is EIO
+  |   FAIL: status device: mode=, expected SAFE_STOP
+  |   FAIL: status device: refused=, expected 1496
+  |   FAIL: a client that comes afterwards is refused with EIO (counter_client: name_open(counter): No such file or directory)
+  |   FAIL: status device: replica.1.state=, expected HEALTHY
+  |   FAIL: status device: resync_step=, expected idle
+  |   FAIL: one counter_svc process is left
+  |   FAIL: the remaining replica holds what was acknowledged: total= acked_sum=23974
+  | tmr_proxy: fatal: no request has been taken for 1801 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_requests=0 resync_step=idle control_messages_out=1 mode=DUPLEX)
+  |   FAIL: the second fault: no line of the proxy's log matches '^tmr_proxy: fault: slot=[0-2] gen=1 .*kind=(get_state_timeout) .*masked=no mode=SAFE_STOP$'
+  |   FAIL: the resync was given up at step snapshot: no line of the proxy's log matches '^tmr_proxy: resync aborted: slot=0 gen=2 step=snapshot kind=donor_lost mode=SAFE_STOP$'
+  |   FAIL: proxy: mode=, expected SAFE_STOP
+  |   FAIL: proxy: faults_detected=, expected 2
+  |   FAIL: proxy: faults_masked=, expected 1
+  |   FAIL: proxy: detect_crash=, expected 1
+  |   FAIL: proxy: detect_timeout=, expected 1
+  |   FAIL: proxy: no_majority=, expected 0
+  |   FAIL: proxy: resyncs_started=, expected 1
+  |   FAIL: proxy: resyncs_aborted=, expected 1
+  |   FAIL: proxy: resyncs_completed=, expected 0
+  |   FAIL: proxy: snapshot_mismatch=, expected 0
+  |   FAIL: proxy: restarts=, expected 0
+  | tmr_proxy: fatal: no request has been taken for 1802 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_requests=0 resync_step=idle control_messages_out=1 mode=DUPLEX)
+  |   FAIL: the second fault: no line of the proxy's log matches '^tmr_proxy: fault: slot=2 gen=1 .*kind=get_state_timeout .*masked=no mode=SAFE_STOP$'
+  |   FAIL: the resync was given up: no line of the proxy's log matches '^tmr_proxy: resync aborted: slot=0 gen=2 step=snapshot kind=donor_lost mode=SAFE_STOP$'
+  |   FAIL: proxy: faults_detected=, expected 2
+  |   FAIL: proxy: resyncs_completed=, expected 0
+  | S6 FAIL
+  |   FAIL  s06_fault_during_resync
+  caught    d10-late-donor-kept: 26 failed checks in s06_fault_during_resync
+== d11-empty-state-refused: A state of 0 bytes is refused ==
+tests: s14_resync_step_faults   options: S14_ONLY=empty
+  |   FAIL: the resync was not completed (mode=DUPLEX resyncs_completed=0 resyncs_aborted=5)
+  |   FAIL: status device: slot 1 is FAILED gen=6 name=counter.r1.g6, expected HEALTHY gen=2 name=counter.r1.g2
+  |   FAIL: status device: mode=DUPLEX, expected TRIPLEX
+  |   FAIL: the resync was completed with a state of 0 bytes: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=1 gen=2 bytes=0 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: mode=DUPLEX, expected TRIPLEX
+  |   FAIL: proxy: resyncs_started=5, expected 1
+  |   FAIL: proxy: resyncs_aborted=5, expected 0
+  |   FAIL: proxy: resyncs_completed=0, expected 1
+  |   FAIL: proxy: starts_failed=5, expected 0
+  |   FAIL: proxy: restarts=0, expected 1
+  | S14 FAIL
+  |   FAIL  s14_resync_step_faults
+  caught    d11-empty-state-refused: 10 failed checks in s14_resync_step_faults
+== d12-no-drain: No drain: the snapshot is asked for at the cut ==
+tests: s14_resync_step_faults   options: S14_ONLY=slowdrain   the output must have a line matching: FAIL: the resync was not completed \(mode=SAFE_STOP
+  |   FAIL: the status device never showed the resync of generation 2 at step drain (resync_step=idle)
+  |   FAIL: the slow request was answered: counter_client: nap=5000 failed: Input/output error
+  |   FAIL: the resync was not completed (mode=SAFE_STOP resyncs_completed=0 resyncs_aborted=1 slot 0: DOWN gen=2)
+  |   FAIL: client: 'counter_client: requests=26318 correct=240 wrong=0 errors=26078', expected every request correct, 0 wrong and 0 errors
+  |   FAIL: totals differ from what the clients had acknowledged, 240 (group= slot0= slot1= slot2=)
+  |   FAIL: status device: slot 0 is DOWN gen=2 name=counter.r0.g2, expected HEALTHY gen=2 name=counter.r0.g2
+  |   FAIL: status device: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: the resync of generation 2 was completed: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=0 gen=2 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: proxy: resyncs_aborted=1, expected 0
+  |   FAIL: proxy: resyncs_completed=0, expected 1
+  |   FAIL: proxy: starts_failed=1, expected 0
+  |   FAIL: proxy: restarts=0, expected 1
+  |   FAIL: proxy: faults_detected=3, expected 1
+  |   FAIL: proxy: no_majority=1, expected 0
+  |   FAIL: proxy: refused=26079, expected 0
+  | S14 FAIL
+  |   FAIL  s14_resync_step_faults
+  caught    d12-no-drain: 16 failed checks in s14_resync_step_faults
+== d13-lib-short-read: libtmr_replica accepts a SET_STATE shorter than its header says ==
+tests: s17_state_contract   the output must have a line matching: FAIL: ctl_client pad\.r1\.g1\.via raw 3 1008 0 0102
+  |   FAIL: ctl_client bare.r0.g1.via raw 3 16 0 0102: 'ctl_client: raw: error=EINVAL', expected 'ctl_client: raw: error=EBADMSG'
+  |   FAIL: ctl_client pad.r1.g1.via raw 3 1008 0 0102: 'ctl_client: raw: status=0', expected 'ctl_client: raw: error=EBADMSG'
+  |   FAIL: pad.r1.g1 holds total=513, expected 14313
+  |   FAIL: ctl_client pad.r1.g1.via digest: 'ctl_client: digest: status=0 digest=6b09505e95f40fea', expected 'ctl_client: digest: status=0 digest=c36d0fe170d5d2d9'
+  |   FAIL: pad.r1.g1 holds total=513, expected 14313
+  | S17 FAIL
+  |   FAIL  s17_state_contract
+  caught    d13-lib-short-read: 5 failed checks in s17_state_contract
+== d14-any-local-sender: libtmr_replica answers every local process, not only its proxy ==
+tests: s19_replica_direct_access
+  |   FAIL: ctl_client counter.r0.g1 ping: 'ctl_client: ping: status=0 magic=ok version=1 state_max=65536', expected 'ctl_client: ping: error=EPERM'
+  |   FAIL: ctl_client counter.r0.g1 get: 'ctl_client: get: status=8 bytes=9a12000000000000 digest=2b70635c7cf1a505', expected 'ctl_client: get: error=EPERM'
+  |   FAIL: ctl_client counter.r0.g1 digest: 'ctl_client: digest: status=0 digest=2b70635c7cf1a505', expected 'ctl_client: digest: error=EPERM'
+  |   FAIL: ctl_client counter.r0.g1 set e703000000000000: 'ctl_client: set: status=0', expected 'ctl_client: set: error=EPERM'
+  |   FAIL: ctl_client counter.r0.g1 raw 9 0 0: 'ctl_client: raw: error=ENOSYS', expected 'ctl_client: raw: error=EPERM'
+  |   FAIL: ctl_client counter.r1.g1 ping: 'ctl_client: ping: status=0 magic=ok version=1 state_max=65536', expected 'ctl_client: ping: error=EPERM'
+  |   FAIL: ctl_client counter.r1.g1 get: 'ctl_client: get: status=8 bytes=9a12000000000000 digest=2b70635c7cf1a505', expected 'ctl_client: get: error=EPERM'
+  |   FAIL: ctl_client counter.r1.g1 digest: 'ctl_client: digest: status=0 digest=2b70635c7cf1a505', expected 'ctl_client: digest: error=EPERM'
+  |   FAIL: ctl_client counter.r1.g1 set e703000000000000: 'ctl_client: set: status=0', expected 'ctl_client: set: error=EPERM'
+  |   FAIL: ctl_client counter.r1.g1 raw 9 0 0: 'ctl_client: raw: error=ENOSYS', expected 'ctl_client: raw: error=EPERM'
+  |   FAIL: ctl_client counter.r2.g1 ping: 'ctl_client: ping: status=0 magic=ok version=1 state_max=65536', expected 'ctl_client: ping: error=EPERM'
+  |   FAIL: ctl_client counter.r2.g1 get: 'ctl_client: get: status=8 bytes=9a12000000000000 digest=2b70635c7cf1a505', expected 'ctl_client: get: error=EPERM'
+  |   FAIL: ctl_client counter.r2.g1 digest: 'ctl_client: digest: status=0 digest=2b70635c7cf1a505', expected 'ctl_client: digest: error=EPERM'
+  |   FAIL: ctl_client counter.r2.g1 set e703000000000000: 'ctl_client: set: status=0', expected 'ctl_client: set: error=EPERM'
+  |   FAIL: ctl_client counter.r2.g1 raw 9 0 0: 'ctl_client: raw: error=ENOSYS', expected 'ctl_client: raw: error=EPERM'
+  |   FAIL: totals differ from what the clients had acknowledged, 4762 (group=999 slot0=999 slot1=999 slot2=999)
+  |   FAIL: GET sent to counter.r0.g1: 'total=999', expected a refusal with EPERM
+  |   FAIL: ADD sent to counter.r0.g1: 'add=5 total=1004', expected a refusal with EPERM
+  |   FAIL: GET sent to counter.r1.g1: 'total=999', expected a refusal with EPERM
+  |   FAIL: ADD sent to counter.r1.g1: 'add=5 total=1004', expected a refusal with EPERM
+  |   FAIL: GET sent to counter.r2.g1: 'total=999', expected a refusal with EPERM
+  |   FAIL: ADD sent to counter.r2.g1: 'add=5 total=1004', expected a refusal with EPERM
+  |   FAIL: totals differ from what the clients had acknowledged, 4762 (group=1004 slot0=1004 slot1=1004 slot2=1004)
+  |   FAIL: the next client was answered from the total that was there before (4762)
+  |   FAIL: ctl_client counter.r1.g2 set e703000000000000: 'ctl_client: set: status=0', expected 'ctl_client: set: error=EPERM'
+  |   FAIL: ADD sent to counter.r1.g2: 'add=5 total=1004', expected a refusal with EPERM
+  |   FAIL: proxy: faults_detected=2, expected 1
+  |   FAIL: proxy: detect_mismatch=1, expected 0
+  |   FAIL: proxy: resyncs_completed=2, expected 1
+  |   FAIL: ctl_client lone.r0.g1 ping: 'ctl_client: ping: status=0 magic=ok version=1 state_max=65536', expected 'ctl_client: ping: error=EPERM'
+  |   FAIL: ctl_client lone.r0.g1 set e703000000000000: 'ctl_client: set: status=0', expected 'ctl_client: set: error=EPERM'
+  |   FAIL: GET sent to lone.r0.g1: 'total=999', expected a refusal with EPERM
+  |   FAIL: ADD sent to lone.r0.g1: 'add=5 total=1004', expected a refusal with EPERM
+  |   FAIL: ctl_client bare.r0.g1 ping: 'ctl_client: ping: status=0 magic=ok version=1 state_max=65536', expected 'ctl_client: ping: error=EPERM'
+  |   FAIL: ctl_client bare.r0.g1 get: 'ctl_client: get: status=8 bytes=0000000000000000 digest=a8c7f832281a39c5', expected 'ctl_client: get: error=EPERM'
+  |   FAIL: ctl_client bare.r0.g1 digest: 'ctl_client: digest: status=0 digest=a8c7f832281a39c5', expected 'ctl_client: digest: error=EPERM'
+  |   FAIL: ctl_client bare.r0.g1 set e703000000000000: 'ctl_client: set: status=0', expected 'ctl_client: set: error=EPERM'
+  |   FAIL: ctl_client bare.r0.g1 raw 9 0 0: 'ctl_client: raw: error=ENOSYS', expected 'ctl_client: raw: error=EPERM'
+  |   FAIL: the bare service answers a client: it holds the total it started with, 0
+  |   FAIL: the bare service answers an ADD
+  |   FAIL: ctl_client relayed.r0.g1 set 0700000000000000: 'ctl_client: set: status=0', expected 'ctl_client: set: error=EPERM'
+  |   FAIL: ctl_client relayed.r0.g1 ping: 'ctl_client: ping: status=0 magic=ok version=1 state_max=65536', expected 'ctl_client: ping: error=EPERM'
+  |   FAIL: the relayed service holds the total its parent set, 999
+  |   FAIL: the relayed service answers an ADD from a client
+  | S19 FAIL
+  |   FAIL  s19_replica_direct_access
+  caught    d14-any-local-sender: 44 failed checks in s19_replica_direct_access
+== d15-resync-never-verified: The check after install always fails, so no resync is ever completed ==
+tests: s18_random_faults   options: S18_ROUNDS=4 S18_MIN_TRIPLEX=1   the output must have a line matching: FAIL: only 0 of [0-9]* rounds completed a resync
+  |   FAIL: only 0 of 12 rounds completed a resync and ended in TRIPLEX; at least 1 were wanted. Too little was tested
+  | S18 FAIL
+  |   FAIL  s18_random_faults
+  caught    d15-resync-never-verified: 1 failed checks in s18_random_faults
+== d16-bare-takes-any-ctl: A bare service (any_sender) takes control messages from every sender, not only from its parent ==
+tests: s19_replica_direct_access   the output must have a line matching: FAIL: ctl_client bare\.r0\.g1 set
+  |   FAIL: ctl_client bare.r0.g1 ping: 'ctl_client: ping: status=0 magic=ok version=1 state_max=65536', expected 'ctl_client: ping: error=EPERM'
+  |   FAIL: ctl_client bare.r0.g1 get: 'ctl_client: get: status=8 bytes=0000000000000000 digest=a8c7f832281a39c5', expected 'ctl_client: get: error=EPERM'
+  |   FAIL: ctl_client bare.r0.g1 digest: 'ctl_client: digest: status=0 digest=a8c7f832281a39c5', expected 'ctl_client: digest: error=EPERM'
+  |   FAIL: ctl_client bare.r0.g1 set e703000000000000: 'ctl_client: set: status=0', expected 'ctl_client: set: error=EPERM'
+  |   FAIL: ctl_client bare.r0.g1 raw 9 0 0: 'ctl_client: raw: error=ENOSYS', expected 'ctl_client: raw: error=EPERM'
+  |   FAIL: the bare service answers a client: it holds the total it started with, 0
+  |   FAIL: the bare service answers an ADD
+  |   FAIL: ctl_client relayed.r0.g1 set 0700000000000000: 'ctl_client: set: status=0', expected 'ctl_client: set: error=EPERM'
+  |   FAIL: ctl_client relayed.r0.g1 ping: 'ctl_client: ping: status=0 magic=ok version=1 state_max=65536', expected 'ctl_client: ping: error=EPERM'
+  |   FAIL: the relayed service holds the total its parent set, 999
+  |   FAIL: the relayed service answers an ADD from a client
+  | S19 FAIL
+  |   FAIL  s19_replica_direct_access
+  caught    d16-bare-takes-any-ctl: 11 failed checks in s19_replica_direct_access
+== d17-guard-counts-idle: The intake guard counts time with intake open, so an idle group is ended ==
+tests: s21_guard_quiet   the output must have a line matching: fatal line: tmr_proxy: fatal: no request has been taken for
+  |   FAIL: TRIPLEX, idle: the proxy is still running after 5 s
+  |   FAIL: TRIPLEX, idle: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1801 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_requests=
+  |   FAIL: status device: mode=, expected TRIPLEX
+  |   FAIL: client: '', expected correct=20 wrong=0 errors=0
+  |   FAIL: the proxy stopped with exit status 0 (it was 1)
+  |   FAIL: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1801 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_requests=0 resync_step=i
+  |   FAIL: DUPLEX, idle: the proxy is still running after 5 s
+  |   FAIL: DUPLEX, idle: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1802 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_requests=0
+  |   FAIL: status device: mode=, expected DUPLEX
+  |   FAIL: client: '', expected correct=20 wrong=0 errors=0
+  |   FAIL: the proxy stopped with exit status 0 (it was 1)
+  |   FAIL: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1802 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_requests=0 resync_step=i
+  |   FAIL: slot 1 is still RESTARTING 2 s later, beyond the limit
+  |   FAIL: status device: mode=, expected DUPLEX
+  |   FAIL: the proxy is still running
+  |   FAIL: client: '', expected correct=20 wrong=0 errors=0
+  |   FAIL: slot 1 did not come back (mode=)
+  |   FAIL: status device: resyncs_completed=, expected 1
+  |   FAIL: a slow start, then TRIPLEX and idle: the proxy is still running after 5 s
+  |   FAIL: a slow start, then TRIPLEX and idle: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1801 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (unde
+  |   FAIL: client: '', expected correct=20 wrong=0 errors=0
+  |   FAIL: the proxy stopped with exit status 0 (it was 1)
+  |   FAIL: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1801 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_requests=0 resync_step=i
+  |   FAIL: proxy: starts_failed=, expected 0
+  |   FAIL: SAFE_STOP, idle: the proxy is still running after 5 s
+  |   FAIL: SAFE_STOP, idle: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1801 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_request
+  |   FAIL: status device: mode=, expected SAFE_STOP
+  |   FAIL: a client is refused with EIO
+  |   FAIL: SAFE_STOP, after a refusal: the proxy is still running after 5 s
+  |   FAIL: SAFE_STOP, after a refusal: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1801 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 o
+  |   FAIL: the proxy stopped with exit status 0 (it was 1)
+  |   FAIL: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1801 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_requests=0 resync_step=i
+  |   FAIL: proxy: mode=, expected SAFE_STOP
+  |   FAIL: scrubs under load: the proxy is still running after 5 s
+  |   FAIL: scrubs under load: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1800 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=1 open_reque
+  |   FAIL: status device: mode=, expected TRIPLEX
+  |   FAIL: scrubs under load: scrubs were completed all the while (scrubs_completed=)
+  |   FAIL: client: 'counter_client: requests=5274300 correct=11030 wrong=0 errors=5263270', expected every request correct, 0 wrong and 0 errors
+  |   FAIL: the proxy stopped with exit status 0 (it was 1)
+  |   FAIL: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1800 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=1 open_requests=1 resync_step=s
+  |   FAIL: proxy: faults_detected=, expected 0
+  |   FAIL: proxy: scrubs_aborted=, expected 0
+  |   FAIL: slow scrubs under load: the proxy is still running after 5 s
+  |   FAIL: slow scrubs under load: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1802 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_
+  |   FAIL: status device: mode=, expected TRIPLEX
+  |   FAIL: slow scrubs under load: scrubs were completed all the while (scrubs_completed=)
+  |   FAIL: client: 'counter_client: requests=5047428 correct=7 wrong=0 errors=5047421', expected every request correct, 0 wrong and 0 errors
+  |   FAIL: slot 2 was not resynced (mode= resyncs_completed=)
+  |   FAIL: the proxy is still running after a resync among the scrubs
+  |   FAIL: client: '', expected every request correct, 0 wrong and 0 errors
+  |   FAIL: the proxy stopped with exit status 0 (it was 1)
+  |   FAIL: the proxy's log has a fatal line: tmr_proxy: fatal: no request has been taken for 1802 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_requests=0 resync_step=s
+  |   FAIL: proxy: faults_detected=, expected 1
+  |   FAIL: proxy: faults_masked=, expected 1
+  |   FAIL: proxy: mode=, expected TRIPLEX
+  | S21 FAIL
+  |   FAIL  s21_guard_quiet
+  caught    d17-guard-counts-idle: 55 failed checks in s21_guard_quiet
+== d18-scrub-no-compare: The scrub does not compare the digests ==
+tests: s23_state_scrub   options: S23_ONLY=1   the output must have a line matching: FAIL: status device: detect_scrub=0, expected 1
+  |   FAIL: status device: slot 0 is HEALTHY gen=1 name=counter.r0.g1, expected HEALTHY gen=2 name=counter.r0.g2
+  |   FAIL: the replica that held the wrong total (pid 642801691) is gone
+  |   FAIL: status device: detect_scrub=0, expected 1
+  |   FAIL: status device: faults_masked=0, expected 1
+  |   FAIL: status device: resyncs_completed=0, expected 1
+  |   FAIL: slog2 has the fault as an event of code 1, found by the scrub
+  |   FAIL: the scrub found it: no line of the proxy's log matches '^tmr_proxy: fault: slot=0 gen=1 .*kind=scrub_digest .*masked=yes mode=DUPLEX$'
+  |   FAIL: the scrub says whose digest differed: no line of the proxy's log matches '^tmr_proxy: scrub: seq=[0-9]* slot=0 holds digest=[0-9a-f]{16}; slots [0-2] and [0-2] hold digest=[0-9a-f]{16}'
+  |   FAIL: proxy: detect_mismatch=1, expected 0
+  |   FAIL: proxy: detect_scrub=0, expected 1
+  |   FAIL: proxy: suspects=2, expected 0
+  |   FAIL: status device: slot 1 is HEALTHY gen=1 name=counter.r1.g1, expected HEALTHY gen=2 name=counter.r1.g2
+  |   FAIL: the replica that held the wrong total (pid 644407324) is gone
+  |   FAIL: status device: detect_scrub=0, expected 1
+  |   FAIL: status device: faults_masked=0, expected 1
+  |   FAIL: status device: resyncs_completed=0, expected 1
+  |   FAIL: slog2 has the fault as an event of code 1, found by the scrub
+  |   FAIL: the scrub found it: no line of the proxy's log matches '^tmr_proxy: fault: slot=1 gen=1 .*kind=scrub_digest .*masked=yes mode=DUPLEX$'
+  |   FAIL: the scrub says whose digest differed: no line of the proxy's log matches '^tmr_proxy: scrub: seq=[0-9]* slot=1 holds digest=[0-9a-f]{16}; slots [0-2] and [0-2] hold digest=[0-9a-f]{16}'
+  |   FAIL: proxy: detect_mismatch=1, expected 0
+  |   FAIL: proxy: detect_scrub=0, expected 1
+  |   FAIL: status device: slot 2 is HEALTHY gen=1 name=counter.r2.g1, expected HEALTHY gen=2 name=counter.r2.g2
+  |   FAIL: the replica that held the wrong total (pid 645996574) is gone
+  |   FAIL: status device: detect_scrub=0, expected 1
+  |   FAIL: status device: faults_masked=0, expected 1
+  |   FAIL: status device: resyncs_completed=0, expected 1
+  |   FAIL: slog2 has the fault as an event of code 1, found by the scrub
+  |   FAIL: the scrub found it: no line of the proxy's log matches '^tmr_proxy: fault: slot=2 gen=1 .*kind=scrub_digest .*masked=yes mode=DUPLEX$'
+  |   FAIL: the scrub says whose digest differed: no line of the proxy's log matches '^tmr_proxy: scrub: seq=[0-9]* slot=2 holds digest=[0-9a-f]{16}; slots [0-2] and [0-2] hold digest=[0-9a-f]{16}'
+  |   FAIL: proxy: detect_mismatch=1, expected 0
+  |   FAIL: proxy: detect_scrub=0, expected 1
+  |   FAIL: proxy: suspects=2, expected 0
+  | S23 FAIL
+  |   FAIL  s23_state_scrub
+  caught    d18-scrub-no-compare: 32 failed checks in s23_state_scrub
+== d19-scrub-no-drain: No drain before the digests: a scrub is charged for a client's slow request ==
+tests: s23_state_scrub   options: S23_ONLY=3
+  |   FAIL: the status device never showed the scrub at its drain (resync_step=idle)
+  |   FAIL: the slow request was answered: counter_client: nap=3000 failed: Input/output error
+  |   FAIL: the scrub was not completed after the slow request (scrubs_completed=0)
+  |   FAIL: status device: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: client: '', expected correct=50 wrong=0 errors=0
+  |   FAIL: proxy: faults_detected=3, expected 0
+  |   FAIL: proxy: scrubs_aborted=1, expected 0
+  |   FAIL: proxy: replicas are DOWN DOWN DOWN, expected HEALTHY HEALTHY HEALTHY
+  | S23 FAIL
+  |   FAIL  s23_state_scrub
+  caught    d19-scrub-no-drain: 8 failed checks in s23_state_scrub
+== d20-scrub-blames-majority: The scrub takes out one of the two replicas that agree, not the one that differs ==
+tests: s23_state_scrub   options: S23_ONLY=1
+  |   FAIL: the group did not return to TRIPLEX (mode=DUPLEX)
+  |   FAIL: status device: slot 0 is HEALTHY gen=1 name=counter.r0.g1, expected HEALTHY gen=2 name=counter.r0.g2
+  |   FAIL: the replica that held the wrong total (pid 651395100) is gone
+  |   FAIL: status device: resyncs_completed=0, expected 1
+  |   FAIL: client: '', expected correct=300 wrong=0 errors=0
+  |   FAIL: slog2 has the fault as an event of code 1, found by the scrub
+  |   FAIL: the scrub found it: no line of the proxy's log matches '^tmr_proxy: fault: slot=0 gen=1 .*kind=scrub_digest .*masked=yes mode=DUPLEX$'
+  |   FAIL: the resync was completed: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=0 gen=2 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: proxy: faults_detected=3, expected 1
+  |   FAIL: proxy: detect_mismatch=2, expected 0
+  |   FAIL: proxy: restarts=0, expected 1
+  |   FAIL: proxy: resyncs_completed=0, expected 1
+  |   FAIL: proxy: snapshot_mismatch=5, expected 0
+  |   FAIL: proxy: no_majority=1, expected 0
+  |   FAIL: proxy: refused=1, expected 0
+  |   FAIL: the group did not return to TRIPLEX (mode=DUPLEX)
+  |   FAIL: status device: slot 1 is HEALTHY gen=1 name=counter.r1.g1, expected HEALTHY gen=2 name=counter.r1.g2
+  |   FAIL: the replica that held the wrong total (pid 655065117) is gone
+  |   FAIL: status device: resyncs_completed=0, expected 1
+  |   FAIL: client: '', expected correct=300 wrong=0 errors=0
+  |   FAIL: slog2 has the fault as an event of code 1, found by the scrub
+  |   FAIL: the scrub found it: no line of the proxy's log matches '^tmr_proxy: fault: slot=1 gen=1 .*kind=scrub_digest .*masked=yes mode=DUPLEX$'
+  |   FAIL: the resync was completed: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=1 gen=2 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: proxy: faults_detected=3, expected 1
+  |   FAIL: proxy: detect_mismatch=2, expected 0
+  |   FAIL: proxy: restarts=0, expected 1
+  |   FAIL: proxy: resyncs_completed=0, expected 1
+  |   FAIL: proxy: snapshot_mismatch=5, expected 0
+  |   FAIL: proxy: no_majority=1, expected 0
+  |   FAIL: proxy: refused=1, expected 0
+  |   FAIL: the group did not return to TRIPLEX (mode=DUPLEX)
+  |   FAIL: status device: slot 2 is HEALTHY gen=1 name=counter.r2.g1, expected HEALTHY gen=2 name=counter.r2.g2
+  |   FAIL: the replica that held the wrong total (pid 658718750) is gone
+  |   FAIL: status device: resyncs_completed=0, expected 1
+  |   FAIL: client: '', expected correct=300 wrong=0 errors=0
+  |   FAIL: slog2 has the fault as an event of code 1, found by the scrub
+  |   FAIL: the scrub found it: no line of the proxy's log matches '^tmr_proxy: fault: slot=2 gen=1 .*kind=scrub_digest .*masked=yes mode=DUPLEX$'
+  |   FAIL: the resync was completed: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=2 gen=2 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: proxy: faults_detected=3, expected 1
+  |   FAIL: proxy: detect_mismatch=2, expected 0
+  |   FAIL: proxy: restarts=0, expected 1
+  |   FAIL: proxy: resyncs_completed=0, expected 1
+  |   FAIL: proxy: snapshot_mismatch=5, expected 0
+  |   FAIL: proxy: no_majority=1, expected 0
+  |   FAIL: proxy: refused=1, expected 0
+  | S23 FAIL
+  |   FAIL  s23_state_scrub
+  caught    d20-scrub-blames-majority: 48 failed checks in s23_state_scrub
+== d21-scrub-intake-open: Requests are taken while a scrub is going on ==
+tests: s23_state_scrub   options: S23_ONLY=7   the output must have a line matching: FAIL: scrub [1-3] seen waiting for the digests, before the look at the client and after it: pidin shows the client waiting to be received by the proxy
+  |   FAIL: scrub 1 seen waiting for the digests, before the look at the client and after it: pidin shows the client waiting to be received by the proxy
+  |   FAIL: scrub 2 seen waiting for the digests, before the look at the client and after it: pidin shows the client waiting to be received by the proxy
+  |   FAIL: scrub 3 seen waiting for the digests, before the look at the client and after it: pidin shows the client waiting to be received by the proxy
+  | S23 FAIL
+  |   FAIL  s23_state_scrub
+  caught    d21-scrub-intake-open: 3 failed checks in s23_state_scrub
+== d22-scrub-late-replica-kept: A replica that does not give its digest by the deadline is kept ==
+tests: s23_state_scrub   options: S23_ONLY=4   the output must have a line matching: ^tmr_proxy: fatal: no request has been taken for
+  |   FAIL: client: 'counter_client: requests=600 correct=18 wrong=0 errors=582', expected correct=600 wrong=0 errors=0
+  |   FAIL: the group did not return to TRIPLEX (mode=)
+  |   FAIL: status device: slot 1 is  gen= name=, expected HEALTHY gen=2 name=counter.r1.g2
+  |   FAIL: totals differ from what the clients had acknowledged, 189 (group= slot0= slot1= slot2=)
+  | tmr_proxy: fatal: no request has been taken for 1801 ms; the limit is 800 ms, twice the sum of the request deadline and the resync deadline, and a second of grace. Something is being waited for that no deadline ends (undecided=0 open_requests=0 resync_step=scrub_digest control_messages_out=1 mode=TR
+  |   FAIL: the fault is logged with its kind: no line of the proxy's log matches '^tmr_proxy: fault: slot=1 gen=1 .*kind=digest_timeout.*masked=yes mode=DUPLEX$'
+  |   FAIL: proxy: faults_detected=, expected 1
+  |   FAIL: proxy: faults_masked=, expected 1
+  |   FAIL: proxy: detect_mismatch=, expected 0
+  |   FAIL: proxy: detect_crash=, expected 0
+  |   FAIL: proxy: detect_timeout=, expected 1
+  |   FAIL: proxy: detect_scrub=, expected 0
+  |   FAIL: proxy: resyncs_completed=, expected 1
+  |   FAIL: proxy: no_majority=, expected 0
+  |   FAIL: proxy: refused=, expected 0
+  |   FAIL: proxy: mode=, expected TRIPLEX
+  | S23 FAIL
+  |   FAIL  s23_state_scrub
+  caught    d22-scrub-late-replica-kept: 15 failed checks in s23_state_scrub
+== d23-ctl-restart-in-duplex: "restart <slot>" takes a healthy replica out of a group that has only two ==
+tests: s24_operator_ctl   options: S24_ONLY=4   the output must have a line matching: FAIL: restart 0 with two healthy replicas was not refused
+  |   FAIL: restart 0 with two healthy replicas was not refused
+  |   FAIL: the group did not return to TRIPLEX (mode=SAFE_STOP)
+  |   FAIL: status device: slot 1 is FAILED gen=6 name=counter.r1.g6, expected HEALTHY gen=7 name=counter.r1.g7
+  |   FAIL: status device: slot 0 is DOWN gen=1 name=counter.r0.g1, expected HEALTHY gen=1 name=counter.r0.g1
+  |   FAIL: client: '', expected correct=300 wrong=0 errors=0
+  |   FAIL: totals differ from what the clients had acknowledged,  (group= slot0= slot1= slot2=9533)
+  |   FAIL: status device: replica.1.attempts=5, expected 0
+  |   FAIL: the slot may be started again: no line of the proxy's log matches '^tmr_proxy: operator: slot=1 was FAILED and may be started again state=DOWN$'
+  |   FAIL: generation 7 was given the state: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=1 gen=7 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: proxy: operator_restarts=1, expected 0
+  |   FAIL: proxy: starts=8, expected 9
+  |   FAIL: proxy: restarts=0, expected 1
+  |   FAIL: proxy: resyncs_completed=0, expected 1
+  |   FAIL: proxy: refused=2, expected 0
+  |   FAIL: restart 0 with two healthy replicas was not refused
+  |   FAIL: status device: slot 0 is HEALTHY gen=2 name=counter.r0.g2, expected HEALTHY gen=1 name=counter.r0.g1
+  |   FAIL: status device: slot 2 is HEALTHY gen=2 name=counter.r2.g2, expected HEALTHY gen=1 name=counter.r2.g1
+  |   FAIL: the slot may be started again: no line of the proxy's log matches '^tmr_proxy: operator: slot=1 was FAILED and may be started again state=DOWN$'
+  |   FAIL: generation 7 was given the state: no line of the proxy's log matches '^tmr_proxy: resync completed: slot=1 gen=7 .*state=HEALTHY mode=TRIPLEX$'
+  |   FAIL: proxy: ctl_accepted=2, expected 1
+  |   FAIL: proxy: ctl_refused=0, expected 1
+  |   FAIL: proxy: operator_restarts=1, expected 0
+  |   FAIL: proxy: group_resets=1, expected 0
+  |   FAIL: proxy: starts=11, expected 9
+  |   FAIL: proxy: restarts=0, expected 1
+  |   FAIL: proxy: resyncs_completed=0, expected 1
+  | S24 FAIL
+  |   FAIL  s24_operator_ctl
+  caught    d23-ctl-restart-in-duplex: 27 failed checks in s24_operator_ctl
+== d24-ctl-reset-keeps-survivor: "reset" in SAFE_STOP keeps the replica that was left, with its old state, beside two new ones ==
+tests: s24_operator_ctl   options: S24_ONLY=5   the output must have a line matching: FAIL: the replica that was left \(pid [0-9]*\) was stopped
+  |   FAIL: slot 1: HEALTHY, generation 1 after 1
+  |   FAIL: the process 675897373 of the old group is gone
+  |   FAIL: the replica that was left (pid 675897373) was stopped
+  |   FAIL: status device: starts=6, expected 7
+  |   FAIL: the replica that was left was stopped: no line of the proxy's log matches '^tmr_proxy: operator: reset: slot=1 gen=1 pid=675897373 stopped, and its state given up state=FAULTY$'
+  |   FAIL: proxy: faults_detected=4, expected 3
+  |   FAIL: proxy: faults_masked=3, expected 2
+  |   FAIL: slot 2: HEALTHY, generation 1 after 1
+  |   FAIL: slot 1: HEALTHY, generation 1 after 1
+  |   FAIL: the process 679235612 of the old group is gone
+  |   FAIL: and slot 2 is being started
+  |   FAIL: a client is refused with EIO
+  |   FAIL: a second reset and a restart were not refused during the reset (ctl_refused=1)
+  |   FAIL: the reset was still going on then (reset_in_progress=0 mode=TRIPLEX)
+  |   FAIL: proxy: ctl_accepted=2, expected 1
+  |   FAIL: proxy: ctl_refused=1, expected 2
+  | S24 FAIL
+  |   FAIL  s24_operator_ctl
+  caught    d24-ctl-reset-keeps-survivor: 16 failed checks in s24_operator_ctl
+== d25-ctl-program-every-slot: "program <slot> <path>" sets the program for every slot, not only for the one named ==
+tests: s24_operator_ctl   options: S24_ONLY=7   the output must have a line matching: FAIL: and for no other slot
+  |   FAIL: and for no other slot
+  |   FAIL: slot 0 runs /data/var/tmp/tmr/v_same/counter_svc, not the program of the command line
+  |   FAIL: the status device still names a program for slot 1 alone
+  |   FAIL: no other slot's start names a program
+  |   FAIL: slot 0 runs /data/var/tmp/tmr/v_same/counter_svc, not the program of the command line
+  |   FAIL: slot 2 runs /data/var/tmp/tmr/v_same/counter_svc, not the program of the command line
+  | S24 FAIL
+  |   FAIL  s24_operator_ctl
+  caught    d25-ctl-program-every-slot: 6 failed checks in s24_operator_ctl
+== d26-ctl-program-any-state: "program <slot> <path>" is taken whatever state the group is in ==
+tests: s24_operator_ctl   options: S24_ONLY=7   the output must have a line matching: FAIL: the command was not refused
+  |   FAIL: the command was not refused (ctl_refused=0)
+  |   FAIL: the status device names no program
+  |   FAIL: slot 0 runs /data/var/tmp/tmr/v_same/counter_svc, not the program of the command line
+  |   FAIL: refused while the group forms: no line of the proxy's log matches '^tmr_proxy: operator: program slot=0 refused: the group is still forming \(mode=STARTING\)$'
+  |   FAIL: proxy: ctl_refused=0, expected 1
+  |   FAIL: program 0 in TRIPLEX under -r off was not refused
+  |   FAIL: the two commands in DUPLEX were not refused (ctl_refused=0)
+  |   FAIL: the command in SAFE_STOP was not refused
+  |   FAIL: status device: ctl_accepted=4, expected 0
+  |   FAIL: the status device names no program
+  |   FAIL: refused in TRIPLEX under -r off: no line of the proxy's log matches '^tmr_proxy: operator: program slot=0 refused: a replica that is taken out of this group does not come back \(mode=TRIPLEX\)$'
+  |   FAIL: refused in DUPLEX: no line of the proxy's log matches '^tmr_proxy: operator: program slot=0 refused: fewer than three replicas are healthy.* \(mode=DUPLEX\)$'
+  |   FAIL: refused for a slot that is DOWN: no line of the proxy's log matches '^tmr_proxy: operator: program slot=1 refused: the slot has no healthy replica to replace \(mode=DUPLEX\)$'
+  |   FAIL: refused in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: operator: program slot=0 refused: the group is in SAFE_STOP; only a reset ends that \(mode=SAFE_STOP\)$'
+  |   FAIL: program 0 in DUPLEX was not refused (ctl_refused=0 ctl_accepted=1)
+  |   FAIL: the status device names no program
+  |   FAIL: slot 0 runs /data/var/tmp/tmr/v_same/counter_svc, not the program of the command line
+  |   FAIL: proxy: ctl_refused=0, expected 1
+  |   FAIL: proxy: ctl_accepted=2, expected 1
+  | S24 FAIL
+  |   FAIL  s24_operator_ctl
+  caught    d26-ctl-program-any-state: 19 failed checks in s24_operator_ctl
+== d27-ctl-owned-by-service-user: The ctl file belongs to the proxy's own user, so a replica could command the group ==
+tests: s27_not_root   options: S27_ONLY=2   the output must have a line matching: FAIL: the service's own user wrote a command to the ctl file
+  |   FAIL: the ctl file belongs to root and is write-only for its owner
+  |   FAIL: the service's own user wrote a command to the ctl file
+  |   FAIL: status device: ctl_accepted=1, expected 0
+  |   FAIL: status device: operator_restarts=1, expected 0
+  |   FAIL: status device: ctl_accepted=2, expected 1
+  |   FAIL: status device: operator_restarts=2, expected 1
+  | S27 FAIL
+  |   FAIL  s27_not_root
+  caught    d27-ctl-owned-by-service-user: 6 failed checks in s27_not_root
+== d28-ability-too-many: The proxy keeps an ability it does not need (FORK) ==
+tests: s27_not_root   options: S27_ONLY=1   the output must have a line matching: FAIL: the proxy \(pid [0-9]*\): abilities
+  |   FAIL: the proxy (pid 699133978): abilities as a user that is not root: 'channel_connect fork pathspace public_channel settypeid spawn', expected 'channel_connect pathspace public_channel settypeid spawn'; as root: 'channel_connect settypeid', expected channel_connect settypeid
+  | S27 FAIL
+  |   FAIL  s27_not_root
+  caught    d28-ability-too-many: 1 failed checks in s27_not_root
+== d29-root-group-kept: Root's groups are kept when the user is taken ==
+tests: s27_not_root   options: S27_ONLY=1   the output must have a line matching: FAIL: the proxy \(pid [0-9]*\): uid gid
+  |   FAIL: the proxy (pid 700960794): uid gid euid egid suid sgid = 990 990 990 990 990 990, groups = 0; expected 990 and 990 throughout
+  |   FAIL: the replica of slot 0 (pid 700968987): uid gid euid egid suid sgid = 990 990 990 990 990 990, groups = 0; expected 990 and 990 throughout
+  |   FAIL: the replica of slot 1 (pid 700968989): uid gid euid egid suid sgid = 990 990 990 990 990 990, groups = 0; expected 990 and 990 throughout
+  |   FAIL: the replica of slot 2 (pid 700968990): uid gid euid egid suid sgid = 990 990 990 990 990 990, groups = 0; expected 990 and 990 throughout
+  |   FAIL: the new replica of slot 1 (pid 701603868): uid gid euid egid suid sgid = 990 990 990 990 990 990, groups = 0; expected 990 and 990 throughout
+  | S27 FAIL
+  |   FAIL  s27_not_root
+  caught    d29-root-group-kept: 5 failed checks in s27_not_root
+== d30-service-keeps-what-it-has: A service does not give up root or the abilities it does not need ==
+tests: s27_not_root   options: S27_ONLY=1,4   the output must have a line matching: FAIL: the replica of slot 0 \(pid [0-9]*\): abilities
+  |   FAIL: the replica of slot 0 (pid 702799899): abilities as a user that is not root: 'fork map_fixed pathspace pgrp prot_exec prot_write_and_exec public_channel rconstraint runstate_burst sigev_thread spawn untrusted_exec', expected 'public_channel'; as root: 'fork map_fixed pathspace pgrp prot_exec
+  |   FAIL: the replica of slot 1 (pid 702799902): abilities as a user that is not root: 'fork map_fixed pathspace pgrp prot_exec prot_write_and_exec public_channel rconstraint runstate_burst sigev_thread spawn untrusted_exec', expected 'public_channel'; as root: 'fork map_fixed pathspace pgrp prot_exec
+  |   FAIL: the replica of slot 2 (pid 702799901): abilities as a user that is not root: 'fork map_fixed pathspace pgrp prot_exec prot_write_and_exec public_channel rconstraint runstate_burst sigev_thread spawn untrusted_exec', expected 'public_channel'; as root: 'fork map_fixed pathspace pgrp prot_exec
+  |   FAIL: the new replica of slot 1 (pid 703434780): abilities as a user that is not root: 'fork map_fixed pathspace pgrp prot_exec prot_write_and_exec public_channel rconstraint runstate_burst sigev_thread spawn untrusted_exec', expected 'public_channel'; as root: 'fork map_fixed pathspace pgrp prot_
+  | S27 FAIL
+  |   FAIL  s27_not_root
+  caught    d30-service-keeps-what-it-has: 4 failed checks in s27_not_root
+== d31-missing-ability-not-fatal: The proxy runs on without its status and ctl files when it cannot attach them ==
+tests: s27_not_root   options: S27_ONLY=5   the output must have a line matching: FAIL: the proxy without pathspace
+  |   FAIL: the proxy without pathspace: the program is still running after 15 s
+  |   FAIL: without pathspace: the proxy says that it could not attach its status file
+  |   FAIL: without pathspace: no replica was started
+  | S27 FAIL
+  |   FAIL  s27_not_root
+  caught    d31-missing-ability-not-fatal: 3 failed checks in s27_not_root
+== d32-client-keeps-root: A demo's client stays root instead of becoming the clients' own user ==
+tests: s27_not_root   options: S27_ONLY=7   the output must have a line matching: FAIL: lander_sim \(pid [0-9]*\): uid gid
+  |   FAIL: lander_sim (pid 709214235): uid gid euid egid suid sgid = 0 0 0 0 0 0, groups = 0; expected 991 and 991 throughout
+  |   FAIL: lander_sim (pid 709214235): abilities as a user that is not root: 'fork map_fixed network/jailroot pgrp prot_exec prot_write_and_exec public_channel rconstraint runstate_burst sigev_thread spawn untrusted_exec', expected ''; as root: 'able_create able_priv aps_root channel_connect child_newa
+  | S27 FAIL
+  |   FAIL  s27_not_root
+  caught    d32-client-keeps-root: 2 failed checks in s27_not_root
+== d33-policy-type-not-taken: With a security policy in force the proxy does not take its type (S28 then finds the type on neither the proxy nor its replicas) ==
+tests: s28_policy   options: S28_ONLY=1 S28_NEED_POLICY=1   the output must have a line matching: FAIL: the proxy \(pid [0-9]*\) has the type
+  |   FAIL: the proxy (pid 712114202) has the type '-', expected tmr_proxy_t
+  |   FAIL: the proxy (pid 712114202): abilities as a user that is not root: 'map_fixed pathspace prot_exec public_channel spawn', expected 'channel_connect pathspace public_channel settypeid spawn'; as root: '', expected 'channel_connect settypeid'
+  |   FAIL: the replica of slot 0 (pid 712122395) has the type '-', expected tmr_replica_t
+  |   FAIL: the replica of slot 1 (pid 712122397) has the type '-', expected tmr_replica_t
+  |   FAIL: the replica of slot 2 (pid 712122398) has the type '-', expected tmr_replica_t
+  |   FAIL: the new replica of slot 1 (pid 713072669) has the type '-', expected tmr_replica_t
+  | S28 FAIL
+  |   FAIL  s28_policy
+  caught    d33-policy-type-not-taken: 6 failed checks in s28_policy
+== d34-policy-type-failure-not-fatal: A proxy that cannot take the policy's type serves without it ==
+tests: s28_policy   options: S28_ONLY=5 S28_NEED_POLICY=1   the output must have a line matching: FAIL: started as uid 990 without the type
+  |   FAIL: started as uid 990 without the type: the proxy is still running after 10 s
+  | S28 FAIL
+  |   FAIL  s28_policy
+  caught    d34-policy-type-failure-not-fatal: 1 failed checks in s28_policy
+== d35-pump-goes-on-without-an-answer: The pump raises no alarm when the dose service does not answer, and goes on ==
+tests: s29_proxy_killed   options: S29_ONLY=2   the output must have a line matching: FAIL: the pump
+  |   FAIL: the pump raises its alarm once and says that it is stopped (0 lines)
+  |   FAIL: the error it was given is one our client takes for a lost connection
+  |   FAIL: the alarm came at the first tick after the kill, or the one after (alarm_tick=0, 152 requests were decided)
+  |   FAIL: the pump ended stopped with its alarm (outcome=UNDER_INFUSION finished=0)
+  |   FAIL: nothing was delivered after the alarm: the last tick with a delivery is the one before it (ticks=1300)
+  |   FAIL: no missing answer was taken for an answer (wrong=1148)
+  | S29 FAIL
+  |   FAIL  s29_proxy_killed
+  caught    d35-pump-goes-on-without-an-answer: 6 failed checks in s29_proxy_killed
+== d36-lander-takes-no-answer-for-an-answer: The lander does not fall back to its backup law when guidance does not answer ==
+tests: s29_proxy_killed   options: S29_ONLY=1   the output must have a line matching: FAIL: it fell back at the first tick
+  |   FAIL: the lander says once that guidance does not answer, and flies by the backup law (8 lines)
+  |   FAIL: it fell back at the first tick after the kill, or the one after (backup_from=0, 152 requests were decided)
+  |   FAIL: it never returned to guidance (returns=0 law=guidance)
+  |   FAIL: every tick from there to the ground was without an answer (refused=0, ticks=228)
+  |   FAIL: the lander came down by the backup law: a hard landing, not a crash (outcome=CRASHED landing=CRASHED)
+  | S29 FAIL
+  |   FAIL  s29_proxy_killed
+  caught    d36-lander-takes-no-answer-for-an-answer: 5 failed checks in s29_proxy_killed
+== d37-takeover-digests-not-compared: The take-over takes the first two survivors that answer, whatever their digests are ==
+tests: s30_takeover   options: S30_ONLY=2 S30_NEED_POLICY=1   the output must have a line matching: FAIL: the proxy's verdict
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=1,2 of survivors=3$'
+  |   FAIL: totals differ from what the clients had acknowledged, 1325 (group=1317 slot0=1317 slot1=1317 slot2=1317)
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,2 of survivors=3$'
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,1 of survivors=3$'
+  | S30 FAIL
+  |   FAIL  s30_takeover
+  caught    d37-takeover-digests-not-compared: 4 failed checks in s30_takeover
+== d38-takeover-survivors-stopped-early: The old replicas are stopped at the verdict, before the new ones hold the state and before the commit ==
+tests: s31_takeover_faults   options: S31_ONLY=1 S31_NEED_POLICY=1   the output must have a line matching: FAIL: the three old replicas are running: they hold the only state that was checked
+  |   FAIL: the three old replicas are running: they hold the only state that was checked (0)
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,1,2 of survivors=3$'
+  |   FAIL: the take-over was completed: no line of the proxy's log matches '^tmr_proxy: takeover completed: mode=TRIPLEX '
+  |   FAIL: status device: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: status device: keep_phase=SAFE_STOP, expected SERVING
+  |   FAIL: they are the three of this proxy (running: 730050587 730050589 730050590; the proxy's: 0 0 0)
+  |   FAIL: totals differ from what the clients had acknowledged, 1325 (group= slot0= slot1= slot2=)
+  |   FAIL: the group serves on: 20 requests, every answer right
+  |   FAIL: status device: keep_starts=2, expected 0
+  |   FAIL: the three old replicas are running: they hold the only state that was checked (0)
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,1,2 of survivors=3$'
+  |   FAIL: the take-over was completed: no line of the proxy's log matches '^tmr_proxy: takeover completed: mode=TRIPLEX '
+  |   FAIL: status device: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: status device: keep_phase=SAFE_STOP, expected SERVING
+  |   FAIL: they are the three of this proxy (running: 730673180 730673181 730673182; the proxy's: 0 0 0)
+  |   FAIL: totals differ from what the clients had acknowledged, 1325 (group= slot0= slot1= slot2=)
+  |   FAIL: the group serves on: 20 requests, every answer right
+  |   FAIL: status device: keep_starts=2, expected 0
+  |   FAIL: the three old replicas are running: the state is theirs (0)
+  |   FAIL: the new replicas were stopped with their proxy: three counter_svc processes, the old ones: 0 were seen in /proc, not 3 (pids:)
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,1,2 of survivors=3$'
+  |   FAIL: the take-over was completed: no line of the proxy's log matches '^tmr_proxy: takeover completed: mode=TRIPLEX '
+  |   FAIL: status device: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: status device: keep_phase=SAFE_STOP, expected SERVING
+  |   FAIL: status device: takeovers=0, expected 1
+  |   FAIL: slot 0 has no process
+  |   FAIL: slot 1 has no process
+  |   FAIL: slot 2 has no process
+  |   FAIL: three counter_svc processes are running: 0 were seen in /proc, not 3 (pids:)
+  |   FAIL: totals differ from what the clients had acknowledged, 1325 (group= slot0= slot1= slot2=)
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    d38-takeover-survivors-stopped-early: 30 failed checks in s31_takeover_faults
+== d39-takeover-committed-before-the-check: The record says SERVING, with the new replicas as the state's holders, before they have been given it ==
+tests: s31_takeover_faults   options: S31_ONLY=1 S31_NEED_POLICY=1   the output must have a line matching: FAIL: record: phase=SERVING, expected TAKEOVER
+  |   FAIL: record: phase=SERVING, expected TAKEOVER
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,1,2 of survivors=3$'
+  |   FAIL: record: phase=SERVING, expected TAKEOVER
+  |   FAIL: record: phase=SERVING, expected TAKEOVER
+  |   FAIL: record: phase=ENDED, expected TAKEOVER
+  |   FAIL: the next proxy reads the survivors: no line of the proxy's log matches '^tmr_proxy: keep: start=read$'
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,1,2 of survivors=3$'
+  |   FAIL: the take-over was completed: no line of the proxy's log matches '^tmr_proxy: takeover completed: mode=TRIPLEX '
+  |   FAIL: status device: takeovers=0, expected 1
+  |   FAIL: the old replicas are gone (still there: 738832412 738832413 738832414)
+  |   FAIL: three counter_svc processes are running: 6 were seen in /proc, not 3 (pids: 738832412 738832413 738832414 739078175 739078176 739078177)
+  |   FAIL: totals differ from what the clients had acknowledged, 1325 (group=0 slot0=0 slot1=0 slot2=0)
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    d39-takeover-committed-before-the-check: 12 failed checks in s31_takeover_faults
+== d40-latch-not-written: SAFE_STOP is not written to the record, so the next proxy does not begin in it ==
+tests: s31_takeover_faults   options: S31_ONLY=3,4 S31_NEED_POLICY=1   the output must have a line matching: FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected no_majority
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: the proxy begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: it asks no survivor: 3, expected 0
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected no_majority
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: the proxy begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: it asks no survivor: 3, expected 0
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected no_majority
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: the proxy begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: it asks no survivor: 3, expected 0
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected no_majority
+  |   FAIL: the latch was written before the refusal: the record says SAFE_STOP, no_majority, at that instant (phase=SERVING reason=-)
+  |   FAIL: the proxy after it begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected no_majority
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    d40-latch-not-written: 21 failed checks in s31_takeover_faults
+== d41-starts-not-counted: The starts of the proxy are not counted, so a proxy that dies at every start is started for ever ==
+tests: s31_takeover_faults   options: S31_ONLY=5 S31_NEED_POLICY=1   the output must have a line matching: FAIL: the sixth start finds the limit
+  |   FAIL: start 1 after a kill: the state is taken over (mode=TRIPLEX, keep_starts=0)
+  |   FAIL: start 2 after a kill: the state is taken over (mode=TRIPLEX, keep_starts=0)
+  |   FAIL: start 3 after a kill: the state is taken over (mode=TRIPLEX, keep_starts=0)
+  |   FAIL: start 4 after a kill: the state is taken over (mode=TRIPLEX, keep_starts=0)
+  |   FAIL: start 5 after a kill: the state is taken over (mode=TRIPLEX, keep_starts=0)
+  |   FAIL: the sixth start finds the limit: no line of the proxy's log matches '^tmr_proxy: keep: start=restart_budget$'
+  |   FAIL: status device: mode=TRIPLEX, expected SAFE_STOP
+  |   FAIL: status device: keep_phase=SERVING, expected SAFE_STOP
+  |   FAIL: status device: keep_reason=-, expected restart_budget
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected restart_budget
+  |   FAIL: status device: starts=3, expected 0
+  |   FAIL: a request was not refused with EIO: add=1 total=231
+  |   FAIL: status device: mode=TRIPLEX, expected SAFE_STOP
+  |   FAIL: status device: keep_phase=SERVING, expected SAFE_STOP
+  |   FAIL: status device: keep_reason=-, expected restart_budget
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected restart_budget
+  |   FAIL: status device: starts=3, expected 0
+  |   FAIL: a request was not refused with EIO: add=1 total=232
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    d41-starts-not-counted: 20 failed checks in s31_takeover_faults
+== d42-window-stays-four: With -k a second request is taken while a replica has not answered the first ==
+tests: s30_takeover   options: S30_ONLY=9 S30_NEED_POLICY=1   the output must have a line matching: FAIL: one request was taken and decided by the two that answer
+  |   FAIL: one request was taken and decided by the two that answer, and no second one while the third has not answered (received 3, voted=16)
+  | S30 FAIL
+  |   FAIL  s30_takeover
+  caught    d42-window-stays-four: 1 failed checks in s30_takeover
+== d43-lib-reader-may-set-state: A replica takes SET_STATE from any process with the proxy's type ==
+tests: s32_takeover_access   options: S32_ONLY=2 S32_NEED_POLICY=1   the output must have a line matching: FAIL: the proxy's type, not the parent: SET_STATE is refused
+  |   FAIL: the proxy's type, not the parent: SET_STATE is refused: 'ctl_client: set: status=0', expected 'ctl_client: set: error=EPERM'
+  |   FAIL: status device: faults_detected=1, expected 0
+  | S32 FAIL
+  |   FAIL  s32_takeover_access
+  caught    d43-lib-reader-may-set-state: 2 failed checks in s32_takeover_access
+== d44-lib-anybody-may-read: A replica of a proxy with -k gives its state to whoever reaches it ==
+tests: s32_takeover_access   options: S32_ONLY=2 S32_NEED_POLICY=1   the output must have a line matching: FAIL: root without a type: DIGEST is refused
+  |   FAIL: root without a type: DIGEST is refused: 'ctl_client: digest: status=0 digest=c78ecfc6e7c9fa23', expected 'ctl_client: digest: error=EPERM'
+  |   FAIL: root without a type: GET_STATE is refused: 'ctl_client: get: status=8 bytes=e600000000000000 digest=c78ecfc6e7c9fa23', expected 'ctl_client: get: error=EPERM'
+  | S32 FAIL
+  |   FAIL  s32_takeover_access
+  caught    d44-lib-anybody-may-read: 2 failed checks in s32_takeover_access
+== d45-record-open-to-the-service-user: The record can be read and written by everybody, so a replica could undo a latched SAFE_STOP ==
+tests: s32_takeover_access   options: S32_ONLY=3 S32_NEED_POLICY=1   the output must have a line matching: FAIL: on -u 990: the record cannot be written
+  |   FAIL: the record is a file of root's that nobody else may read or write (-rw-rw-rw-  1 0 0 1024 2026-12-02 07:02 )
+  |   FAIL: on -u 990: the record cannot be read
+  |   FAIL: on -u 990: the record cannot be written
+  |   FAIL: on -u 990 -T tmr_replica_t: the record cannot be read
+  |   FAIL: on -u 990 -T tmr_replica_t: the record cannot be written
+  |   FAIL: on -u 990 -T tmr_proxy_t: the record cannot be read
+  |   FAIL: on -u 990 -T tmr_proxy_t: the record cannot be written
+  |   FAIL: tmr_proxy did not attach the name counter
+  | tmr_proxy: fatal: -k /data/var/tmp/tmr/keep.record: the record must be root's, a file with mode 0600
+  | S32 FAIL
+  |   FAIL  s32_takeover_access
+  caught    d45-record-open-to-the-service-user: 8 failed checks in s32_takeover_access
+== d46-survivor-pid-not-compared: Whoever holds a replica's name is taken for the replica the record names ==
+tests: s30_takeover   options: S30_ONLY=6 S30_NEED_POLICY=1   the output must have a line matching: FAIL: the strangers are told from the replicas by their pids
+  |   FAIL: the strangers are told from the replicas by their pids: 0, expected 2
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=safe_stop reason=too_few$'
+  |   FAIL: the latch is written: no line of the proxy's log matches '^tmr_proxy: keep: safe_stop latched reason=too_few$'
+  |   FAIL: status device: mode=TRIPLEX, expected SAFE_STOP
+  |   FAIL: status device: keep_phase=SERVING, expected SAFE_STOP
+  |   FAIL: status device: keep_reason=-, expected too_few
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected too_few
+  |   FAIL: status device: starts=3, expected 0
+  |   FAIL: a request was not refused with EIO: add=1 total=1
+  |   FAIL: status device: takeovers=1, expected 0
+  |   FAIL: the survivors are left alone (0 of the old replicas are running, expected 1)
+  |   FAIL: the group's state was not replaced by the strangers': the survivor still holds 1325 ()
+  |   FAIL: the strangers were left alone: three counter_svc processes: 5 were seen in /proc, not 3 (pids: 756650013 756650014 756850721 756850722 756850723)
+  | S30 FAIL
+  |   FAIL  s30_takeover
+  caught    d46-survivor-pid-not-compared: 14 failed checks in s30_takeover
+== d47-takeover-survivors-taken-to-agree: The survivors that answered are taken to agree, and the state of the first is taken: with a slow replica in slot 0, one request behind what the clients were told ==
+tests: s33_random_proxy_kills   options: S33_ROUNDS=4 S33_MIN_TAKEBACKS=4 S33_NEED_POLICY=1   the output must have a line matching: FAIL: no wrong answer in the whole run
+  |   FAIL: the state taken is that of the two that agreed, slots 0 and 2, of three that answered
+  |   FAIL: the state taken is that of the two that agreed, slots 0 and 1, of three that answered
+  |   FAIL: after take-back 7: client 0 was told 12609 (request without an answer: 0) and the state holds 12617 (total 13801083137700169)
+  |   FAIL: the state taken is that of the two that agreed, slots 1 and 2, of three that answered
+  |   FAIL: client 0 was given no wrong answer (wrong=1)
+  |   FAIL: client 0 ended with PASS
+  |   FAIL: the state taken is that of the two that agreed, slots 0 and 2, of three that answered
+  |   FAIL: the state taken is that of the two that agreed, slots 0 and 1, of three that answered
+  |   FAIL: after take-back 6: client 0 was told 507 (request without an answer: 0) and the state holds 499 (total 551955364577779)
+  |   FAIL: the state taken is that of the two that agreed, slots 1 and 2, of three that answered
+  |   FAIL: client 0 was given no wrong answer (wrong=1)
+  |   FAIL: client 0 ended with PASS
+  |   FAIL: the state taken is that of the two that agreed, slots 0 and 2, of three that answered
+  |   FAIL: the state taken is that of the two that agreed, slots 0 and 1, of three that answered
+  |   FAIL: after take-back 6: client 0 was told 514 (request without an answer: 0) and the state holds 522 (total 562950485049866)
+  |   FAIL: the state taken is that of the two that agreed, slots 1 and 2, of three that answered
+  |   FAIL: client 0 was given no wrong answer (wrong=1)
+  |   FAIL: client 0 ended with PASS
+  |   FAIL: the state taken is that of the two that agreed, slots 0 and 2, of three that answered
+  |   FAIL: the state taken is that of the two that agreed, slots 0 and 1, of three that answered
+  |   FAIL: after take-back 7: client 0 was told 428 (request without an answer: 0) and the state holds 420 (total 473889950925220)
+  |   FAIL: the state taken is that of the two that agreed, slots 1 and 2, of three that answered
+  |   FAIL: client 0 was given no wrong answer (wrong=1)
+  |   FAIL: client 0 ended with PASS
+  |   FAIL: no wrong answer in the whole run (4)
+  |   FAIL: only 0 take-overs had to choose between survivors that differed; at least 2 were wanted. Too little was tested
+  | S33 FAIL
+  |   FAIL  s33_random_proxy_kills
+  caught    d47-takeover-survivors-taken-to-agree: 26 failed checks in s33_random_proxy_kills
+== d48-two-survivors-never-enough: Fewer than three survivors that answered always mean SAFE_STOP, also two that agree (the review's addendum, x33) ==
+tests: s33_random_proxy_kills   options: S33_ROUNDS=2 S33_MIN_TAKEBACKS=1 S33_MIN_CHOSE=0 S33_NEED_POLICY=1   the output must have a line matching: FAIL: a proxy began in SAFE_STOP and its two survivors had given the same digest
+  |   FAIL: a proxy began in SAFE_STOP and its two survivors had given the same digest: proxy 1, reason no_majority, digest 8cea8fbfd1fd3b4d
+  | S33 FAIL
+  |   FAIL  s33_random_proxy_kills
+  caught    d48-two-survivors-never-enough: 1 failed checks in s33_random_proxy_kills
+== d49-answers-in-time-taken-out-as-late: At a deadline the voter does not look first at the answers that are already here: with -k and a slow record file, replicas that answered in time are taken out (the review's second addendum, finding 1) ==
+tests: s31_takeover_faults   options: S31_ONLY=10 S31_NEED_POLICY=1   the output must have a line matching: FAIL: no replica was taken out as late
+  |   FAIL: kill 1 of slot 0 was not repaired (mode=SAFE_STOP states: DOWN DOWN HEALTHY); the proxy's last lines: keep: record=/data/var/tmp/tmr/keep.record phase=NONE starts=0 budget=5 owners=0/keep: start=form/fault: slot=0 gen=1 pid=842846236 kind=died seq=347 state=FAULTY masked=yes mode=DUPLEX/keep
+  |   FAIL: no replica was taken out as late: 1, expected 0
+  |   FAIL: status device: faults_detected=2, expected 3
+  |   FAIL: status device: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: status device: keep_phase=SAFE_STOP, expected SERVING
+  |   FAIL: client 0: every answer right, no request refused (counter_client: requests=1990467 correct=115 wrong=0 errors=1990352)
+  |   FAIL: client 1: every answer right, no request refused (counter_client: requests=1983115 correct=112 wrong=0 errors=1983003)
+  |   FAIL: client 2: every answer right, no request refused (counter_client: requests=1983082 correct=114 wrong=0 errors=1982968)
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    d49-answers-in-time-taken-out-as-late: 8 failed checks in s31_takeover_faults
+== d50-abandon-for-any-error: A worker's pulse that fails with any error ends the proxy without a latch, not only ENXIO, ESRCH or EBADF, which our code takes as the channel being gone (the review's second addendum, finding 2) ==
+tests: s31_takeover_faults   options: S31_ONLY=9 S31_NEED_POLICY=1   the output must have a line matching: FAIL: the latch is written on the way out
+  |   FAIL: the proxy says that it ends by an error of its own: no line of the proxy's log matches '^tmr_proxy: fatal: worker: MsgSendPulse to the voter: '
+  |   FAIL: the latch is written on the way out: no line of the proxy's log matches '^tmr_proxy: keep: safe_stop latched reason=fatal$'
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected fatal
+  |   FAIL: the proxy after it begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: status device: mode=TRIPLEX, expected SAFE_STOP
+  |   FAIL: status device: keep_phase=SERVING, expected SAFE_STOP
+  |   FAIL: status device: keep_reason=-, expected fatal
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected fatal
+  |   FAIL: status device: starts=3, expected 0
+  |   FAIL: a request was not refused with EIO: add=1 total=232
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    d50-abandon-for-any-error: 12 failed checks in s31_takeover_faults
+== d51-entry-read-after-the-note: A worker reads the request's entry for its DONE pulse after its note, when the voter may have given the entry to the next request (the review's third addendum) ==
+tests: s31_takeover_faults   options: S31_ONLY=11 S31_NEED_POLICY=1   the output must have a line matching: FAIL: the client: every one of its 600 requests answered right
+  |   FAIL: the client: every one of its 600 requests answered right (counter_client: requests=600 correct=598 wrong=2 errors=0)
+  |   FAIL: no replica was taken out as a mismatch: 1, expected 0
+  |   FAIL: no DONE pulse matched no open job: 2, expected 0
+  |   FAIL: status device: faults_detected=1, expected 0
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    d51-entry-read-after-the-note: 4 failed checks in s31_takeover_faults
+== d52-deadline-change-without-k: A proxy without -k takes, at a deadline, the answers its workers noted in time, as every proxy did from 007a61a to d36225e: a worker held past the deadline is not late (decision 55) ==
+tests: s34_deadline_without_k   options: S34_ONLY=1   the output must have a line matching: FAIL: slot 0 was taken out as late at that request, as on main
+  |   FAIL: slot 0 was taken out as late at that request, as on main: no line of the proxy's log matches '^tmr_proxy: fault: slot=0 gen=[0-9]+ pid=[0-9]+ kind=timeout seq=300 '
+  | S34 FAIL
+  |   FAIL  s34_deadline_without_k
+  caught    d52-deadline-change-without-k: 1 failed checks in s34_deadline_without_k
+== r01-takeover-one-survivor-enough: Review: the take-over takes the state of a single survivor that answered; two that agree are not required ==
+tests: s30_takeover   options: S30_ONLY=6 S30_NEED_POLICY=1   the output must have a line matching: FAIL: the proxy's verdict
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=safe_stop reason=no_majority$'
+  |   FAIL: the latch is written: no line of the proxy's log matches '^tmr_proxy: keep: safe_stop latched reason=no_majority$'
+  |   FAIL: status device: mode=TRIPLEX, expected SAFE_STOP
+  |   FAIL: status device: keep_phase=SERVING, expected SAFE_STOP
+  |   FAIL: status device: keep_reason=-, expected no_majority
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected no_majority
+  |   FAIL: status device: starts=3, expected 0
+  |   FAIL: a request was not refused with EIO: add=1 total=1318
+  |   FAIL: status device: takeovers=1, expected 0
+  |   FAIL: the survivors are left alone (0 of the old replicas are running, expected 3)
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=safe_stop reason=too_few$'
+  |   FAIL: the latch is written: no line of the proxy's log matches '^tmr_proxy: keep: safe_stop latched reason=too_few$'
+  |   FAIL: status device: mode=TRIPLEX, expected SAFE_STOP
+  |   FAIL: status device: keep_phase=SERVING, expected SAFE_STOP
+  |   FAIL: status device: keep_reason=-, expected too_few
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected too_few
+  |   FAIL: status device: starts=3, expected 0
+  |   FAIL: a request was not refused with EIO: add=1 total=1326
+  |   FAIL: status device: takeovers=1, expected 0
+  |   FAIL: the survivors are left alone (0 of the old replicas are running, expected 1)
+  |   FAIL: nothing was started: one counter_svc process, the survivor: 3 were seen in /proc, not 1 (pids: 858402844 858402845 858402847)
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=safe_stop reason=too_few$'
+  |   FAIL: the latch is written: no line of the proxy's log matches '^tmr_proxy: keep: safe_stop latched reason=too_few$'
+  |   FAIL: status device: mode=TRIPLEX, expected SAFE_STOP
+  |   FAIL: status device: keep_phase=SERVING, expected SAFE_STOP
+  |   FAIL: status device: keep_reason=-, expected too_few
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected too_few
+  |   FAIL: status device: starts=3, expected 0
+  |   FAIL: a request was not refused with EIO: add=1 total=1326
+  |   FAIL: status device: takeovers=1, expected 0
+  |   FAIL: the survivors are left alone (0 of the old replicas are running, expected 1)
+  |   FAIL: the group's state was not replaced by the strangers': the survivor still holds 1325 ()
+  |   FAIL: the strangers were left alone: three counter_svc processes: 5 were seen in /proc, not 3 (pids: 858853403 858853406 859062304 859062306 859062307)
+  | S30 FAIL
+  |   FAIL  s30_takeover
+  caught    r01-takeover-one-survivor-enough: 36 failed checks in s30_takeover
+== r02-install-not-read-back: Review: a new replica is promoted when it accepts SET_STATE; its state is not read back and compared ==
+tests: s31_takeover_faults   options: S31_ONLY=2 S31_NEED_POLICY=1   the output must have a line matching: FAIL: slot 1 has the generation after the one that failed
+  |   FAIL: it is the third generation of slot 1 that was given the state and gave it back: no line of the proxy's log matches '^tmr_proxy: takeover: installed slot=1 gen=3 '
+  |   FAIL: slot 1 has the generation after the one that failed (2); the others their first new one (2 2)
+  |   FAIL: it is the third generation of slot 1 that was given the state and gave it back: no line of the proxy's log matches '^tmr_proxy: takeover: installed slot=1 gen=3 '
+  |   FAIL: status device: faults_detected=1, expected 0
+  |   FAIL: it is the third generation of slot 1 that was given the state and gave it back: no line of the proxy's log matches '^tmr_proxy: takeover: installed slot=1 gen=3 '
+  |   FAIL: it is the third generation of slot 1 that was given the state and gave it back: no line of the proxy's log matches '^tmr_proxy: takeover: installed slot=1 gen=3 '
+  |   FAIL: slots 1 and 2 have the generation after the one that kept a wrong state (2 2 2)
+  |   FAIL: totals differ from what the clients had acknowledged, 1325 (group=1324 slot0= slot1=1324 slot2=1324)
+  |   FAIL: status device: faults_detected=1, expected 0
+  |   FAIL: status device: faults_detected=1, expected 0
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    r02-install-not-read-back: 10 failed checks in s31_takeover_faults
+== r03-latch-cleared-at-start: Review: a proxy that finds SAFE_STOP in the record clears it and reads the survivors as if the group were serving ==
+tests: s31_takeover_faults   options: S31_ONLY=3 S31_NEED_POLICY=1   the output must have a line matching: FAIL: the proxy begins in SAFE_STOP
+  |   FAIL: the proxy begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: it asks no survivor: 3, expected 0
+  |   FAIL: the proxy begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: it asks no survivor: 3, expected 0
+  |   FAIL: the proxy begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: it asks no survivor: 3, expected 0
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    r03-latch-cleared-at-start: 6 failed checks in s31_takeover_faults
+== r04-intake-before-old-stopped: Review: after the commit the service name is attached and requests are taken while the old replicas still run; they are stopped after the first decided request ==
+tests: s30_takeover   options: S30_ONLY=1 S30_NEED_POLICY=1   the output must have a line matching: FAIL: the old replicas are gone
+  |   FAIL: the take-over was completed: no line of the proxy's log matches '^tmr_proxy: takeover completed: mode=TRIPLEX '
+  |   FAIL: status device: takeovers=0, expected 1
+  |   FAIL: the old replicas are gone (still there: 867749916 867749917 867749918)
+  |   FAIL: three counter_svc processes are running: 6 were seen in /proc, not 3 (pids: 867749916 867749917 867749918 868028447 868028448 868028449)
+  | S30 FAIL
+  |   FAIL  s30_takeover
+  caught    r04-intake-before-old-stopped: 4 failed checks in s30_takeover
+== r05-latch-after-refusal: Review: a running group that finds no majority refuses the request first and writes SAFE_STOP to the record after ==
+tests: s31_takeover_faults   options: S31_ONLY=4 S31_NEED_POLICY=1   the output must have a line matching: FAIL: the latch was written before the refusal
+  |   FAIL: the latch was written before the refusal: the record says SAFE_STOP, no_majority, at that instant (phase=SERVING reason=-)
+  |   FAIL: the proxy after it begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    r05-latch-after-refusal: 2 failed checks in s31_takeover_faults
+== r06-bytes-of-first-answer: Review: the state installed is the bytes of the first survivor that answered, whether or not it is one of the two that agree ==
+tests: s30_takeover   options: S30_ONLY=2,3 S30_NEED_POLICY=1   the output must have a line matching: FAIL: totals differ
+  |   FAIL: totals differ from what the clients had acknowledged, 1325 (group=1317 slot0=1317 slot1=1317 slot2=1317)
+  | S30 FAIL
+  |   FAIL  s30_takeover
+  caught    r06-bytes-of-first-answer: 1 failed checks in s30_takeover
+== r07-state-not-checked-against-digest: Review: a survivor's GET_STATE bytes are not checked against the digest it gave, so bytes that no two replicas agreed on can be taken ==
+tests: s30_takeover   options: S30_ONLY=2,3 S30_NEED_POLICY=1   the output must have a line matching: FAIL: totals differ
+  |   FAIL: it is not counted: no line of the proxy's log matches '^tmr_proxy: takeover: survivor slot=0 gen=1 pid=[0-9]+ absent kind=bad_state$'
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=1,2 of survivors=2$'
+  |   FAIL: totals differ from what the clients had acknowledged, 1325 (group=1324 slot0=1324 slot1=1324 slot2=1324)
+  |   FAIL: it is not counted: no line of the proxy's log matches '^tmr_proxy: takeover: survivor slot=1 gen=1 pid=[0-9]+ absent kind=bad_state$'
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,2 of survivors=2$'
+  |   FAIL: it is not counted: no line of the proxy's log matches '^tmr_proxy: takeover: survivor slot=2 gen=1 pid=[0-9]+ absent kind=bad_state$'
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,1 of survivors=2$'
+  | S30 FAIL
+  |   FAIL  s30_takeover
+  caught    r07-state-not-checked-against-digest: 7 failed checks in s30_takeover
+== r08-orderly-stop-ends-takeover: Review: an orderly stop (SIGTERM) in the middle of a take-over writes ENDED, so the next proxy forms a new group and the survivors' state is given up ==
+tests: s31_takeover_faults   options: S31_ONLY=1 S31_NEED_POLICY=1   the output must have a line matching: FAIL: record: phase=ENDED
+  |   FAIL: record: phase=ENDED, expected TAKEOVER
+  |   FAIL: the next proxy reads the survivors: no line of the proxy's log matches '^tmr_proxy: keep: start=read$'
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,1,2 of survivors=3$'
+  |   FAIL: the take-over was completed: no line of the proxy's log matches '^tmr_proxy: takeover completed: mode=TRIPLEX '
+  |   FAIL: status device: takeovers=0, expected 1
+  |   FAIL: the old replicas are gone (still there: 889692187 889692188 889692189)
+  |   FAIL: three counter_svc processes are running: 6 were seen in /proc, not 3 (pids: 889692187 889692188 889692189 889937951 889937952 889937953)
+  |   FAIL: totals differ from what the clients had acknowledged, 1325 (group=0 slot0=0 slot1=0 slot2=0)
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    r08-orderly-stop-ends-takeover: 8 failed checks in s31_takeover_faults
+== r09-unchecked-process-stopped: Review: a process the record names is sent SIGKILL even when the connection to its name did not lead to its pid ==
+tests: s30_takeover   options: S30_ONLY=10 S30_NEED_POLICY=1   the output must have a line matching: FAIL: the process that could not be checked was left alone
+  |   FAIL: the process that could not be checked was left alone (pid 891543581)
+  |   FAIL: four counter_svc processes: the three new ones and the one that was left alone: 3 were seen in /proc, not 4 (pids: 891846685 891854879 891854880)
+  | S30 FAIL
+  |   FAIL  s30_takeover
+  caught    r09-unchecked-process-stopped: 2 failed checks in s30_takeover
+== r10-record-older-copy-wins: Review: of the two copies of the record the older one counts, so the last write (the latch among them) is not seen by the next proxy ==
+tests: s31_takeover_faults   options: S31_ONLY=3 S31_NEED_POLICY=1   the output must have a line matching: FAIL: the proxy begins in SAFE_STOP
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=safe_stop reason=no_majority$'
+  |   FAIL: status device: mode=TRIPLEX, expected SAFE_STOP
+  |   FAIL: status device: keep_phase=SERVING, expected SAFE_STOP
+  |   FAIL: status device: keep_reason=-, expected no_majority
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected no_majority
+  |   FAIL: status device: starts=3, expected 0
+  |   FAIL: a request was not refused with EIO: add=1 total=1
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: the proxy begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: status device: mode=TRIPLEX, expected SAFE_STOP
+  |   FAIL: status device: keep_phase=SERVING, expected SAFE_STOP
+  |   FAIL: status device: keep_reason=-, expected no_majority
+  |   FAIL: record: phase=SERVING, expected SAFE_STOP
+  |   FAIL: record: reason=-, expected no_majority
+  |   FAIL: status device: starts=3, expected 0
+  |   FAIL: a request was not refused with EIO: add=1 total=1
+  |   FAIL: the three survivors are left alone (0 running)
+  |   FAIL: record: phase=ENDED, expected SAFE_STOP
+  |   FAIL: the proxy begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: it asks no survivor: 3, expected 0
+  |   FAIL: status device: keep_reason=too_few, expected no_majority
+  |   FAIL: record: reason=too_few, expected no_majority
+  |   FAIL: the three survivors are left alone (0 running)
+  |   FAIL: nothing was started: 0 were seen in /proc, not 3 (pids:)
+  |   FAIL: the proxy begins in SAFE_STOP: no line of the proxy's log matches '^tmr_proxy: keep: start=safe_stop$'
+  |   FAIL: it asks no survivor: 3, expected 0
+  |   FAIL: status device: keep_reason=too_few, expected no_majority
+  |   FAIL: record: reason=too_few, expected no_majority
+  |   FAIL: the three survivors are left alone (0 running)
+  |   FAIL: nothing was started: 0 were seen in /proc, not 3 (pids:)
+  |   FAIL: the proxy's verdict: no line of the proxy's log matches '^tmr_proxy: takeover: verdict=take_over digest=[0-9a-f]{16} agree=0,1,2 of survivors=3$'
+  |   FAIL: the take-over was completed: no line of the proxy's log matches '^tmr_proxy: takeover completed: mode=TRIPLEX '
+  |   FAIL: status device: mode=SAFE_STOP, expected TRIPLEX
+  |   FAIL: status device: keep_phase=SAFE_STOP, expected SERVING
+  |   FAIL: status device: takeovers=0, expected 1
+  |   FAIL: slot 0 has no process
+  |   FAIL: slot 1 has no process
+  |   FAIL: slot 2 has no process
+  |   FAIL: the old replicas are gone (still there: 894193693 894205980 894205982)
+  |   FAIL: totals differ from what the clients had acknowledged, 495 (group= slot0= slot1= slot2=)
+  | S31 FAIL
+  |   FAIL  s31_takeover_faults
+  caught    r10-record-older-copy-wins: 41 failed checks in s31_takeover_faults
+== d53-long-service-name-taken: A service name longer than 96 characters is taken, and its replicas' names are cut ==
+tests: s35_long_names   options: S35_ONLY=2   the output must have a line matching: FAIL: it said that 96 characters is the most
+  |   FAIL: a proxy for a name of 97 characters is still running after 5 s
+  |   FAIL: it said that 96 characters is the most
+  |   FAIL: no replica was started
+  | S35 FAIL
+  |   FAIL  s35_long_names
+  caught    d53-long-service-name-taken: 3 failed checks in s35_long_names
+== d54-replica-name-cut: A replica's name is built in 96 bytes again, so a long service name loses its suffix and the three slots share one name ==
+tests: s35_long_names   options: S35_ONLY=1   the output must have a line matching: FAIL: tmr_proxy did not attach the name
+  |   FAIL: tmr_proxy did not attach the name long.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  | tmr_proxy: fatal: replica slot=1 did not start in 5 attempts; the group cannot form
+  | S35 FAIL
+  |   FAIL  s35_long_names
+  caught    d54-replica-name-cut: 1 failed checks in s35_long_names
+== the unchanged code is built and deployed again ==
+done
+== summary ==
+  caught    d01-crosscheck-skipped   by s14_resync_step_faults (17 failed checks)
+  caught    d02-verify-no-compare   by s14_resync_step_faults (8 failed checks)
+  caught    d03-admit-one-in-snapshot   by s15_requests_during_resync (10 failed checks)
+  caught    d04-crosscheck-prefix-only   by s14_resync_step_faults (11 failed checks)
+  caught    d05-verify-ignores-length   by s14_resync_step_faults (6 failed checks)
+  caught    d06-no-zero-fill   by s14_resync_step_faults (9 failed checks)
+  caught    d07-deadline-from-cut   by s14_resync_step_faults (13 failed checks)
+  caught    d08-limit-off-by-one   by s12_faults_under_load (10 failed checks)
+  caught    d09-failed-resync-free   by s14_resync_step_faults (16 failed checks)
+  caught    d10-late-donor-kept   by s06_fault_during_resync (26 failed checks)
+  caught    d11-empty-state-refused   by s14_resync_step_faults (10 failed checks)
+  caught    d12-no-drain   by s14_resync_step_faults (16 failed checks)
+  caught    d13-lib-short-read   by s17_state_contract (5 failed checks)
+  caught    d14-any-local-sender   by s19_replica_direct_access (44 failed checks)
+  caught    d15-resync-never-verified   by s18_random_faults (1 failed checks)
+  caught    d16-bare-takes-any-ctl   by s19_replica_direct_access (11 failed checks)
+  caught    d17-guard-counts-idle   by s21_guard_quiet (55 failed checks)
+  caught    d18-scrub-no-compare   by s23_state_scrub (32 failed checks)
+  caught    d19-scrub-no-drain   by s23_state_scrub (8 failed checks)
+  caught    d20-scrub-blames-majority   by s23_state_scrub (48 failed checks)
+  caught    d21-scrub-intake-open   by s23_state_scrub (3 failed checks)
+  caught    d22-scrub-late-replica-kept   by s23_state_scrub (15 failed checks)
+  caught    d23-ctl-restart-in-duplex   by s24_operator_ctl (27 failed checks)
+  caught    d24-ctl-reset-keeps-survivor   by s24_operator_ctl (16 failed checks)
+  caught    d25-ctl-program-every-slot   by s24_operator_ctl (6 failed checks)
+  caught    d26-ctl-program-any-state   by s24_operator_ctl (19 failed checks)
+  caught    d27-ctl-owned-by-service-user   by s27_not_root (6 failed checks)
+  caught    d28-ability-too-many   by s27_not_root (1 failed checks)
+  caught    d29-root-group-kept   by s27_not_root (5 failed checks)
+  caught    d30-service-keeps-what-it-has   by s27_not_root (4 failed checks)
+  caught    d31-missing-ability-not-fatal   by s27_not_root (3 failed checks)
+  caught    d32-client-keeps-root   by s27_not_root (2 failed checks)
+  caught    d33-policy-type-not-taken   by s28_policy (6 failed checks)
+  caught    d34-policy-type-failure-not-fatal   by s28_policy (1 failed checks)
+  caught    d35-pump-goes-on-without-an-answer   by s29_proxy_killed (6 failed checks)
+  caught    d36-lander-takes-no-answer-for-an-answer   by s29_proxy_killed (5 failed checks)
+  caught    d37-takeover-digests-not-compared   by s30_takeover (4 failed checks)
+  caught    d38-takeover-survivors-stopped-early   by s31_takeover_faults (30 failed checks)
+  caught    d39-takeover-committed-before-the-check   by s31_takeover_faults (12 failed checks)
+  caught    d40-latch-not-written   by s31_takeover_faults (21 failed checks)
+  caught    d41-starts-not-counted   by s31_takeover_faults (20 failed checks)
+  caught    d42-window-stays-four   by s30_takeover (1 failed checks)
+  caught    d43-lib-reader-may-set-state   by s32_takeover_access (2 failed checks)
+  caught    d44-lib-anybody-may-read   by s32_takeover_access (2 failed checks)
+  caught    d45-record-open-to-the-service-user   by s32_takeover_access (8 failed checks)
+  caught    d46-survivor-pid-not-compared   by s30_takeover (14 failed checks)
+  caught    d47-takeover-survivors-taken-to-agree   by s33_random_proxy_kills (26 failed checks)
+  caught    d48-two-survivors-never-enough   by s33_random_proxy_kills (1 failed checks)
+  caught    d49-answers-in-time-taken-out-as-late   by s31_takeover_faults (8 failed checks)
+  caught    d50-abandon-for-any-error   by s31_takeover_faults (12 failed checks)
+  caught    d51-entry-read-after-the-note   by s31_takeover_faults (4 failed checks)
+  caught    d52-deadline-change-without-k   by s34_deadline_without_k (1 failed checks)
+  caught    r01-takeover-one-survivor-enough   by s30_takeover (36 failed checks)
+  caught    r02-install-not-read-back   by s31_takeover_faults (10 failed checks)
+  caught    r03-latch-cleared-at-start   by s31_takeover_faults (6 failed checks)
+  caught    r04-intake-before-old-stopped   by s30_takeover (4 failed checks)
+  caught    r05-latch-after-refusal   by s31_takeover_faults (2 failed checks)
+  caught    r06-bytes-of-first-answer   by s30_takeover (1 failed checks)
+  caught    r07-state-not-checked-against-digest   by s30_takeover (7 failed checks)
+  caught    r08-orderly-stop-ends-takeover   by s31_takeover_faults (8 failed checks)
+  caught    r09-unchecked-process-stopped   by s30_takeover (2 failed checks)
+  caught    r10-record-older-copy-wins   by s31_takeover_faults (41 failed checks)
+  caught    d53-long-service-name-taken   by s35_long_names (3 failed checks)
+  caught    d54-replica-name-cut   by s35_long_names (1 failed checks)
+ALL 64 DEFECTS CAUGHT
+== result: PASS ==

@@ -1,0 +1,11 @@
+--- a/src/core/record.c
++++ b/src/core/record.c
+@@ -147,7 +147,7 @@
+     bool va = tk_record_decode(a, &ra);
+     bool vb = tk_record_decode(b, &rb);
+ 
+-    if (va && (!vb || ra.seq >= rb.seq)) {
++    if (va && (!vb || ra.seq <= rb.seq)) { /* DEFECT: the older copy counts */
+         *rec = ra;
+         return 0;
+     }

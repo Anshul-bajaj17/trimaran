@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -552,7 +552,7 @@
+         return;
+     }
+     (void)pthread_mutex_lock(&k.mtx);
+-    if (k.rec.phase != TK_SERVING && k.rec.phase != TK_FORMING) {
++    if (k.rec.phase != TK_SERVING && k.rec.phase != TK_FORMING && k.rec.phase != TK_TAKEOVER) { /* DEFECT */
+         /* SAFE_STOP is not undone by a stop, and a take-over that is not finished is not forgotten. */
+         (void)pthread_mutex_unlock(&k.mtx);
+         return;

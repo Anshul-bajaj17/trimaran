@@ -1,0 +1,13 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -956,8 +956,8 @@
+         } else if (rc != 0) {
+             snprintf(why, sizeof why, "set_state_error(status %ld)", rc);
+         } else {
+-            k.step[slot] = KS_VERIFY;
+-            ctl_send(rp, TMR_CTL_GET_STATE, NULL, 0);
++            k.step[slot] = KS_DONE; /* DEFECT: promoted without reading the state back */
++            lifecycle_promote(slot);
+             return true;
+         }
+     } else if (dead) {

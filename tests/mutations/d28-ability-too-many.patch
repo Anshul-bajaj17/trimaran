@@ -1,0 +1,10 @@
+--- a/src/common/privilege.c
++++ b/src/common/privilege.c
+@@ -26,6 +26,7 @@
+     { PROCMGR_AID_SPAWN, "spawn", KEEP_SELF, KEEP_NO },
+     { PROCMGR_AID_PROT_EXEC, "prot_exec", KEEP_SELF, KEEP_NO },
+     { PROCMGR_AID_MAP_FIXED, "map_fixed", KEEP_SELF, KEEP_NO },
++    { PROCMGR_AID_FORK, "fork", KEEP_SELF, KEEP_NO }, /* DEFECT: an ability the proxy does not need */
+ };
+ #define KEPT (sizeof kept / sizeof kept[0])
+ 

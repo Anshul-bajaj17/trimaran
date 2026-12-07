@@ -1,0 +1,601 @@
+seed,config,faults_planned,plan,flips_planned,flips_harmless_alone,clean_hash,trajectory_is_fault_free,landing,outcome,law,touchdown_mmps,wrong,refused,returns,hash,took_flip,took_corrupt,took_crash,took_hang,restarts,mode,detected,masked,by_mismatch,by_timeout,by_crash,by_scrub,resyncs,resyncs_aborted,no_majority,proxy_refused,scrubs,fatal
+1,tmr,2,hang@349:1 crash@415:0,0,0,63c3c4ec43619df7,yes,soft,LANDED,guidance,766,0,0,0,63c3c4ec43619df7,0,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,46,0
+1,single,2,hang@349:1 crash@415:0,0,0,63c3c4ec43619df7,no,hard,LANDED,backup,2930,0,61,0,4385e8e95bffb37a,0,0,0,1,0,,,,,,,,,,,,,
+1,bare,2,hang@349:1 crash@415:0,0,0,63c3c4ec43619df7,no,hard,LANDED,backup,2930,0,61,0,4385e8e95bffb37a,0,0,0,1,0,,,,,,,,,,,,,
+2,tmr,3,crash@147:1 flip@166:2:121:harmful hang@174:1,1,0,ae3dde8fad65320b,yes,soft,LANDED,guidance,767,0,0,0,ae3dde8fad65320b,1,0,1,1,3,TRIPLEX,3,3,1,1,1,0,3,0,0,0,45,0
+2,single,3,crash@147:1 flip@166:2:121:harmful hang@174:1,1,0,ae3dde8fad65320b,no,hard,LANDED,backup,2942,26,169,1,a2146f0c2e461906,1,0,1,1,1,,,,,,,,,,,,,
+2,bare,3,crash@147:1 flip@166:2:121:harmful hang@174:1,1,0,ae3dde8fad65320b,no,hard,LANDED,backup,2941,0,184,0,d0cfec72ba5ecef4,0,0,1,0,0,,,,,,,,,,,,,
+3,tmr,1,corrupt@124:0:81,0,0,0e17ba6f750c8d59,yes,soft,LANDED,guidance,762,0,0,0,0e17ba6f750c8d59,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+3,single,1,corrupt@124:0:81,0,0,0e17ba6f750c8d59,yes,soft,LANDED,guidance,762,1,0,0,0e17ba6f750c8d59,0,1,0,0,0,,,,,,,,,,,,,
+3,bare,1,corrupt@124:0:81,0,0,0e17ba6f750c8d59,yes,soft,LANDED,guidance,762,1,0,0,0e17ba6f750c8d59,0,1,0,0,0,,,,,,,,,,,,,
+4,tmr,1,hang@395:2,0,0,ffa6adc52247762e,yes,soft,LANDED,guidance,770,0,0,0,ffa6adc52247762e,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+4,single,1,hang@395:2,0,0,ffa6adc52247762e,no,hard,LANDED,backup,2947,0,40,0,84d4577f492c1d04,0,0,0,1,0,,,,,,,,,,,,,
+4,bare,1,hang@395:2,0,0,ffa6adc52247762e,no,hard,LANDED,backup,2947,0,40,0,84d4577f492c1d04,0,0,0,1,0,,,,,,,,,,,,,
+5,tmr,2,hang@161:1 corrupt@415:1:96,0,0,72f2495686615104,yes,soft,LANDED,guidance,779,0,0,0,72f2495686615104,0,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,47,0
+5,single,2,hang@161:1 corrupt@415:1:96,0,0,72f2495686615104,no,hard,LANDED,backup,2951,0,174,0,895fade14578b03e,0,0,0,1,0,,,,,,,,,,,,,
+5,bare,2,hang@161:1 corrupt@415:1:96,0,0,72f2495686615104,no,hard,LANDED,backup,2951,0,174,0,895fade14578b03e,0,0,0,1,0,,,,,,,,,,,,,
+6,tmr,2,flip@97:2:15:harmless hang@120:0,1,1,d6f74e6e68bdf3b9,yes,soft,LANDED,guidance,773,0,0,0,d6f74e6e68bdf3b9,1,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,46,0
+6,single,2,flip@97:2:15:harmless hang@120:0,1,1,d6f74e6e68bdf3b9,no,hard,LANDED,backup,2947,0,204,0,f54aa434c35fb463,1,0,0,1,0,,,,,,,,,,,,,
+6,bare,2,flip@97:2:15:harmless hang@120:0,1,1,d6f74e6e68bdf3b9,no,hard,LANDED,backup,2947,0,204,0,f54aa434c35fb463,1,0,0,1,0,,,,,,,,,,,,,
+7,tmr,3,hang@69:1 hang@107:2 hang@384:1,0,0,3bfca32c5f9968a7,yes,soft,LANDED,guidance,778,0,0,0,3bfca32c5f9968a7,0,0,0,3,3,TRIPLEX,3,3,0,3,0,0,3,0,0,0,41,0
+7,single,3,hang@69:1 hang@107:2 hang@384:1,0,0,3bfca32c5f9968a7,no,hard,LANDED,backup,2932,0,244,0,d05bfb0b08b0e2b9,0,0,0,1,0,,,,,,,,,,,,,
+7,bare,3,hang@69:1 hang@107:2 hang@384:1,0,0,3bfca32c5f9968a7,no,hard,LANDED,backup,2932,0,244,0,d05bfb0b08b0e2b9,0,0,0,1,0,,,,,,,,,,,,,
+8,tmr,2,corrupt@20:1:67 crash@49:0,0,0,4c1d3d33d3926c4b,yes,soft,LANDED,guidance,770,0,0,0,4c1d3d33d3926c4b,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,47,0
+8,single,2,corrupt@20:1:67 crash@49:0,0,0,4c1d3d33d3926c4b,no,soft,LANDED,guidance,770,227,1,1,950a115e7e661bda,0,1,1,0,1,,,,,,,,,,,,,
+8,bare,2,corrupt@20:1:67 crash@49:0,0,0,4c1d3d33d3926c4b,no,hard,LANDED,backup,2980,1,263,0,88f5362078e19ac7,0,1,1,0,0,,,,,,,,,,,,,
+9,tmr,2,flip@35:2:64:harmless corrupt@392:2:15,1,1,098e787590b286ba,yes,soft,LANDED,guidance,773,0,0,0,098e787590b286ba,1,1,0,0,2,TRIPLEX,2,2,1,0,0,1,2,0,0,0,48,0
+9,single,2,flip@35:2:64:harmless corrupt@392:2:15,1,1,098e787590b286ba,yes,soft,LANDED,guidance,773,1,0,0,098e787590b286ba,1,1,0,0,0,,,,,,,,,,,,,
+9,bare,2,flip@35:2:64:harmless corrupt@392:2:15,1,1,098e787590b286ba,yes,soft,LANDED,guidance,773,1,0,0,098e787590b286ba,1,1,0,0,0,,,,,,,,,,,,,
+10,tmr,1,hang@213:2,0,0,fd9f6d2450edb65f,yes,soft,LANDED,guidance,768,0,0,0,fd9f6d2450edb65f,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+10,single,1,hang@213:2,0,0,fd9f6d2450edb65f,no,hard,LANDED,backup,2952,0,139,0,555f19953273e773,0,0,0,1,0,,,,,,,,,,,,,
+10,bare,1,hang@213:2,0,0,fd9f6d2450edb65f,no,hard,LANDED,backup,2952,0,139,0,555f19953273e773,0,0,0,1,0,,,,,,,,,,,,,
+11,tmr,2,flip@190:0:49:harmless crash@409:2,1,1,6739c8112c009243,yes,soft,LANDED,guidance,771,0,0,0,6739c8112c009243,1,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+11,single,2,flip@190:0:49:harmless crash@409:2,1,1,6739c8112c009243,no,soft,LANDED,guidance,813,80,3,1,8d914a6a3f1e3d00,1,0,1,0,1,,,,,,,,,,,,,
+11,bare,2,flip@190:0:49:harmless crash@409:2,1,1,6739c8112c009243,no,hard,LANDED,backup,2922,0,35,0,1c24ca21078b30a8,1,0,1,0,0,,,,,,,,,,,,,
+12,tmr,1,flip@326:2:117:harmful,1,0,b1158a18fd5fb024,yes,soft,LANDED,guidance,764,0,0,0,b1158a18fd5fb024,1,0,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+12,single,1,flip@326:2:117:harmful,1,0,b1158a18fd5fb024,no,crashed,CRASHED,guidance,141637,406,0,0,ce5dd6618837b14d,1,0,0,0,0,,,,,,,,,,,,,
+12,bare,1,flip@326:2:117:harmful,1,0,b1158a18fd5fb024,no,crashed,CRASHED,guidance,141637,406,0,0,ce5dd6618837b14d,1,0,0,0,0,,,,,,,,,,,,,
+13,tmr,1,crash@231:1,0,0,148d574afa58273d,yes,soft,LANDED,guidance,779,0,0,0,148d574afa58273d,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+13,single,1,crash@231:1,0,0,148d574afa58273d,no,soft,LANDED,guidance,776,258,1,1,4a7429f49ddbe9c1,0,0,1,0,1,,,,,,,,,,,,,
+13,bare,1,crash@231:1,0,0,148d574afa58273d,no,hard,LANDED,backup,2965,0,127,0,09fdc64a47afa771,0,0,1,0,0,,,,,,,,,,,,,
+14,tmr,2,flip@61:0:71:harmful flip@196:0:116:harmful,2,0,a6c4b9e490570db4,yes,soft,LANDED,guidance,764,0,0,0,a6c4b9e490570db4,2,0,0,0,2,TRIPLEX,2,2,2,0,0,0,2,0,0,0,49,0
+14,single,2,flip@61:0:71:harmful flip@196:0:116:harmful,2,0,a6c4b9e490570db4,no,crashed,CRASHED,guidance,57240,285,0,0,ab2ae062389da29e,2,0,0,0,0,,,,,,,,,,,,,
+14,bare,2,flip@61:0:71:harmful flip@196:0:116:harmful,2,0,a6c4b9e490570db4,no,crashed,CRASHED,guidance,57240,285,0,0,ab2ae062389da29e,2,0,0,0,0,,,,,,,,,,,,,
+15,tmr,1,hang@174:2,0,0,472bd42cd68fcac2,yes,soft,LANDED,guidance,758,0,0,0,472bd42cd68fcac2,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+15,single,1,hang@174:2,0,0,472bd42cd68fcac2,no,hard,LANDED,backup,2944,0,165,0,32291e399ebf7f90,0,0,0,1,0,,,,,,,,,,,,,
+15,bare,1,hang@174:2,0,0,472bd42cd68fcac2,no,hard,LANDED,backup,2944,0,165,0,32291e399ebf7f90,0,0,0,1,0,,,,,,,,,,,,,
+16,tmr,2,crash@287:1 flip@354:0:44:harmless,1,1,5b9e189df44eccaf,yes,soft,LANDED,guidance,775,0,0,0,5b9e189df44eccaf,1,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+16,single,2,crash@287:1 flip@354:0:44:harmless,1,1,5b9e189df44eccaf,no,soft,LANDED,guidance,774,201,2,1,2a0fd67ee91d1325,1,0,1,0,1,,,,,,,,,,,,,
+16,bare,2,crash@287:1 flip@354:0:44:harmless,1,1,5b9e189df44eccaf,no,hard,LANDED,backup,2925,0,94,0,a6460966a816e5e9,0,0,1,0,0,,,,,,,,,,,,,
+17,tmr,1,hang@353:1,0,0,7e39a114597376fb,yes,soft,LANDED,guidance,785,0,0,0,7e39a114597376fb,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+17,single,1,hang@353:1,0,0,7e39a114597376fb,no,hard,LANDED,backup,2935,0,59,0,3b7a02a88659a2ad,0,0,0,1,0,,,,,,,,,,,,,
+17,bare,1,hang@353:1,0,0,7e39a114597376fb,no,hard,LANDED,backup,2935,0,59,0,3b7a02a88659a2ad,0,0,0,1,0,,,,,,,,,,,,,
+18,tmr,2,hang@28:1 corrupt@187:0:23,0,0,aa18ec2c35c44fbd,yes,soft,LANDED,guidance,771,0,0,0,aa18ec2c35c44fbd,0,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,45,0
+18,single,2,hang@28:1 corrupt@187:0:23,0,0,aa18ec2c35c44fbd,no,hard,LANDED,backup,2910,0,285,0,0b21063f1b9eb4a6,0,0,0,1,0,,,,,,,,,,,,,
+18,bare,2,hang@28:1 corrupt@187:0:23,0,0,aa18ec2c35c44fbd,no,hard,LANDED,backup,2910,0,285,0,0b21063f1b9eb4a6,0,0,0,1,0,,,,,,,,,,,,,
+19,tmr,3,hang@47:1 crash@94:1 flip@197:0:42:harmless,1,1,3c449c69609a949e,yes,soft,LANDED,guidance,785,0,0,0,3c449c69609a949e,1,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,46,0
+19,single,3,hang@47:1 crash@94:1 flip@197:0:42:harmless,1,1,3c449c69609a949e,no,hard,LANDED,backup,2932,0,266,0,2018cac30f80a59f,0,0,0,1,0,,,,,,,,,,,,,
+19,bare,3,hang@47:1 crash@94:1 flip@197:0:42:harmless,1,1,3c449c69609a949e,no,hard,LANDED,backup,2932,0,266,0,2018cac30f80a59f,0,0,0,1,0,,,,,,,,,,,,,
+20,tmr,3,flip@113:0:44:harmless crash@183:0 hang@214:1,1,1,264da5d4ccd3e689,yes,soft,LANDED,guidance,764,0,0,0,264da5d4ccd3e689,1,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,45,0
+20,single,3,flip@113:0:44:harmless crash@183:0 hang@214:1,1,1,264da5d4ccd3e689,no,hard,LANDED,backup,2944,28,139,1,ee9f07fce80ea878,1,0,1,1,1,,,,,,,,,,,,,
+20,bare,3,flip@113:0:44:harmless crash@183:0 hang@214:1,1,1,264da5d4ccd3e689,no,hard,LANDED,backup,2936,0,159,0,81c1c9cbda67309f,1,0,1,0,0,,,,,,,,,,,,,
+21,tmr,3,crash@41:2 hang@120:2 flip@148:1:20:harmless,1,1,b0363285bc002941,yes,soft,LANDED,guidance,777,0,0,0,b0363285bc002941,1,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,46,0
+21,single,3,crash@41:2 hang@120:2 flip@148:1:20:harmless,1,1,b0363285bc002941,no,hard,LANDED,backup,2942,10,206,1,203dbd1cf292bd82,0,0,1,1,1,,,,,,,,,,,,,
+21,bare,3,crash@41:2 hang@120:2 flip@148:1:20:harmless,1,1,b0363285bc002941,no,hard,LANDED,backup,2951,0,271,0,5a44c1ac314674c8,0,0,1,0,0,,,,,,,,,,,,,
+22,tmr,2,hang@89:2 flip@356:0:22:harmless,1,1,52af682ed4b0ecd5,yes,soft,LANDED,guidance,769,0,0,0,52af682ed4b0ecd5,1,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,46,0
+22,single,2,hang@89:2 flip@356:0:22:harmless,1,1,52af682ed4b0ecd5,no,hard,LANDED,backup,2925,0,228,0,14bb26cb2daa5eee,0,0,0,1,0,,,,,,,,,,,,,
+22,bare,2,hang@89:2 flip@356:0:22:harmless,1,1,52af682ed4b0ecd5,no,hard,LANDED,backup,2925,0,228,0,14bb26cb2daa5eee,0,0,0,1,0,,,,,,,,,,,,,
+23,tmr,2,flip@249:0:103:harmful corrupt@267:1:28,1,0,afa525be3821a473,yes,soft,LANDED,guidance,783,0,0,0,afa525be3821a473,1,1,0,0,2,TRIPLEX,2,2,2,0,0,0,2,0,0,0,48,0
+23,single,2,flip@249:0:103:harmful corrupt@267:1:28,1,0,afa525be3821a473,no,soft,LANDED,guidance,785,251,0,0,a79e38584a68a36c,1,1,0,0,0,,,,,,,,,,,,,
+23,bare,2,flip@249:0:103:harmful corrupt@267:1:28,1,0,afa525be3821a473,no,soft,LANDED,guidance,785,251,0,0,a79e38584a68a36c,1,1,0,0,0,,,,,,,,,,,,,
+24,tmr,1,flip@207:0:51:harmless,1,1,24702aa264c2388b,yes,soft,LANDED,guidance,784,0,0,0,24702aa264c2388b,1,0,0,0,0,TRIPLEX,0,0,0,0,0,0,0,0,0,0,49,0
+24,single,1,flip@207:0:51:harmless,1,1,24702aa264c2388b,yes,soft,LANDED,guidance,784,0,0,0,24702aa264c2388b,1,0,0,0,0,,,,,,,,,,,,,
+24,bare,1,flip@207:0:51:harmless,1,1,24702aa264c2388b,yes,soft,LANDED,guidance,784,0,0,0,24702aa264c2388b,1,0,0,0,0,,,,,,,,,,,,,
+25,tmr,2,flip@132:1:59:harmless flip@306:1:70:harmful,2,1,f62010703b57ee77,yes,soft,LANDED,guidance,756,0,0,0,f62010703b57ee77,2,0,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+25,single,2,flip@132:1:59:harmless flip@306:1:70:harmful,2,1,f62010703b57ee77,no,soft,LANDED,guidance,756,14,0,0,d32195ecb651f9bb,2,0,0,0,0,,,,,,,,,,,,,
+25,bare,2,flip@132:1:59:harmless flip@306:1:70:harmful,2,1,f62010703b57ee77,no,soft,LANDED,guidance,756,14,0,0,d32195ecb651f9bb,2,0,0,0,0,,,,,,,,,,,,,
+26,tmr,3,hang@29:0 flip@298:0:65:harmful crash@406:2,1,0,04a46887b41790af,yes,soft,LANDED,guidance,764,0,0,0,04a46887b41790af,1,0,1,1,3,TRIPLEX,3,3,0,1,1,1,3,0,0,0,46,0
+26,single,3,hang@29:0 flip@298:0:65:harmful crash@406:2,1,0,04a46887b41790af,no,hard,LANDED,backup,2943,0,283,0,a841d483368a9776,0,0,0,1,0,,,,,,,,,,,,,
+26,bare,3,hang@29:0 flip@298:0:65:harmful crash@406:2,1,0,04a46887b41790af,no,hard,LANDED,backup,2943,0,283,0,a841d483368a9776,0,0,0,1,0,,,,,,,,,,,,,
+27,tmr,3,corrupt@203:1:16 flip@287:2:32:harmless hang@364:2,1,1,b37a20bd2ab0e01c,yes,soft,LANDED,guidance,761,0,0,0,b37a20bd2ab0e01c,1,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,46,0
+27,single,3,corrupt@203:1:16 flip@287:2:32:harmless hang@364:2,1,1,b37a20bd2ab0e01c,no,hard,LANDED,backup,2930,1,54,0,0cf2732b606f7e7a,1,1,0,1,0,,,,,,,,,,,,,
+27,bare,3,corrupt@203:1:16 flip@287:2:32:harmless hang@364:2,1,1,b37a20bd2ab0e01c,no,hard,LANDED,backup,2930,1,54,0,0cf2732b606f7e7a,1,1,0,1,0,,,,,,,,,,,,,
+28,tmr,1,corrupt@167:1:88,0,0,a396b4fc6938bbbc,yes,soft,LANDED,guidance,768,0,0,0,a396b4fc6938bbbc,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,48,0
+28,single,1,corrupt@167:1:88,0,0,a396b4fc6938bbbc,yes,soft,LANDED,guidance,768,1,0,0,a396b4fc6938bbbc,0,1,0,0,0,,,,,,,,,,,,,
+28,bare,1,corrupt@167:1:88,0,0,a396b4fc6938bbbc,yes,soft,LANDED,guidance,768,1,0,0,a396b4fc6938bbbc,0,1,0,0,0,,,,,,,,,,,,,
+29,tmr,1,crash@181:0,0,0,2a1381f44628f73f,yes,soft,LANDED,guidance,771,0,0,0,2a1381f44628f73f,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+29,single,1,crash@181:0,0,0,2a1381f44628f73f,no,soft,LANDED,guidance,763,308,3,1,291b74d62c98a614,0,0,1,0,1,,,,,,,,,,,,,
+29,bare,1,crash@181:0,0,0,2a1381f44628f73f,no,hard,LANDED,backup,2961,0,160,0,d1b18cc1b4e0c15f,0,0,1,0,0,,,,,,,,,,,,,
+30,tmr,1,crash@49:2,0,0,b7718f4d857e0a4e,yes,soft,LANDED,guidance,770,0,0,0,b7718f4d857e0a4e,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+30,single,1,crash@49:2,0,0,b7718f4d857e0a4e,no,soft,LANDED,guidance,770,335,3,1,4f5404f828e321cc,0,0,1,0,1,,,,,,,,,,,,,
+30,bare,1,crash@49:2,0,0,b7718f4d857e0a4e,no,hard,LANDED,backup,2930,0,264,0,535ae7d2f57c0c35,0,0,1,0,0,,,,,,,,,,,,,
+31,tmr,3,flip@107:1:82:harmful corrupt@177:2:39 flip@204:2:125:harmful,2,0,5c6b01de72296a27,yes,soft,LANDED,guidance,776,0,0,0,5c6b01de72296a27,2,1,0,0,3,TRIPLEX,3,3,3,0,0,0,3,0,0,0,46,0
+31,single,3,flip@107:1:82:harmful corrupt@177:2:39 flip@204:2:125:harmful,2,0,5c6b01de72296a27,no,crashed,CRASHED,guidance,157892,2119,0,0,f4f445da131291ef,2,1,0,0,0,,,,,,,,,,,,,
+31,bare,3,flip@107:1:82:harmful corrupt@177:2:39 flip@204:2:125:harmful,2,0,5c6b01de72296a27,no,crashed,CRASHED,guidance,157892,2119,0,0,f4f445da131291ef,2,1,0,0,0,,,,,,,,,,,,,
+32,tmr,3,hang@183:2 crash@188:1 corrupt@250:1:121,0,0,b294bf82dc618c42,no,hard,LANDED,backup,2933,0,156,0,abec390a83de6ec3,0,0,1,1,0,SAFE_STOP,2,1,0,1,1,0,0,0,1,155,18,0
+32,single,3,hang@183:2 crash@188:1 corrupt@250:1:121,0,0,b294bf82dc618c42,no,hard,LANDED,backup,2937,0,159,0,96193af3b7252eed,0,0,0,1,0,,,,,,,,,,,,,
+32,bare,3,hang@183:2 crash@188:1 corrupt@250:1:121,0,0,b294bf82dc618c42,no,hard,LANDED,backup,2937,0,159,0,96193af3b7252eed,0,0,0,1,0,,,,,,,,,,,,,
+33,tmr,3,hang@62:2 corrupt@227:2:105 flip@353:0:27:harmless,1,1,1f997c0c51488cba,yes,soft,LANDED,guidance,781,0,0,0,1f997c0c51488cba,1,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,46,0
+33,single,3,hang@62:2 corrupt@227:2:105 flip@353:0:27:harmless,1,1,1f997c0c51488cba,no,hard,LANDED,backup,2922,0,251,0,febc7c62848e61e0,0,0,0,1,0,,,,,,,,,,,,,
+33,bare,3,hang@62:2 corrupt@227:2:105 flip@353:0:27:harmless,1,1,1f997c0c51488cba,no,hard,LANDED,backup,2922,0,251,0,febc7c62848e61e0,0,0,0,1,0,,,,,,,,,,,,,
+34,tmr,3,flip@153:0:103:harmful hang@267:0 flip@337:0:48:harmless,2,1,81ab3bb532d3c95e,yes,soft,LANDED,guidance,777,0,0,0,81ab3bb532d3c95e,2,0,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,47,0
+34,single,3,flip@153:0:103:harmful hang@267:0 flip@337:0:48:harmless,2,1,81ab3bb532d3c95e,no,hard,LANDED,backup,2934,114,105,0,e261d5db70fe520f,1,0,0,1,0,,,,,,,,,,,,,
+34,bare,3,flip@153:0:103:harmful hang@267:0 flip@337:0:48:harmless,2,1,81ab3bb532d3c95e,no,hard,LANDED,backup,2934,114,105,0,e261d5db70fe520f,1,0,0,1,0,,,,,,,,,,,,,
+35,tmr,1,hang@204:0,0,0,6c8d1da4124dfc46,yes,soft,LANDED,guidance,770,0,0,0,6c8d1da4124dfc46,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+35,single,1,hang@204:0,0,0,6c8d1da4124dfc46,no,hard,LANDED,backup,2932,0,145,0,31af917cfe40b643,0,0,0,1,0,,,,,,,,,,,,,
+35,bare,1,hang@204:0,0,0,6c8d1da4124dfc46,no,hard,LANDED,backup,2932,0,145,0,31af917cfe40b643,0,0,0,1,0,,,,,,,,,,,,,
+36,tmr,1,crash@312:1,0,0,0ea0bee89aecb061,yes,soft,LANDED,guidance,769,0,0,0,0ea0bee89aecb061,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+36,single,1,crash@312:1,0,0,0ea0bee89aecb061,no,soft,LANDED,guidance,769,176,3,1,9065952b5c18aa42,0,0,1,0,1,,,,,,,,,,,,,
+36,bare,1,crash@312:1,0,0,0ea0bee89aecb061,no,hard,LANDED,backup,2942,0,80,0,b029efc221fd7d9a,0,0,1,0,0,,,,,,,,,,,,,
+37,tmr,3,hang@240:1 crash@261:0 hang@267:0,0,0,342e0b82869f047b,no,hard,LANDED,backup,2941,0,109,0,6b370d561cd20671,0,0,1,1,0,SAFE_STOP,2,1,0,1,1,0,0,0,1,108,23,0
+37,single,3,hang@240:1 crash@261:0 hang@267:0,0,0,342e0b82869f047b,no,hard,LANDED,backup,2936,0,122,0,7ac844c75cc1f962,0,0,0,1,0,,,,,,,,,,,,,
+37,bare,3,hang@240:1 crash@261:0 hang@267:0,0,0,342e0b82869f047b,no,hard,LANDED,backup,2936,0,122,0,7ac844c75cc1f962,0,0,0,1,0,,,,,,,,,,,,,
+38,tmr,3,flip@206:2:90:harmful crash@225:0 corrupt@344:2:16,1,0,d37eacb2230beb4d,yes,soft,LANDED,guidance,771,0,0,0,d37eacb2230beb4d,1,1,1,0,3,TRIPLEX,3,3,2,0,1,0,3,0,0,0,47,0
+38,single,3,flip@206:2:90:harmful crash@225:0 corrupt@344:2:16,1,0,d37eacb2230beb4d,no,soft,LANDED,guidance,769,272,2,1,dca2947c09aa181b,1,1,1,0,1,,,,,,,,,,,,,
+38,bare,3,flip@206:2:90:harmful crash@225:0 corrupt@344:2:16,1,0,d37eacb2230beb4d,no,hard,LANDED,backup,2927,19,124,0,1f5af3ad0f244063,1,0,1,0,0,,,,,,,,,,,,,
+39,tmr,3,hang@85:2 flip@179:2:122:harmful hang@288:1,1,0,01544911d8824233,yes,soft,LANDED,guidance,778,0,0,0,01544911d8824233,1,0,0,2,3,TRIPLEX,3,3,1,2,0,0,3,0,0,0,43,0
+39,single,3,hang@85:2 flip@179:2:122:harmful hang@288:1,1,0,01544911d8824233,no,hard,LANDED,backup,2933,0,231,0,e279f301c20c6f44,0,0,0,1,0,,,,,,,,,,,,,
+39,bare,3,hang@85:2 flip@179:2:122:harmful hang@288:1,1,0,01544911d8824233,no,hard,LANDED,backup,2933,0,231,0,e279f301c20c6f44,0,0,0,1,0,,,,,,,,,,,,,
+40,tmr,3,corrupt@164:1:0 corrupt@326:1:92 crash@329:1,0,0,72bf7d0743c9096a,yes,soft,LANDED,guidance,756,0,0,0,72bf7d0743c9096a,0,2,0,0,2,TRIPLEX,2,2,2,0,0,0,2,0,0,0,48,0
+40,single,3,corrupt@164:1:0 corrupt@326:1:92 crash@329:1,0,0,72bf7d0743c9096a,no,soft,LANDED,guidance,780,160,4,1,1e47df30a8f2e88d,0,2,1,0,1,,,,,,,,,,,,,
+40,bare,3,corrupt@164:1:0 corrupt@326:1:92 crash@329:1,0,0,72bf7d0743c9096a,no,hard,LANDED,backup,2941,2,71,0,470ff0e7a8beef10,0,2,1,0,0,,,,,,,,,,,,,
+41,tmr,3,flip@201:1:107:harmful hang@268:1 flip@413:2:73:harmful,2,0,6984e3a989f3690e,yes,soft,LANDED,guidance,773,0,0,0,6984e3a989f3690e,2,0,0,1,3,TRIPLEX,3,3,2,1,0,0,3,0,0,0,46,0
+41,single,3,flip@201:1:107:harmful hang@268:1 flip@413:2:73:harmful,2,0,6984e3a989f3690e,no,hard,LANDED,backup,2946,67,106,0,451826ea947566b3,1,0,0,1,0,,,,,,,,,,,,,
+41,bare,3,flip@201:1:107:harmful hang@268:1 flip@413:2:73:harmful,2,0,6984e3a989f3690e,no,hard,LANDED,backup,2946,67,106,0,451826ea947566b3,1,0,0,1,0,,,,,,,,,,,,,
+42,tmr,2,crash@133:1 corrupt@201:2:6,0,0,d8800c2257cacc0c,yes,soft,LANDED,guidance,771,0,0,0,d8800c2257cacc0c,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+42,single,2,crash@133:1 corrupt@201:2:6,0,0,d8800c2257cacc0c,no,soft,LANDED,guidance,770,360,1,1,018282fe8a2510b7,0,1,1,0,1,,,,,,,,,,,,,
+42,bare,2,crash@133:1 corrupt@201:2:6,0,0,d8800c2257cacc0c,no,hard,LANDED,backup,2941,0,195,0,4457efbabfc3ae65,0,0,1,0,0,,,,,,,,,,,,,
+43,tmr,3,flip@158:2:31:harmless hang@265:2 crash@268:2,1,1,0f8f0bad33bb0b63,yes,soft,LANDED,guidance,763,0,0,0,0f8f0bad33bb0b63,1,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+43,single,3,flip@158:2:31:harmless hang@265:2 crash@268:2,1,1,0f8f0bad33bb0b63,no,hard,LANDED,backup,2945,0,106,0,e1d28aa0ad7c0ff2,1,0,0,1,0,,,,,,,,,,,,,
+43,bare,3,flip@158:2:31:harmless hang@265:2 crash@268:2,1,1,0f8f0bad33bb0b63,no,hard,LANDED,backup,2945,0,106,0,e1d28aa0ad7c0ff2,1,0,0,1,0,,,,,,,,,,,,,
+44,tmr,2,crash@59:1 corrupt@270:2:24,0,0,3780edf606b55e36,yes,soft,LANDED,guidance,775,0,0,0,3780edf606b55e36,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,47,0
+44,single,2,crash@59:1 corrupt@270:2:24,0,0,3780edf606b55e36,no,soft,LANDED,guidance,776,440,1,1,2e982f7e3e20eb9e,0,1,1,0,1,,,,,,,,,,,,,
+44,bare,2,crash@59:1 corrupt@270:2:24,0,0,3780edf606b55e36,no,hard,LANDED,backup,2933,0,254,0,46a36975bddd2f37,0,0,1,0,0,,,,,,,,,,,,,
+45,tmr,2,crash@86:1 corrupt@360:1:93,0,0,3f436dfabec3d8c3,yes,soft,LANDED,guidance,771,0,0,0,3f436dfabec3d8c3,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+45,single,2,crash@86:1 corrupt@360:1:93,0,0,3f436dfabec3d8c3,no,soft,LANDED,guidance,770,412,1,1,f6f6162ed57c1565,0,1,1,0,1,,,,,,,,,,,,,
+45,bare,2,crash@86:1 corrupt@360:1:93,0,0,3f436dfabec3d8c3,no,hard,LANDED,backup,2933,0,230,0,b6819eedcc88f220,0,0,1,0,0,,,,,,,,,,,,,
+46,tmr,1,hang@112:0,0,0,07903bc2151bd83c,yes,soft,LANDED,guidance,781,0,0,0,07903bc2151bd83c,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+46,single,1,hang@112:0,0,0,07903bc2151bd83c,no,hard,LANDED,backup,2940,0,210,0,e199d17535e5be65,0,0,0,1,0,,,,,,,,,,,,,
+46,bare,1,hang@112:0,0,0,07903bc2151bd83c,no,hard,LANDED,backup,2940,0,210,0,e199d17535e5be65,0,0,0,1,0,,,,,,,,,,,,,
+47,tmr,2,hang@141:1 crash@315:2,0,0,3c9252efa5da2b55,yes,soft,LANDED,guidance,774,0,0,0,3c9252efa5da2b55,0,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,47,0
+47,single,2,hang@141:1 crash@315:2,0,0,3c9252efa5da2b55,no,hard,LANDED,backup,2946,0,189,0,8ff9f77d9759cb53,0,0,0,1,0,,,,,,,,,,,,,
+47,bare,2,hang@141:1 crash@315:2,0,0,3c9252efa5da2b55,no,hard,LANDED,backup,2946,0,189,0,8ff9f77d9759cb53,0,0,0,1,0,,,,,,,,,,,,,
+48,tmr,1,hang@151:0,0,0,c4ea78ad04c4cd05,yes,soft,LANDED,guidance,761,0,0,0,c4ea78ad04c4cd05,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+48,single,1,hang@151:0,0,0,c4ea78ad04c4cd05,no,hard,LANDED,backup,2923,0,182,0,da7408427aedf162,0,0,0,1,0,,,,,,,,,,,,,
+48,bare,1,hang@151:0,0,0,c4ea78ad04c4cd05,no,hard,LANDED,backup,2923,0,182,0,da7408427aedf162,0,0,0,1,0,,,,,,,,,,,,,
+49,tmr,1,corrupt@223:0:46,0,0,3359bce1d64812eb,yes,soft,LANDED,guidance,775,0,0,0,3359bce1d64812eb,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+49,single,1,corrupt@223:0:46,0,0,3359bce1d64812eb,no,soft,LANDED,guidance,773,1,0,0,b0df8c83f74f1e9a,0,1,0,0,0,,,,,,,,,,,,,
+49,bare,1,corrupt@223:0:46,0,0,3359bce1d64812eb,no,soft,LANDED,guidance,773,1,0,0,b0df8c83f74f1e9a,0,1,0,0,0,,,,,,,,,,,,,
+50,tmr,3,flip@62:1:21:harmless flip@285:0:18:harmless corrupt@394:2:32,2,2,a8258efdf04c8e75,yes,soft,LANDED,guidance,779,0,0,0,a8258efdf04c8e75,2,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+50,single,3,flip@62:1:21:harmless flip@285:0:18:harmless corrupt@394:2:32,2,2,a8258efdf04c8e75,no,soft,LANDED,guidance,779,1,0,0,3e5eca49deb7babc,2,1,0,0,0,,,,,,,,,,,,,
+50,bare,3,flip@62:1:21:harmless flip@285:0:18:harmless corrupt@394:2:32,2,2,a8258efdf04c8e75,no,soft,LANDED,guidance,779,1,0,0,3e5eca49deb7babc,2,1,0,0,0,,,,,,,,,,,,,
+51,tmr,2,corrupt@126:2:20 hang@221:2,0,0,6ea3cfd646bb80ca,yes,soft,LANDED,guidance,783,0,0,0,6ea3cfd646bb80ca,0,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,46,0
+51,single,2,corrupt@126:2:20 hang@221:2,0,0,6ea3cfd646bb80ca,no,hard,LANDED,backup,2930,1,134,0,d90c42efb2e56454,0,1,0,1,0,,,,,,,,,,,,,
+51,bare,2,corrupt@126:2:20 hang@221:2,0,0,6ea3cfd646bb80ca,no,hard,LANDED,backup,2930,1,134,0,d90c42efb2e56454,0,1,0,1,0,,,,,,,,,,,,,
+52,tmr,3,flip@96:2:3:harmless hang@107:1 flip@378:1:4:harmless,2,2,6c3eb74e244bdbd2,yes,soft,LANDED,guidance,767,0,0,0,6c3eb74e244bdbd2,2,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+52,single,3,flip@96:2:3:harmless hang@107:1 flip@378:1:4:harmless,2,2,6c3eb74e244bdbd2,no,hard,LANDED,backup,2955,0,214,0,018f7f7ad2202dea,1,0,0,1,0,,,,,,,,,,,,,
+52,bare,3,flip@96:2:3:harmless hang@107:1 flip@378:1:4:harmless,2,2,6c3eb74e244bdbd2,no,hard,LANDED,backup,2955,0,214,0,018f7f7ad2202dea,1,0,0,1,0,,,,,,,,,,,,,
+53,tmr,2,hang@178:0 corrupt@254:2:47,0,0,7cf9d35ae49abd45,yes,soft,LANDED,guidance,760,0,0,0,7cf9d35ae49abd45,0,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,46,0
+53,single,2,hang@178:0 corrupt@254:2:47,0,0,7cf9d35ae49abd45,no,hard,LANDED,backup,2943,0,162,0,dc727a7e14887f01,0,0,0,1,0,,,,,,,,,,,,,
+53,bare,2,hang@178:0 corrupt@254:2:47,0,0,7cf9d35ae49abd45,no,hard,LANDED,backup,2943,0,162,0,dc727a7e14887f01,0,0,0,1,0,,,,,,,,,,,,,
+54,tmr,1,corrupt@161:2:97,0,0,678d4a004cf145a3,yes,soft,LANDED,guidance,760,0,0,0,678d4a004cf145a3,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+54,single,1,corrupt@161:2:97,0,0,678d4a004cf145a3,yes,soft,LANDED,guidance,760,1,0,0,678d4a004cf145a3,0,1,0,0,0,,,,,,,,,,,,,
+54,bare,1,corrupt@161:2:97,0,0,678d4a004cf145a3,yes,soft,LANDED,guidance,760,1,0,0,678d4a004cf145a3,0,1,0,0,0,,,,,,,,,,,,,
+55,tmr,1,hang@360:2,0,0,a8a0def02d03b975,yes,soft,LANDED,guidance,781,0,0,0,a8a0def02d03b975,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,46,0
+55,single,1,hang@360:2,0,0,a8a0def02d03b975,no,hard,LANDED,backup,2937,0,56,0,3bc20f079678cb0c,0,0,0,1,0,,,,,,,,,,,,,
+55,bare,1,hang@360:2,0,0,a8a0def02d03b975,no,hard,LANDED,backup,2937,0,56,0,3bc20f079678cb0c,0,0,0,1,0,,,,,,,,,,,,,
+56,tmr,1,hang@56:1,0,0,544b988a2ac08f60,yes,soft,LANDED,guidance,783,0,0,0,544b988a2ac08f60,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+56,single,1,hang@56:1,0,0,544b988a2ac08f60,no,hard,LANDED,backup,2968,0,256,0,04634741876d2dce,0,0,0,1,0,,,,,,,,,,,,,
+56,bare,1,hang@56:1,0,0,544b988a2ac08f60,no,hard,LANDED,backup,2968,0,256,0,04634741876d2dce,0,0,0,1,0,,,,,,,,,,,,,
+57,tmr,3,corrupt@226:1:35 crash@342:2 corrupt@388:1:27,0,0,07b6f43eb24acf6a,yes,soft,LANDED,guidance,777,0,0,0,07b6f43eb24acf6a,0,2,1,0,3,TRIPLEX,3,3,2,0,1,0,3,0,0,0,47,0
+57,single,3,corrupt@226:1:35 crash@342:2 corrupt@388:1:27,0,0,07b6f43eb24acf6a,no,soft,LANDED,guidance,802,148,1,1,b8221cf396d5a181,0,2,1,0,1,,,,,,,,,,,,,
+57,bare,3,corrupt@226:1:35 crash@342:2 corrupt@388:1:27,0,0,07b6f43eb24acf6a,no,hard,LANDED,backup,2952,1,64,0,8c32179f7cf073c6,0,1,1,0,0,,,,,,,,,,,,,
+58,tmr,3,flip@101:0:21:harmless crash@220:0 flip@340:1:26:harmless,2,2,27ab6e4420159dc0,yes,soft,LANDED,guidance,773,0,0,0,27ab6e4420159dc0,2,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+58,single,3,flip@101:0:21:harmless crash@220:0 flip@340:1:26:harmless,2,2,27ab6e4420159dc0,no,soft,LANDED,guidance,776,269,1,1,2c837cdc10b74bfb,2,0,1,0,1,,,,,,,,,,,,,
+58,bare,3,flip@101:0:21:harmless crash@220:0 flip@340:1:26:harmless,2,2,27ab6e4420159dc0,no,hard,LANDED,backup,2953,0,134,0,640691c9c6267b16,1,0,1,0,0,,,,,,,,,,,,,
+59,tmr,1,crash@417:2,0,0,3b32a044941a7b9f,yes,soft,LANDED,guidance,771,0,0,0,3b32a044941a7b9f,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+59,single,1,crash@417:2,0,0,3b32a044941a7b9f,no,soft,LANDED,guidance,807,73,2,1,d1aec8c7652286b8,0,0,1,0,1,,,,,,,,,,,,,
+59,bare,1,crash@417:2,0,0,3b32a044941a7b9f,no,hard,LANDED,backup,2954,0,31,0,7b4827bbdbd16560,0,0,1,0,0,,,,,,,,,,,,,
+60,tmr,3,corrupt@74:0:23 hang@84:0 corrupt@233:2:9,0,0,8238530b7637002a,yes,soft,LANDED,guidance,771,0,0,0,8238530b7637002a,0,2,0,1,3,TRIPLEX,3,3,2,1,0,0,3,0,0,0,45,0
+60,single,3,corrupt@74:0:23 hang@84:0 corrupt@233:2:9,0,0,8238530b7637002a,no,hard,LANDED,backup,2946,1,232,0,d5d711fd4430df80,0,1,0,1,0,,,,,,,,,,,,,
+60,bare,3,corrupt@74:0:23 hang@84:0 corrupt@233:2:9,0,0,8238530b7637002a,no,hard,LANDED,backup,2946,1,232,0,d5d711fd4430df80,0,1,0,1,0,,,,,,,,,,,,,
+61,tmr,3,crash@126:0 flip@231:2:50:harmless corrupt@273:2:95,1,1,dca53579e95b6063,yes,soft,LANDED,guidance,773,0,0,0,dca53579e95b6063,1,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+61,single,3,crash@126:0 flip@231:2:50:harmless corrupt@273:2:95,1,1,dca53579e95b6063,no,soft,LANDED,guidance,769,367,2,1,a6c6bfb35cf58c38,1,1,1,0,1,,,,,,,,,,,,,
+61,bare,3,crash@126:0 flip@231:2:50:harmless corrupt@273:2:95,1,1,dca53579e95b6063,no,hard,LANDED,backup,2932,0,200,0,1234eebbab276acc,0,0,1,0,0,,,,,,,,,,,,,
+62,tmr,2,corrupt@40:0:55 crash@315:0,0,0,c80df64d874769b7,yes,soft,LANDED,guidance,772,0,0,0,c80df64d874769b7,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+62,single,2,corrupt@40:0:55 crash@315:0,0,0,c80df64d874769b7,no,soft,LANDED,guidance,769,175,2,1,583c31eb8cb188c3,0,1,1,0,1,,,,,,,,,,,,,
+62,bare,2,corrupt@40:0:55 crash@315:0,0,0,c80df64d874769b7,no,hard,LANDED,backup,2969,1,78,0,c7a8ae56fd86d012,0,1,1,0,0,,,,,,,,,,,,,
+63,tmr,3,crash@60:2 flip@382:1:80:harmful crash@405:1,1,0,501cf1849bac15d5,yes,soft,LANDED,guidance,792,0,0,0,501cf1849bac15d5,1,0,2,0,3,TRIPLEX,3,3,1,0,2,0,3,0,0,0,46,0
+63,single,3,crash@60:2 flip@382:1:80:harmful crash@405:1,1,0,501cf1849bac15d5,no,soft,LANDED,guidance,784,420,6,2,ad7023d88d666bac,1,0,2,0,2,,,,,,,,,,,,,
+63,bare,3,crash@60:2 flip@382:1:80:harmful crash@405:1,1,0,501cf1849bac15d5,no,hard,LANDED,backup,2977,0,252,0,be94c090ffc0b155,0,0,1,0,0,,,,,,,,,,,,,
+64,tmr,2,hang@294:1 flip@311:2:14:harmless,1,1,24a3077d97081fb8,yes,soft,LANDED,guidance,774,0,0,0,24a3077d97081fb8,1,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+64,single,2,hang@294:1 flip@311:2:14:harmless,1,1,24a3077d97081fb8,no,hard,LANDED,backup,2917,0,90,0,a73ddbdf4eb0fd18,0,0,0,1,0,,,,,,,,,,,,,
+64,bare,2,hang@294:1 flip@311:2:14:harmless,1,1,24a3077d97081fb8,no,hard,LANDED,backup,2917,0,90,0,a73ddbdf4eb0fd18,0,0,0,1,0,,,,,,,,,,,,,
+65,tmr,1,corrupt@97:2:86,0,0,980bb63daa3ac45a,yes,soft,LANDED,guidance,780,0,0,0,980bb63daa3ac45a,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,48,0
+65,single,1,corrupt@97:2:86,0,0,980bb63daa3ac45a,yes,soft,LANDED,guidance,780,1,0,0,980bb63daa3ac45a,0,1,0,0,0,,,,,,,,,,,,,
+65,bare,1,corrupt@97:2:86,0,0,980bb63daa3ac45a,yes,soft,LANDED,guidance,780,1,0,0,980bb63daa3ac45a,0,1,0,0,0,,,,,,,,,,,,,
+66,tmr,3,corrupt@210:0:3 hang@240:0 crash@391:0,0,0,0ea5473a3ea4aecd,yes,soft,LANDED,guidance,771,0,0,0,0ea5473a3ea4aecd,0,1,1,1,3,TRIPLEX,3,3,1,1,1,0,3,0,0,0,44,0
+66,single,3,corrupt@210:0:3 hang@240:0 crash@391:0,0,0,0ea5473a3ea4aecd,no,hard,LANDED,backup,2925,1,122,0,a8a1d3823b336589,0,1,0,1,0,,,,,,,,,,,,,
+66,bare,3,corrupt@210:0:3 hang@240:0 crash@391:0,0,0,0ea5473a3ea4aecd,no,hard,LANDED,backup,2925,1,122,0,a8a1d3823b336589,0,1,0,1,0,,,,,,,,,,,,,
+67,tmr,2,crash@111:2 corrupt@212:2:76,0,0,a0763dcbb927f491,yes,soft,LANDED,guidance,774,0,0,0,a0763dcbb927f491,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+67,single,2,crash@111:2 corrupt@212:2:76,0,0,a0763dcbb927f491,no,soft,LANDED,guidance,782,383,2,1,c99b229cc6c5609a,0,1,1,0,1,,,,,,,,,,,,,
+67,bare,2,crash@111:2 corrupt@212:2:76,0,0,a0763dcbb927f491,no,hard,LANDED,backup,2926,0,211,0,5364b8fc3b11d0f0,0,0,1,0,0,,,,,,,,,,,,,
+68,tmr,1,hang@205:0,0,0,397763e6c293467e,yes,soft,LANDED,guidance,794,0,0,0,397763e6c293467e,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+68,single,1,hang@205:0,0,0,397763e6c293467e,no,hard,LANDED,backup,2947,0,144,0,eb55a58cbe6f73f4,0,0,0,1,0,,,,,,,,,,,,,
+68,bare,1,hang@205:0,0,0,397763e6c293467e,no,hard,LANDED,backup,2947,0,144,0,eb55a58cbe6f73f4,0,0,0,1,0,,,,,,,,,,,,,
+69,tmr,2,corrupt@177:0:3 corrupt@185:0:8,0,0,8a97ecdd2dbcd544,yes,soft,LANDED,guidance,777,0,0,0,8a97ecdd2dbcd544,0,2,0,0,2,TRIPLEX,2,2,2,0,0,0,2,0,0,0,48,0
+69,single,2,corrupt@177:0:3 corrupt@185:0:8,0,0,8a97ecdd2dbcd544,yes,soft,LANDED,guidance,777,2,0,0,8a97ecdd2dbcd544,0,2,0,0,0,,,,,,,,,,,,,
+69,bare,2,corrupt@177:0:3 corrupt@185:0:8,0,0,8a97ecdd2dbcd544,yes,soft,LANDED,guidance,777,2,0,0,8a97ecdd2dbcd544,0,2,0,0,0,,,,,,,,,,,,,
+70,tmr,3,hang@29:0 crash@88:0 corrupt@373:1:34,0,0,83e1497ce4a02b39,yes,soft,LANDED,guidance,778,0,0,0,83e1497ce4a02b39,0,1,1,1,3,TRIPLEX,3,3,1,1,1,0,3,0,0,0,45,0
+70,single,3,hang@29:0 crash@88:0 corrupt@373:1:34,0,0,83e1497ce4a02b39,no,hard,LANDED,backup,2947,0,284,0,2e5e169c92c60943,0,0,0,1,0,,,,,,,,,,,,,
+70,bare,3,hang@29:0 crash@88:0 corrupt@373:1:34,0,0,83e1497ce4a02b39,no,hard,LANDED,backup,2947,0,284,0,2e5e169c92c60943,0,0,0,1,0,,,,,,,,,,,,,
+71,tmr,3,flip@180:0:2:harmless flip@215:2:37:harmless crash@270:1,2,2,1409aaab75dbfbdf,yes,soft,LANDED,guidance,777,0,0,0,1409aaab75dbfbdf,2,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+71,single,3,flip@180:0:2:harmless flip@215:2:37:harmless crash@270:1,2,2,1409aaab75dbfbdf,no,soft,LANDED,guidance,792,219,1,1,20bc7ac79ca759c8,2,0,1,0,1,,,,,,,,,,,,,
+71,bare,3,flip@180:0:2:harmless flip@215:2:37:harmless crash@270:1,2,2,1409aaab75dbfbdf,no,hard,LANDED,backup,2948,0,103,0,ef7ba99b40b21162,2,0,1,0,0,,,,,,,,,,,,,
+72,tmr,2,flip@49:2:16:harmless hang@181:2,1,1,6d401a8c15dc4a14,yes,soft,LANDED,guidance,773,0,0,0,6d401a8c15dc4a14,1,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+72,single,2,flip@49:2:16:harmless hang@181:2,1,1,6d401a8c15dc4a14,no,hard,LANDED,backup,2957,0,160,0,8514ac1baa82ad79,1,0,0,1,0,,,,,,,,,,,,,
+72,bare,2,flip@49:2:16:harmless hang@181:2,1,1,6d401a8c15dc4a14,no,hard,LANDED,backup,2957,0,160,0,8514ac1baa82ad79,1,0,0,1,0,,,,,,,,,,,,,
+73,tmr,1,hang@98:1,0,0,94fa3afdf45d6fc9,yes,soft,LANDED,guidance,784,0,0,0,94fa3afdf45d6fc9,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,46,0
+73,single,1,hang@98:1,0,0,94fa3afdf45d6fc9,no,hard,LANDED,backup,2940,0,221,0,4260624bae0bc467,0,0,0,1,0,,,,,,,,,,,,,
+73,bare,1,hang@98:1,0,0,94fa3afdf45d6fc9,no,hard,LANDED,backup,2940,0,221,0,4260624bae0bc467,0,0,0,1,0,,,,,,,,,,,,,
+74,tmr,2,corrupt@314:1:42 flip@348:0:43:harmless,1,1,eef088321867e425,yes,soft,LANDED,guidance,759,0,0,0,eef088321867e425,1,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+74,single,2,corrupt@314:1:42 flip@348:0:43:harmless,1,1,eef088321867e425,no,soft,LANDED,guidance,758,1,0,0,e1b1b6bce0f56be9,1,1,0,0,0,,,,,,,,,,,,,
+74,bare,2,corrupt@314:1:42 flip@348:0:43:harmless,1,1,eef088321867e425,no,soft,LANDED,guidance,758,1,0,0,e1b1b6bce0f56be9,1,1,0,0,0,,,,,,,,,,,,,
+75,tmr,2,corrupt@49:1:45 hang@334:2,0,0,dcd7a12a2de23109,yes,soft,LANDED,guidance,772,0,0,0,dcd7a12a2de23109,0,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,46,0
+75,single,2,corrupt@49:1:45 hang@334:2,0,0,dcd7a12a2de23109,no,hard,LANDED,backup,2950,1,68,0,1af6b0bab0be84d9,0,1,0,1,0,,,,,,,,,,,,,
+75,bare,2,corrupt@49:1:45 hang@334:2,0,0,dcd7a12a2de23109,no,hard,LANDED,backup,2950,1,68,0,1af6b0bab0be84d9,0,1,0,1,0,,,,,,,,,,,,,
+76,tmr,2,crash@72:2 hang@379:0,0,0,b752f16dae0b0b97,yes,soft,LANDED,guidance,788,0,0,0,b752f16dae0b0b97,0,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,46,0
+76,single,2,crash@72:2 hang@379:0,0,0,b752f16dae0b0b97,no,hard,LANDED,backup,2938,305,49,1,d57311a6e82e388a,0,0,1,1,1,,,,,,,,,,,,,
+76,bare,2,crash@72:2 hang@379:0,0,0,b752f16dae0b0b97,no,hard,LANDED,backup,2947,0,242,0,364bff2c580063d8,0,0,1,0,0,,,,,,,,,,,,,
+77,tmr,3,flip@198:1:115:harmful corrupt@206:0:70 crash@332:0,1,0,eabca2e8208ca2f1,yes,soft,LANDED,guidance,792,0,0,0,eabca2e8208ca2f1,1,1,1,0,3,TRIPLEX,3,3,2,0,1,0,3,0,0,0,47,0
+77,single,3,flip@198:1:115:harmful corrupt@206:0:70 crash@332:0,1,0,eabca2e8208ca2f1,no,hard,LANDED,guidance,3297,601,2,1,c8a9102d18bd04e8,1,1,1,0,1,,,,,,,,,,,,,
+77,bare,3,flip@198:1:115:harmful corrupt@206:0:70 crash@332:0,1,0,eabca2e8208ca2f1,no,hard,LANDED,backup,2935,134,865,0,7ef65703e5c1a1de,1,1,1,0,0,,,,,,,,,,,,,
+78,tmr,1,hang@280:2,0,0,f36866deaf32db02,yes,soft,LANDED,guidance,774,0,0,0,f36866deaf32db02,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,46,0
+78,single,1,hang@280:2,0,0,f36866deaf32db02,no,hard,LANDED,backup,2950,0,97,0,ad581582fe9d0c2a,0,0,0,1,0,,,,,,,,,,,,,
+78,bare,1,hang@280:2,0,0,f36866deaf32db02,no,hard,LANDED,backup,2950,0,97,0,ad581582fe9d0c2a,0,0,0,1,0,,,,,,,,,,,,,
+79,tmr,2,crash@134:1 crash@380:0,0,0,66f2be86220d6c54,yes,soft,LANDED,guidance,773,0,0,0,66f2be86220d6c54,0,0,2,0,2,TRIPLEX,2,2,0,0,2,0,2,0,0,0,48,0
+79,single,2,crash@134:1 crash@380:0,0,0,66f2be86220d6c54,no,soft,LANDED,guidance,806,350,2,2,7a13a34ea8c40f1e,0,0,2,0,2,,,,,,,,,,,,,
+79,bare,2,crash@134:1 crash@380:0,0,0,66f2be86220d6c54,no,hard,LANDED,backup,2943,0,194,0,29a60c9264e19007,0,0,1,0,0,,,,,,,,,,,,,
+80,tmr,3,flip@227:0:95:harmful crash@323:0 hang@331:1,1,0,8c07f8ec4e9dbe2a,yes,soft,LANDED,guidance,772,0,0,0,8c07f8ec4e9dbe2a,1,0,1,1,3,TRIPLEX,3,3,1,1,1,0,3,0,0,0,45,0
+80,single,3,flip@227:0:95:harmful crash@323:0 hang@331:1,1,0,8c07f8ec4e9dbe2a,no,hard,LANDED,backup,2941,76,94,1,c3919f377f1e273f,1,0,1,1,1,,,,,,,,,,,,,
+80,bare,3,flip@227:0:95:harmful crash@323:0 hang@331:1,1,0,8c07f8ec4e9dbe2a,no,hard,LANDED,backup,2958,69,98,0,283ddd35132c71c4,1,0,1,0,0,,,,,,,,,,,,,
+81,tmr,1,hang@29:0,0,0,81af6009adbd7dce,yes,soft,LANDED,guidance,770,0,0,0,81af6009adbd7dce,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,46,0
+81,single,1,hang@29:0,0,0,81af6009adbd7dce,no,hard,LANDED,backup,2954,0,283,0,175a0c16a35b65b1,0,0,0,1,0,,,,,,,,,,,,,
+81,bare,1,hang@29:0,0,0,81af6009adbd7dce,no,hard,LANDED,backup,2954,0,283,0,175a0c16a35b65b1,0,0,0,1,0,,,,,,,,,,,,,
+82,tmr,2,corrupt@214:1:5 hang@305:1,0,0,ed9bae4026937c2c,yes,soft,LANDED,guidance,792,0,0,0,ed9bae4026937c2c,0,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,46,0
+82,single,2,corrupt@214:1:5 hang@305:1,0,0,ed9bae4026937c2c,no,hard,LANDED,backup,2942,1,83,0,01556a13fad86f06,0,1,0,1,0,,,,,,,,,,,,,
+82,bare,2,corrupt@214:1:5 hang@305:1,0,0,ed9bae4026937c2c,no,hard,LANDED,backup,2942,1,83,0,01556a13fad86f06,0,1,0,1,0,,,,,,,,,,,,,
+83,tmr,1,crash@226:1,0,0,09d9ece8cc8d0646,yes,soft,LANDED,guidance,766,0,0,0,09d9ece8cc8d0646,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+83,single,1,crash@226:1,0,0,09d9ece8cc8d0646,no,soft,LANDED,guidance,783,263,2,1,7454ca778458bf79,0,0,1,0,1,,,,,,,,,,,,,
+83,bare,1,crash@226:1,0,0,09d9ece8cc8d0646,no,hard,LANDED,backup,2953,0,130,0,a6151e6b2fc0e907,0,0,1,0,0,,,,,,,,,,,,,
+84,tmr,2,crash@72:0 hang@325:2,0,0,65e17287204bae66,yes,soft,LANDED,guidance,768,0,0,0,65e17287204bae66,0,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,45,0
+84,single,2,crash@72:0 hang@325:2,0,0,65e17287204bae66,no,hard,LANDED,backup,2936,251,75,1,0e24753ce07d7b64,0,0,1,1,1,,,,,,,,,,,,,
+84,bare,2,crash@72:0 hang@325:2,0,0,65e17287204bae66,no,hard,LANDED,backup,2935,0,242,0,d19d33e9339a6eaf,0,0,1,0,0,,,,,,,,,,,,,
+85,tmr,3,corrupt@181:2:72 corrupt@242:0:26 flip@268:2:124:harmful,1,0,a90eb5a93305c650,yes,soft,LANDED,guidance,762,0,0,0,a90eb5a93305c650,1,2,0,0,3,TRIPLEX,3,3,3,0,0,0,3,0,0,0,47,0
+85,single,3,corrupt@181:2:72 corrupt@242:0:26 flip@268:2:124:harmful,1,0,a90eb5a93305c650,no,crashed,CRASHED,guidance,149357,1904,0,0,ec6f800aabe317e3,1,2,0,0,0,,,,,,,,,,,,,
+85,bare,3,corrupt@181:2:72 corrupt@242:0:26 flip@268:2:124:harmful,1,0,a90eb5a93305c650,no,crashed,CRASHED,guidance,149357,1904,0,0,ec6f800aabe317e3,1,2,0,0,0,,,,,,,,,,,,,
+86,tmr,2,flip@74:0:79:harmful hang@256:1,1,0,2f3c3c50998a651c,yes,soft,LANDED,guidance,763,0,0,0,2f3c3c50998a651c,1,0,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,46,0
+86,single,2,flip@74:0:79:harmful hang@256:1,1,0,2f3c3c50998a651c,no,hard,LANDED,backup,2950,182,112,0,b41125a254d0d604,1,0,0,1,0,,,,,,,,,,,,,
+86,bare,2,flip@74:0:79:harmful hang@256:1,1,0,2f3c3c50998a651c,no,hard,LANDED,backup,2950,182,112,0,b41125a254d0d604,1,0,0,1,0,,,,,,,,,,,,,
+87,tmr,1,flip@347:0:62:harmless,1,1,1c2caba5da716922,yes,soft,LANDED,guidance,775,0,0,0,1c2caba5da716922,1,0,0,0,0,TRIPLEX,0,0,0,0,0,0,0,0,0,0,49,0
+87,single,1,flip@347:0:62:harmless,1,1,1c2caba5da716922,yes,soft,LANDED,guidance,775,0,0,0,1c2caba5da716922,1,0,0,0,0,,,,,,,,,,,,,
+87,bare,1,flip@347:0:62:harmless,1,1,1c2caba5da716922,yes,soft,LANDED,guidance,775,0,0,0,1c2caba5da716922,1,0,0,0,0,,,,,,,,,,,,,
+88,tmr,1,corrupt@251:1:85,0,0,aad6bdec6a786f3e,yes,soft,LANDED,guidance,766,0,0,0,aad6bdec6a786f3e,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+88,single,1,corrupt@251:1:85,0,0,aad6bdec6a786f3e,yes,soft,LANDED,guidance,766,1,0,0,aad6bdec6a786f3e,0,1,0,0,0,,,,,,,,,,,,,
+88,bare,1,corrupt@251:1:85,0,0,aad6bdec6a786f3e,yes,soft,LANDED,guidance,766,1,0,0,aad6bdec6a786f3e,0,1,0,0,0,,,,,,,,,,,,,
+89,tmr,3,crash@30:0 hang@272:1 crash@356:2,0,0,c44db6a1449d0166,yes,soft,LANDED,guidance,776,0,0,0,c44db6a1449d0166,0,0,2,1,3,TRIPLEX,3,3,0,1,2,0,3,0,0,0,44,0
+89,single,3,crash@30:0 hang@272:1 crash@356:2,0,0,c44db6a1449d0166,no,hard,LANDED,backup,2953,0,103,1,97078b1ea19cddb0,0,0,1,1,1,,,,,,,,,,,,,
+89,bare,3,crash@30:0 hang@272:1 crash@356:2,0,0,c44db6a1449d0166,no,hard,LANDED,backup,2943,0,283,0,7a1e73b1246657eb,0,0,1,0,0,,,,,,,,,,,,,
+90,tmr,3,flip@43:1:79:harmful crash@117:2 hang@378:1,1,0,45cfbe8f0148c3e8,yes,soft,LANDED,guidance,773,0,0,0,45cfbe8f0148c3e8,1,0,1,1,3,TRIPLEX,3,3,0,1,1,1,3,0,0,0,45,0
+90,single,3,flip@43:1:79:harmful crash@117:2 hang@378:1,1,0,45cfbe8f0148c3e8,no,hard,LANDED,backup,2928,268,50,1,5a4f220e32ff0cff,1,0,1,1,1,,,,,,,,,,,,,
+90,bare,3,flip@43:1:79:harmful crash@117:2 hang@378:1,1,0,45cfbe8f0148c3e8,no,hard,LANDED,backup,2911,11,207,0,a33356c1e4a0a434,1,0,1,0,0,,,,,,,,,,,,,
+91,tmr,3,flip@255:1:39:harmless flip@289:2:98:harmful flip@305:1:65:harmless,3,2,d053835ed96ec75c,yes,soft,LANDED,guidance,773,0,0,0,d053835ed96ec75c,3,0,0,0,1,TRIPLEX,1,1,0,0,0,1,1,0,0,0,49,0
+91,single,3,flip@255:1:39:harmless flip@289:2:98:harmful flip@305:1:65:harmless,3,2,d053835ed96ec75c,no,soft,LANDED,guidance,773,37,0,0,6f91c27a0e384dc1,3,0,0,0,0,,,,,,,,,,,,,
+91,bare,3,flip@255:1:39:harmless flip@289:2:98:harmful flip@305:1:65:harmless,3,2,d053835ed96ec75c,no,soft,LANDED,guidance,773,37,0,0,6f91c27a0e384dc1,3,0,0,0,0,,,,,,,,,,,,,
+92,tmr,3,corrupt@194:2:70 flip@250:2:122:harmful crash@317:2,1,0,b41c83f9ffe3e4f0,yes,soft,LANDED,guidance,784,0,0,0,b41c83f9ffe3e4f0,1,1,1,0,3,TRIPLEX,3,3,2,0,1,0,3,0,0,0,47,0
+92,single,3,corrupt@194:2:70 flip@250:2:122:harmful crash@317:2,1,0,b41c83f9ffe3e4f0,no,soft,LANDED,guidance,776,442,3,1,febaa3f632909f13,1,1,1,0,1,,,,,,,,,,,,,
+92,bare,3,corrupt@194:2:70 flip@250:2:122:harmful crash@317:2,1,0,b41c83f9ffe3e4f0,no,hard,LANDED,backup,2934,68,454,0,f513089c7dfc6b8c,1,1,1,0,0,,,,,,,,,,,,,
+93,tmr,2,crash@318:1 flip@419:1:79:harmful,1,0,51f3c85763cee15a,yes,soft,LANDED,guidance,779,0,0,0,51f3c85763cee15a,1,0,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,47,0
+93,single,2,crash@318:1 flip@419:1:79:harmful,1,0,51f3c85763cee15a,no,soft,LANDED,guidance,746,167,2,1,75d32942cc44beb9,1,0,1,0,1,,,,,,,,,,,,,
+93,bare,2,crash@318:1 flip@419:1:79:harmful,1,0,51f3c85763cee15a,no,hard,LANDED,backup,2956,0,76,0,d9b309d65b103c94,0,0,1,0,0,,,,,,,,,,,,,
+94,tmr,1,corrupt@208:2:78,0,0,729a0004f3f4ddc7,yes,soft,LANDED,guidance,774,0,0,0,729a0004f3f4ddc7,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,48,0
+94,single,1,corrupt@208:2:78,0,0,729a0004f3f4ddc7,yes,soft,LANDED,guidance,774,1,0,0,729a0004f3f4ddc7,0,1,0,0,0,,,,,,,,,,,,,
+94,bare,1,corrupt@208:2:78,0,0,729a0004f3f4ddc7,yes,soft,LANDED,guidance,774,1,0,0,729a0004f3f4ddc7,0,1,0,0,0,,,,,,,,,,,,,
+95,tmr,1,corrupt@355:2:6,0,0,e863b6593ce0dda5,yes,soft,LANDED,guidance,751,0,0,0,e863b6593ce0dda5,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+95,single,1,corrupt@355:2:6,0,0,e863b6593ce0dda5,yes,soft,LANDED,guidance,751,1,0,0,e863b6593ce0dda5,0,1,0,0,0,,,,,,,,,,,,,
+95,bare,1,corrupt@355:2:6,0,0,e863b6593ce0dda5,yes,soft,LANDED,guidance,751,1,0,0,e863b6593ce0dda5,0,1,0,0,0,,,,,,,,,,,,,
+96,tmr,1,hang@162:1,0,0,0d9af319a5d16371,yes,soft,LANDED,guidance,792,0,0,0,0d9af319a5d16371,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+96,single,1,hang@162:1,0,0,0d9af319a5d16371,no,hard,LANDED,backup,2917,0,174,0,8e0368b8be24f14a,0,0,0,1,0,,,,,,,,,,,,,
+96,bare,1,hang@162:1,0,0,0d9af319a5d16371,no,hard,LANDED,backup,2917,0,174,0,8e0368b8be24f14a,0,0,0,1,0,,,,,,,,,,,,,
+97,tmr,3,flip@135:0:99:harmful flip@149:0:34:harmless corrupt@383:2:34,2,1,1ef626a067dc1bd0,yes,soft,LANDED,guidance,760,0,0,0,1ef626a067dc1bd0,2,1,0,0,2,TRIPLEX,2,2,2,0,0,0,2,0,0,0,48,0
+97,single,3,flip@135:0:99:harmful flip@149:0:34:harmless corrupt@383:2:34,2,1,1ef626a067dc1bd0,no,soft,LANDED,guidance,761,115,0,0,2725affd93667e73,2,1,0,0,0,,,,,,,,,,,,,
+97,bare,3,flip@135:0:99:harmful flip@149:0:34:harmless corrupt@383:2:34,2,1,1ef626a067dc1bd0,no,soft,LANDED,guidance,761,115,0,0,2725affd93667e73,2,1,0,0,0,,,,,,,,,,,,,
+98,tmr,2,hang@129:2 crash@144:0,0,0,37567c47e0750e48,no,hard,LANDED,backup,2927,0,187,0,6479cf478b2c3e72,0,0,1,1,0,SAFE_STOP,2,1,0,1,1,0,0,0,1,186,12,0
+98,single,2,hang@129:2 crash@144:0,0,0,37567c47e0750e48,no,hard,LANDED,backup,2927,0,198,0,814bdab04ff2696b,0,0,0,1,0,,,,,,,,,,,,,
+98,bare,2,hang@129:2 crash@144:0,0,0,37567c47e0750e48,no,hard,LANDED,backup,2927,0,198,0,814bdab04ff2696b,0,0,0,1,0,,,,,,,,,,,,,
+99,tmr,3,crash@111:2 hang@121:0 corrupt@215:0:22,0,0,43404486a23ea6b8,yes,soft,LANDED,guidance,785,0,0,0,43404486a23ea6b8,0,1,1,1,3,TRIPLEX,3,3,1,1,1,0,3,0,0,0,46,0
+99,single,3,crash@111:2 hang@121:0 corrupt@215:0:22,0,0,43404486a23ea6b8,no,hard,LANDED,backup,2939,9,204,1,cbdee19b1149b069,0,0,1,1,1,,,,,,,,,,,,,
+99,bare,3,crash@111:2 hang@121:0 corrupt@215:0:22,0,0,43404486a23ea6b8,no,hard,LANDED,backup,2940,0,211,0,f4648f064d021c13,0,0,1,0,0,,,,,,,,,,,,,
+100,tmr,2,hang@190:0 flip@192:2:48:harmless,1,1,74f933701e5fa74c,yes,soft,LANDED,guidance,766,0,0,0,74f933701e5fa74c,1,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,46,0
+100,single,2,hang@190:0 flip@192:2:48:harmless,1,1,74f933701e5fa74c,no,hard,LANDED,backup,2938,0,154,0,bdb741e820ee9e85,0,0,0,1,0,,,,,,,,,,,,,
+100,bare,2,hang@190:0 flip@192:2:48:harmless,1,1,74f933701e5fa74c,no,hard,LANDED,backup,2938,0,154,0,bdb741e820ee9e85,0,0,0,1,0,,,,,,,,,,,,,
+101,tmr,2,hang@193:1 hang@235:2,0,0,691286274aa73771,yes,soft,LANDED,guidance,776,0,0,0,691286274aa73771,0,0,0,2,2,TRIPLEX,2,2,0,2,0,0,2,0,0,0,44,0
+101,single,2,hang@193:1 hang@235:2,0,0,691286274aa73771,no,hard,LANDED,backup,2942,0,152,0,a2c1ff3edf94988c,0,0,0,1,0,,,,,,,,,,,,,
+101,bare,2,hang@193:1 hang@235:2,0,0,691286274aa73771,no,hard,LANDED,backup,2942,0,152,0,a2c1ff3edf94988c,0,0,0,1,0,,,,,,,,,,,,,
+102,tmr,3,crash@234:0 corrupt@290:0:106 crash@392:0,0,0,835cb9b391ac0c8b,yes,soft,LANDED,guidance,778,0,0,0,835cb9b391ac0c8b,0,1,2,0,3,TRIPLEX,3,3,1,0,2,0,3,0,0,0,47,0
+102,single,3,crash@234:0 corrupt@290:0:106 crash@392:0,0,0,835cb9b391ac0c8b,no,soft,LANDED,guidance,800,246,4,2,0c89e33577018da4,0,1,2,0,2,,,,,,,,,,,,,
+102,bare,3,crash@234:0 corrupt@290:0:106 crash@392:0,0,0,835cb9b391ac0c8b,no,hard,LANDED,backup,2929,0,126,0,dc8e81aff00bd136,0,0,1,0,0,,,,,,,,,,,,,
+103,tmr,2,flip@183:1:2:harmless flip@293:2:69:harmful,2,1,53ea4088897257c0,yes,soft,LANDED,guidance,771,0,0,0,53ea4088897257c0,2,0,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+103,single,2,flip@183:1:2:harmless flip@293:2:69:harmful,2,1,53ea4088897257c0,no,soft,LANDED,guidance,771,12,0,0,78fb983baaf8f918,2,0,0,0,0,,,,,,,,,,,,,
+103,bare,2,flip@183:1:2:harmless flip@293:2:69:harmful,2,1,53ea4088897257c0,no,soft,LANDED,guidance,771,12,0,0,78fb983baaf8f918,2,0,0,0,0,,,,,,,,,,,,,
+104,tmr,3,crash@153:0 hang@254:2 crash@258:0,0,0,9d4f8d6b0e88fbfc,no,hard,LANDED,backup,2935,0,111,0,d1a1aa1703f6bb71,0,0,2,1,1,SAFE_STOP,3,2,0,1,2,0,1,0,1,110,24,0
+104,single,3,crash@153:0 hang@254:2 crash@258:0,0,0,9d4f8d6b0e88fbfc,no,hard,LANDED,backup,2911,99,112,1,a657e58a5a450133,0,0,1,1,1,,,,,,,,,,,,,
+104,bare,3,crash@153:0 hang@254:2 crash@258:0,0,0,9d4f8d6b0e88fbfc,no,hard,LANDED,backup,2947,0,180,0,50812d8218cf3673,0,0,1,0,0,,,,,,,,,,,,,
+105,tmr,2,flip@128:1:69:harmful flip@403:0:66:harmless,2,1,2a092b861a5678f7,yes,soft,LANDED,guidance,779,0,0,0,2a092b861a5678f7,2,0,0,0,2,TRIPLEX,2,2,1,0,0,1,2,0,0,0,48,0
+105,single,2,flip@128:1:69:harmful flip@403:0:66:harmless,2,1,2a092b861a5678f7,no,soft,LANDED,guidance,779,1,0,0,c30ffb21d00dad5c,2,0,0,0,0,,,,,,,,,,,,,
+105,bare,2,flip@128:1:69:harmful flip@403:0:66:harmless,2,1,2a092b861a5678f7,no,soft,LANDED,guidance,779,1,0,0,c30ffb21d00dad5c,2,0,0,0,0,,,,,,,,,,,,,
+106,tmr,1,corrupt@400:1:73,0,0,e3320972725e41ea,yes,soft,LANDED,guidance,786,0,0,0,e3320972725e41ea,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,48,0
+106,single,1,corrupt@400:1:73,0,0,e3320972725e41ea,yes,soft,LANDED,guidance,786,1,0,0,e3320972725e41ea,0,1,0,0,0,,,,,,,,,,,,,
+106,bare,1,corrupt@400:1:73,0,0,e3320972725e41ea,yes,soft,LANDED,guidance,786,1,0,0,e3320972725e41ea,0,1,0,0,0,,,,,,,,,,,,,
+107,tmr,1,crash@265:0,0,0,c491bdea51636339,yes,soft,LANDED,guidance,781,0,0,0,c491bdea51636339,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+107,single,1,crash@265:0,0,0,c491bdea51636339,no,soft,LANDED,guidance,791,222,2,1,ed26ca4b8b935511,0,0,1,0,1,,,,,,,,,,,,,
+107,bare,1,crash@265:0,0,0,c491bdea51636339,no,hard,LANDED,backup,2963,0,106,0,0bf3bf0d385be6cc,0,0,1,0,0,,,,,,,,,,,,,
+108,tmr,2,crash@37:2 hang@402:2,0,0,755acf98c39aebb8,yes,soft,LANDED,guidance,767,0,0,0,755acf98c39aebb8,0,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,46,0
+108,single,2,crash@37:2 hang@402:2,0,0,755acf98c39aebb8,no,hard,LANDED,backup,2936,18,39,1,6611b63c87de6aa6,0,0,1,1,1,,,,,,,,,,,,,
+108,bare,2,crash@37:2 hang@402:2,0,0,755acf98c39aebb8,no,hard,LANDED,backup,2958,0,275,0,833fca04795bcfe7,0,0,1,0,0,,,,,,,,,,,,,
+109,tmr,3,flip@146:0:81:harmful flip@242:1:48:harmless crash@266:1,2,1,7be76b873f7765a9,yes,soft,LANDED,guidance,781,0,0,0,7be76b873f7765a9,2,0,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+109,single,3,flip@146:0:81:harmful flip@242:1:48:harmless crash@266:1,2,1,7be76b873f7765a9,no,soft,LANDED,guidance,792,344,1,1,f24cddcf0c40c40b,2,0,1,0,1,,,,,,,,,,,,,
+109,bare,3,flip@146:0:81:harmful flip@242:1:48:harmless crash@266:1,2,1,7be76b873f7765a9,no,hard,LANDED,backup,2937,120,106,0,3f95623a2fcb1fb3,2,0,1,0,0,,,,,,,,,,,,,
+110,tmr,3,flip@234:1:36:harmless corrupt@310:2:53 hang@379:2,1,1,55b6ce2c37845baf,yes,soft,LANDED,guidance,762,0,0,0,55b6ce2c37845baf,1,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,45,0
+110,single,3,flip@234:1:36:harmless corrupt@310:2:53 hang@379:2,1,1,55b6ce2c37845baf,no,hard,LANDED,backup,2948,1,47,0,63dda5a570a45e17,1,1,0,1,0,,,,,,,,,,,,,
+110,bare,3,flip@234:1:36:harmless corrupt@310:2:53 hang@379:2,1,1,55b6ce2c37845baf,no,hard,LANDED,backup,2948,1,47,0,63dda5a570a45e17,1,1,0,1,0,,,,,,,,,,,,,
+111,tmr,3,crash@124:1 flip@262:1:78:harmful crash@349:2,1,0,eddfa9a1591967df,yes,soft,LANDED,guidance,780,0,0,0,eddfa9a1591967df,1,0,2,0,3,TRIPLEX,3,3,1,0,2,0,3,0,0,0,47,0
+111,single,3,crash@124:1 flip@262:1:78:harmful crash@349:2,1,0,eddfa9a1591967df,no,soft,LANDED,guidance,802,360,2,2,119fb9ce853436ae,1,0,2,0,2,,,,,,,,,,,,,
+111,bare,3,crash@124:1 flip@262:1:78:harmful crash@349:2,1,0,eddfa9a1591967df,no,hard,LANDED,backup,2933,0,201,0,8089dfb2070c1e45,0,0,1,0,0,,,,,,,,,,,,,
+112,tmr,2,crash@192:1 flip@354:1:30:harmless,1,1,ec6cc2a233d0f2c0,yes,soft,LANDED,guidance,777,0,0,0,ec6cc2a233d0f2c0,1,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+112,single,2,crash@192:1 flip@354:1:30:harmless,1,1,ec6cc2a233d0f2c0,no,soft,LANDED,guidance,772,299,1,1,12bad365d00fc2ad,1,0,1,0,1,,,,,,,,,,,,,
+112,bare,2,crash@192:1 flip@354:1:30:harmless,1,1,ec6cc2a233d0f2c0,no,hard,LANDED,backup,2944,0,153,0,ca75f2f6c5ddb5bc,0,0,1,0,0,,,,,,,,,,,,,
+113,tmr,1,corrupt@245:2:49,0,0,c876990f5985813b,yes,soft,LANDED,guidance,776,0,0,0,c876990f5985813b,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+113,single,1,corrupt@245:2:49,0,0,c876990f5985813b,no,soft,LANDED,guidance,775,1,0,0,04f6e1b8779ede0b,0,1,0,0,0,,,,,,,,,,,,,
+113,bare,1,corrupt@245:2:49,0,0,c876990f5985813b,no,soft,LANDED,guidance,775,1,0,0,04f6e1b8779ede0b,0,1,0,0,0,,,,,,,,,,,,,
+114,tmr,2,crash@51:2 corrupt@303:1:102,0,0,45c1d7ed2fa73f78,yes,soft,LANDED,guidance,778,0,0,0,45c1d7ed2fa73f78,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+114,single,2,crash@51:2 corrupt@303:1:102,0,0,45c1d7ed2fa73f78,no,soft,LANDED,guidance,778,347,1,1,e6c7fe17d7819b05,0,1,1,0,1,,,,,,,,,,,,,
+114,bare,2,crash@51:2 corrupt@303:1:102,0,0,45c1d7ed2fa73f78,no,hard,LANDED,backup,2955,0,261,0,7204a549ff028e78,0,0,1,0,0,,,,,,,,,,,,,
+115,tmr,3,corrupt@160:1:88 flip@178:1:65:harmless corrupt@215:2:102,1,1,8370de56865d2deb,yes,soft,LANDED,guidance,764,0,0,0,8370de56865d2deb,1,2,0,0,2,TRIPLEX,2,2,2,0,0,0,2,0,0,0,48,0
+115,single,3,corrupt@160:1:88 flip@178:1:65:harmless corrupt@215:2:102,1,1,8370de56865d2deb,yes,soft,LANDED,guidance,764,2,0,0,8370de56865d2deb,1,2,0,0,0,,,,,,,,,,,,,
+115,bare,3,corrupt@160:1:88 flip@178:1:65:harmless corrupt@215:2:102,1,1,8370de56865d2deb,yes,soft,LANDED,guidance,764,2,0,0,8370de56865d2deb,1,2,0,0,0,,,,,,,,,,,,,
+116,tmr,1,hang@331:1,0,0,330042aed321cca8,yes,soft,LANDED,guidance,778,0,0,0,330042aed321cca8,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+116,single,1,hang@331:1,0,0,330042aed321cca8,no,hard,LANDED,backup,2938,0,70,0,0360901397862c76,0,0,0,1,0,,,,,,,,,,,,,
+116,bare,1,hang@331:1,0,0,330042aed321cca8,no,hard,LANDED,backup,2938,0,70,0,0360901397862c76,0,0,0,1,0,,,,,,,,,,,,,
+117,tmr,3,corrupt@235:2:17 flip@275:1:126:harmful corrupt@342:1:42,1,0,0638edc3393852db,yes,soft,LANDED,guidance,767,0,0,0,0638edc3393852db,1,2,0,0,3,TRIPLEX,3,3,3,0,0,0,3,0,0,0,47,0
+117,single,3,corrupt@235:2:17 flip@275:1:126:harmful corrupt@342:1:42,1,0,0638edc3393852db,no,crashed,CRASHED,guidance,148663,1893,0,0,ff28e74cc0df96b9,1,2,0,0,0,,,,,,,,,,,,,
+117,bare,3,corrupt@235:2:17 flip@275:1:126:harmful corrupt@342:1:42,1,0,0638edc3393852db,no,crashed,CRASHED,guidance,148663,1893,0,0,ff28e74cc0df96b9,1,2,0,0,0,,,,,,,,,,,,,
+118,tmr,1,hang@74:2,0,0,3fbff2e6653535be,yes,soft,LANDED,guidance,760,0,0,0,3fbff2e6653535be,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+118,single,1,hang@74:2,0,0,3fbff2e6653535be,no,hard,LANDED,backup,2955,0,240,0,1c606ff38a872fde,0,0,0,1,0,,,,,,,,,,,,,
+118,bare,1,hang@74:2,0,0,3fbff2e6653535be,no,hard,LANDED,backup,2955,0,240,0,1c606ff38a872fde,0,0,0,1,0,,,,,,,,,,,,,
+119,tmr,3,hang@229:2 corrupt@340:1:112 hang@342:1,0,0,05f8fa096a9e64d6,yes,soft,LANDED,guidance,768,0,0,0,05f8fa096a9e64d6,0,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,45,0
+119,single,3,hang@229:2 corrupt@340:1:112 hang@342:1,0,0,05f8fa096a9e64d6,no,hard,LANDED,backup,2939,0,129,0,74d99f81c7dfdc4a,0,0,0,1,0,,,,,,,,,,,,,
+119,bare,3,hang@229:2 corrupt@340:1:112 hang@342:1,0,0,05f8fa096a9e64d6,no,hard,LANDED,backup,2939,0,129,0,74d99f81c7dfdc4a,0,0,0,1,0,,,,,,,,,,,,,
+120,tmr,3,hang@91:2 corrupt@158:0:97 hang@350:1,0,0,c4c3b1dacaa7cf42,yes,soft,LANDED,guidance,782,0,0,0,c4c3b1dacaa7cf42,0,1,0,2,3,TRIPLEX,3,3,1,2,0,0,3,0,0,0,43,0
+120,single,3,hang@91:2 corrupt@158:0:97 hang@350:1,0,0,c4c3b1dacaa7cf42,no,hard,LANDED,backup,2949,0,226,0,9df3e2da6f6f3eaa,0,0,0,1,0,,,,,,,,,,,,,
+120,bare,3,hang@91:2 corrupt@158:0:97 hang@350:1,0,0,c4c3b1dacaa7cf42,no,hard,LANDED,backup,2949,0,226,0,9df3e2da6f6f3eaa,0,0,0,1,0,,,,,,,,,,,,,
+121,tmr,2,flip@184:2:11:harmless crash@386:0,1,1,069fcb4740eefb75,yes,soft,LANDED,guidance,797,0,0,0,069fcb4740eefb75,1,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+121,single,2,flip@184:2:11:harmless crash@386:0,1,1,069fcb4740eefb75,no,soft,LANDED,guidance,818,104,1,1,9afe9b1d3d92a803,1,0,1,0,1,,,,,,,,,,,,,
+121,bare,2,flip@184:2:11:harmless crash@386:0,1,1,069fcb4740eefb75,no,hard,LANDED,backup,2965,0,44,0,0df64b9f29ec2469,1,0,1,0,0,,,,,,,,,,,,,
+122,tmr,1,hang@196:1,0,0,cdcaeeea2918690a,yes,soft,LANDED,guidance,775,0,0,0,cdcaeeea2918690a,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+122,single,1,hang@196:1,0,0,cdcaeeea2918690a,no,hard,LANDED,backup,2937,0,150,0,cce2523479b60e79,0,0,0,1,0,,,,,,,,,,,,,
+122,bare,1,hang@196:1,0,0,cdcaeeea2918690a,no,hard,LANDED,backup,2937,0,150,0,cce2523479b60e79,0,0,0,1,0,,,,,,,,,,,,,
+123,tmr,2,crash@143:1 hang@187:0,0,0,8b0d5349c54f1baf,yes,soft,LANDED,guidance,774,0,0,0,8b0d5349c54f1baf,0,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,46,0
+123,single,2,crash@143:1 hang@187:0,0,0,8b0d5349c54f1baf,no,hard,LANDED,backup,2951,42,156,1,8f224c7d2b2cce16,0,0,1,1,1,,,,,,,,,,,,,
+123,bare,2,crash@143:1 hang@187:0,0,0,8b0d5349c54f1baf,no,hard,LANDED,backup,2943,0,187,0,1a94cd4e959b116d,0,0,1,0,0,,,,,,,,,,,,,
+124,tmr,3,flip@196:1:83:harmful crash@203:1 flip@389:0:68:harmful,2,0,3b3c3a403ad593db,yes,soft,LANDED,guidance,774,0,0,0,3b3c3a403ad593db,2,0,1,0,3,TRIPLEX,3,3,1,0,1,1,3,0,0,0,48,0
+124,single,3,flip@196:1:83:harmful crash@203:1 flip@389:0:68:harmful,2,0,3b3c3a403ad593db,no,soft,LANDED,guidance,784,294,2,1,7915f570c0456f06,2,0,1,0,1,,,,,,,,,,,,,
+124,bare,3,flip@196:1:83:harmful crash@203:1 flip@389:0:68:harmful,2,0,3b3c3a403ad593db,no,hard,LANDED,backup,2942,7,143,0,91c6ac9c0eb52874,1,0,1,0,0,,,,,,,,,,,,,
+125,tmr,3,flip@143:1:56:harmless hang@198:2 hang@382:1,1,1,fd75c07dc867ed3f,yes,soft,LANDED,guidance,757,0,0,0,fd75c07dc867ed3f,1,0,0,2,2,TRIPLEX,2,2,0,2,0,0,2,0,0,0,44,0
+125,single,3,flip@143:1:56:harmless hang@198:2 hang@382:1,1,1,fd75c07dc867ed3f,no,hard,LANDED,backup,2921,0,149,0,c60903b2652fb4c5,1,0,0,1,0,,,,,,,,,,,,,
+125,bare,3,flip@143:1:56:harmless hang@198:2 hang@382:1,1,1,fd75c07dc867ed3f,no,hard,LANDED,backup,2921,0,149,0,c60903b2652fb4c5,1,0,0,1,0,,,,,,,,,,,,,
+126,tmr,2,crash@164:1 corrupt@307:1:37,0,0,2e8abcdf91718a93,yes,soft,LANDED,guidance,769,0,0,0,2e8abcdf91718a93,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+126,single,2,crash@164:1 corrupt@307:1:37,0,0,2e8abcdf91718a93,no,soft,LANDED,guidance,788,326,3,1,468a096464acafeb,0,1,1,0,1,,,,,,,,,,,,,
+126,bare,2,crash@164:1 corrupt@307:1:37,0,0,2e8abcdf91718a93,no,hard,LANDED,backup,2959,0,172,0,b943b74d83e27e92,0,0,1,0,0,,,,,,,,,,,,,
+127,tmr,3,flip@31:1:72:harmless corrupt@236:1:84 corrupt@330:1:7,1,1,69966d7e2a0c8511,yes,soft,LANDED,guidance,768,0,0,0,69966d7e2a0c8511,1,2,0,0,3,TRIPLEX,3,3,2,0,0,1,3,0,0,0,48,0
+127,single,3,flip@31:1:72:harmless corrupt@236:1:84 corrupt@330:1:7,1,1,69966d7e2a0c8511,yes,soft,LANDED,guidance,768,2,0,0,69966d7e2a0c8511,1,2,0,0,0,,,,,,,,,,,,,
+127,bare,3,flip@31:1:72:harmless corrupt@236:1:84 corrupt@330:1:7,1,1,69966d7e2a0c8511,yes,soft,LANDED,guidance,768,2,0,0,69966d7e2a0c8511,1,2,0,0,0,,,,,,,,,,,,,
+128,tmr,2,crash@66:0 corrupt@311:1:32,0,0,007359570dbd1a41,yes,soft,LANDED,guidance,769,0,0,0,007359570dbd1a41,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+128,single,2,crash@66:0 corrupt@311:1:32,0,0,007359570dbd1a41,no,soft,LANDED,guidance,771,432,2,1,12c6719368cdb504,0,1,1,0,1,,,,,,,,,,,,,
+128,bare,2,crash@66:0 corrupt@311:1:32,0,0,007359570dbd1a41,no,hard,LANDED,backup,2934,0,247,0,f8e7f0a1e9bb80ee,0,0,1,0,0,,,,,,,,,,,,,
+129,tmr,3,crash@136:1 corrupt@150:0:62 corrupt@332:2:94,0,0,966ef7064d5e88c4,yes,soft,LANDED,guidance,769,0,0,0,966ef7064d5e88c4,0,2,1,0,3,TRIPLEX,3,3,2,0,1,0,3,0,0,0,47,0
+129,single,3,crash@136:1 corrupt@150:0:62 corrupt@332:2:94,0,0,966ef7064d5e88c4,no,soft,LANDED,guidance,782,355,3,1,0c9beab459f9232a,0,2,1,0,1,,,,,,,,,,,,,
+129,bare,3,crash@136:1 corrupt@150:0:62 corrupt@332:2:94,0,0,966ef7064d5e88c4,no,hard,LANDED,backup,2959,0,192,0,687dc92f69387b35,0,0,1,0,0,,,,,,,,,,,,,
+130,tmr,2,flip@56:1:69:harmless corrupt@321:0:63,1,1,106559c64bddc7a1,yes,soft,LANDED,guidance,786,0,0,0,106559c64bddc7a1,1,1,0,0,2,TRIPLEX,2,2,1,0,0,1,2,0,0,0,48,0
+130,single,2,flip@56:1:69:harmless corrupt@321:0:63,1,1,106559c64bddc7a1,no,soft,LANDED,guidance,787,1,0,0,0f27d05938790861,1,1,0,0,0,,,,,,,,,,,,,
+130,bare,2,flip@56:1:69:harmless corrupt@321:0:63,1,1,106559c64bddc7a1,no,soft,LANDED,guidance,787,1,0,0,0f27d05938790861,1,1,0,0,0,,,,,,,,,,,,,
+131,tmr,3,flip@60:1:72:harmful hang@329:2 crash@388:0,1,0,ed4772b7c9857214,yes,soft,LANDED,guidance,764,0,0,0,ed4772b7c9857214,1,0,1,1,3,TRIPLEX,3,3,0,1,1,1,3,0,0,0,45,0
+131,single,3,flip@60:1:72:harmful hang@329:2 crash@388:0,1,0,ed4772b7c9857214,no,hard,LANDED,backup,2946,63,71,0,62cd0393c60217ad,1,0,0,1,0,,,,,,,,,,,,,
+131,bare,3,flip@60:1:72:harmful hang@329:2 crash@388:0,1,0,ed4772b7c9857214,no,hard,LANDED,backup,2946,63,71,0,62cd0393c60217ad,1,0,0,1,0,,,,,,,,,,,,,
+132,tmr,1,hang@136:1,0,0,3cd94df92fdad3f8,yes,soft,LANDED,guidance,779,0,0,0,3cd94df92fdad3f8,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+132,single,1,hang@136:1,0,0,3cd94df92fdad3f8,no,hard,LANDED,backup,2935,0,192,0,a94b700c13c9e9f1,0,0,0,1,0,,,,,,,,,,,,,
+132,bare,1,hang@136:1,0,0,3cd94df92fdad3f8,no,hard,LANDED,backup,2935,0,192,0,a94b700c13c9e9f1,0,0,0,1,0,,,,,,,,,,,,,
+133,tmr,1,flip@235:0:28:harmless,1,1,629e101e84bf575d,yes,soft,LANDED,guidance,779,0,0,0,629e101e84bf575d,1,0,0,0,0,TRIPLEX,0,0,0,0,0,0,0,0,0,0,49,0
+133,single,1,flip@235:0:28:harmless,1,1,629e101e84bf575d,yes,soft,LANDED,guidance,779,0,0,0,629e101e84bf575d,1,0,0,0,0,,,,,,,,,,,,,
+133,bare,1,flip@235:0:28:harmless,1,1,629e101e84bf575d,yes,soft,LANDED,guidance,779,0,0,0,629e101e84bf575d,1,0,0,0,0,,,,,,,,,,,,,
+134,tmr,2,flip@248:0:29:harmless crash@393:0,1,1,65b672245d22b917,yes,soft,LANDED,guidance,784,0,0,0,65b672245d22b917,1,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+134,single,2,flip@248:0:29:harmless crash@393:0,1,1,65b672245d22b917,no,soft,LANDED,guidance,790,97,2,1,ae7f51f8ad3d88b6,1,0,1,0,1,,,,,,,,,,,,,
+134,bare,2,flip@248:0:29:harmless crash@393:0,1,1,65b672245d22b917,no,hard,LANDED,backup,2943,0,41,0,cfb1729eadec49e8,1,0,1,0,0,,,,,,,,,,,,,
+135,tmr,3,corrupt@119:0:56 hang@121:1 flip@260:2:80:harmful,1,0,f973e3163bc7a21d,no,hard,LANDED,backup,2932,0,204,0,bf1934190a3690e7,0,1,0,1,0,SAFE_STOP,2,1,1,1,0,0,0,1,1,203,11,0
+135,single,3,corrupt@119:0:56 hang@121:1 flip@260:2:80:harmful,1,0,f973e3163bc7a21d,no,hard,LANDED,backup,2938,1,204,0,44b1d0cd78879f5d,0,1,0,1,0,,,,,,,,,,,,,
+135,bare,3,corrupt@119:0:56 hang@121:1 flip@260:2:80:harmful,1,0,f973e3163bc7a21d,no,hard,LANDED,backup,2938,1,204,0,44b1d0cd78879f5d,0,1,0,1,0,,,,,,,,,,,,,
+136,tmr,2,crash@318:2 crash@413:2,0,0,f48d43247bbba7a4,yes,soft,LANDED,guidance,788,0,0,0,f48d43247bbba7a4,0,0,2,0,2,TRIPLEX,2,2,0,0,2,0,2,0,0,0,48,0
+136,single,2,crash@318:2 crash@413:2,0,0,f48d43247bbba7a4,no,soft,LANDED,guidance,805,162,5,2,36739add8f4ca52e,0,0,2,0,2,,,,,,,,,,,,,
+136,bare,2,crash@318:2 crash@413:2,0,0,f48d43247bbba7a4,no,hard,LANDED,backup,2937,0,77,0,b932db08addb8100,0,0,1,0,0,,,,,,,,,,,,,
+137,tmr,1,crash@81:2,0,0,bd953cd2e0621550,yes,soft,LANDED,guidance,769,0,0,0,bd953cd2e0621550,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+137,single,1,crash@81:2,0,0,bd953cd2e0621550,no,soft,LANDED,guidance,771,415,2,1,6c72765e7cb2382a,0,0,1,0,1,,,,,,,,,,,,,
+137,bare,1,crash@81:2,0,0,bd953cd2e0621550,no,hard,LANDED,backup,2957,0,234,0,bfe59c86a8c24937,0,0,1,0,0,,,,,,,,,,,,,
+138,tmr,3,crash@68:1 crash@152:0 flip@324:2:0:harmless,1,1,5657744696f1eee0,yes,soft,LANDED,guidance,769,0,0,0,5657744696f1eee0,1,0,2,0,2,TRIPLEX,2,2,0,0,2,0,2,0,0,0,47,0
+138,single,3,crash@68:1 crash@152:0 flip@324:2:0:harmless,1,1,5657744696f1eee0,no,soft,LANDED,guidance,776,416,7,2,d512ce313a5ab242,1,0,2,0,2,,,,,,,,,,,,,
+138,bare,3,crash@68:1 crash@152:0 flip@324:2:0:harmless,1,1,5657744696f1eee0,no,hard,LANDED,backup,2939,0,245,0,0cd5eaf0f6e1bf99,0,0,1,0,0,,,,,,,,,,,,,
+139,tmr,3,flip@38:1:108:harmful crash@259:2 crash@404:1,1,0,fe90770079d17093,yes,soft,LANDED,guidance,770,0,0,0,fe90770079d17093,1,0,2,0,3,TRIPLEX,3,3,0,0,2,1,3,0,0,0,48,0
+139,single,3,flip@38:1:108:harmful crash@259:2 crash@404:1,1,0,fe90770079d17093,no,soft,LANDED,guidance,791,422,4,2,a0ceaa10a0dfd529,1,0,2,0,2,,,,,,,,,,,,,
+139,bare,3,flip@38:1:108:harmful crash@259:2 crash@404:1,1,0,fe90770079d17093,no,hard,LANDED,backup,2965,199,111,0,c3010fb7b56a3485,1,0,1,0,0,,,,,,,,,,,,,
+140,tmr,2,hang@116:1 hang@361:2,0,0,6a628466cf835e28,yes,soft,LANDED,guidance,778,0,0,0,6a628466cf835e28,0,0,0,2,2,TRIPLEX,2,2,0,2,0,0,2,0,0,0,44,0
+140,single,2,hang@116:1 hang@361:2,0,0,6a628466cf835e28,no,hard,LANDED,backup,2959,0,207,0,87bdb19ee1671dbe,0,0,0,1,0,,,,,,,,,,,,,
+140,bare,2,hang@116:1 hang@361:2,0,0,6a628466cf835e28,no,hard,LANDED,backup,2959,0,207,0,87bdb19ee1671dbe,0,0,0,1,0,,,,,,,,,,,,,
+141,tmr,1,hang@307:2,0,0,5f9827c853a1f656,yes,soft,LANDED,guidance,772,0,0,0,5f9827c853a1f656,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+141,single,1,hang@307:2,0,0,5f9827c853a1f656,no,hard,LANDED,backup,2969,0,82,0,6b062a29eaef0d1f,0,0,0,1,0,,,,,,,,,,,,,
+141,bare,1,hang@307:2,0,0,5f9827c853a1f656,no,hard,LANDED,backup,2969,0,82,0,6b062a29eaef0d1f,0,0,0,1,0,,,,,,,,,,,,,
+142,tmr,2,corrupt@149:2:43 hang@378:2,0,0,a1181db3cd6068fb,yes,soft,LANDED,guidance,783,0,0,0,a1181db3cd6068fb,0,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,45,0
+142,single,2,corrupt@149:2:43 hang@378:2,0,0,a1181db3cd6068fb,no,hard,LANDED,backup,2970,1,47,0,a035b17c98c008ce,0,1,0,1,0,,,,,,,,,,,,,
+142,bare,2,corrupt@149:2:43 hang@378:2,0,0,a1181db3cd6068fb,no,hard,LANDED,backup,2970,1,47,0,a035b17c98c008ce,0,1,0,1,0,,,,,,,,,,,,,
+143,tmr,3,corrupt@126:1:53 crash@167:0 hang@400:1,0,0,b1f4960689c771d7,yes,soft,LANDED,guidance,766,0,0,0,b1f4960689c771d7,0,1,1,1,3,TRIPLEX,3,3,1,1,1,0,3,0,0,0,45,0
+143,single,3,corrupt@126:1:53 crash@167:0 hang@400:1,0,0,b1f4960689c771d7,no,hard,LANDED,backup,2940,233,36,1,d3acbd5f76e5651e,0,1,1,1,1,,,,,,,,,,,,,
+143,bare,3,corrupt@126:1:53 crash@167:0 hang@400:1,0,0,b1f4960689c771d7,no,hard,LANDED,backup,2940,1,170,0,363ad577158ce72e,0,1,1,0,0,,,,,,,,,,,,,
+144,tmr,1,flip@356:1:51:harmless,1,1,e97b68bd5eede0d1,yes,soft,LANDED,guidance,773,0,0,0,e97b68bd5eede0d1,1,0,0,0,0,TRIPLEX,0,0,0,0,0,0,0,0,0,0,49,0
+144,single,1,flip@356:1:51:harmless,1,1,e97b68bd5eede0d1,yes,soft,LANDED,guidance,773,0,0,0,e97b68bd5eede0d1,1,0,0,0,0,,,,,,,,,,,,,
+144,bare,1,flip@356:1:51:harmless,1,1,e97b68bd5eede0d1,yes,soft,LANDED,guidance,773,0,0,0,e97b68bd5eede0d1,1,0,0,0,0,,,,,,,,,,,,,
+145,tmr,1,corrupt@355:2:43,0,0,af8428fa8b7586ba,yes,soft,LANDED,guidance,761,0,0,0,af8428fa8b7586ba,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+145,single,1,corrupt@355:2:43,0,0,af8428fa8b7586ba,no,soft,LANDED,guidance,766,1,0,0,a465993aee793e17,0,1,0,0,0,,,,,,,,,,,,,
+145,bare,1,corrupt@355:2:43,0,0,af8428fa8b7586ba,no,soft,LANDED,guidance,766,1,0,0,a465993aee793e17,0,1,0,0,0,,,,,,,,,,,,,
+146,tmr,2,crash@106:2 corrupt@418:0:17,0,0,78491693bf89bcca,yes,soft,LANDED,guidance,768,0,0,0,78491693bf89bcca,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,47,0
+146,single,2,crash@106:2 corrupt@418:0:17,0,0,78491693bf89bcca,no,soft,LANDED,guidance,777,388,2,1,0fefa4eb6bd0f54a,0,1,1,0,1,,,,,,,,,,,,,
+146,bare,2,crash@106:2 corrupt@418:0:17,0,0,78491693bf89bcca,no,hard,LANDED,backup,2946,0,215,0,5bdb09cf6ec323c9,0,0,1,0,0,,,,,,,,,,,,,
+147,tmr,3,corrupt@71:0:21 hang@272:0 crash@339:2,0,0,6bbc5c0ce9ac7b8f,yes,soft,LANDED,guidance,770,0,0,0,6bbc5c0ce9ac7b8f,0,1,1,1,3,TRIPLEX,3,3,1,1,1,0,3,0,0,0,45,0
+147,single,3,corrupt@71:0:21 hang@272:0 crash@339:2,0,0,6bbc5c0ce9ac7b8f,no,hard,LANDED,backup,2971,1,102,0,5f116a22fb8744c0,0,1,0,1,0,,,,,,,,,,,,,
+147,bare,3,corrupt@71:0:21 hang@272:0 crash@339:2,0,0,6bbc5c0ce9ac7b8f,no,hard,LANDED,backup,2971,1,102,0,5f116a22fb8744c0,0,1,0,1,0,,,,,,,,,,,,,
+148,tmr,2,crash@189:1 corrupt@289:1:76,0,0,20d1b9f2643e3583,yes,soft,LANDED,guidance,758,0,0,0,20d1b9f2643e3583,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,47,0
+148,single,2,crash@189:1 corrupt@289:1:76,0,0,20d1b9f2643e3583,no,soft,LANDED,guidance,779,300,2,1,b909fb54616a210e,0,1,1,0,1,,,,,,,,,,,,,
+148,bare,2,crash@189:1 corrupt@289:1:76,0,0,20d1b9f2643e3583,no,hard,LANDED,backup,2936,0,155,0,15f73a7c0a664ecf,0,0,1,0,0,,,,,,,,,,,,,
+149,tmr,1,crash@204:0,0,0,11b9686200a99c05,yes,soft,LANDED,guidance,783,0,0,0,11b9686200a99c05,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+149,single,1,crash@204:0,0,0,11b9686200a99c05,no,soft,LANDED,guidance,768,284,3,1,57f643b2a607dfa8,0,0,1,0,1,,,,,,,,,,,,,
+149,bare,1,crash@204:0,0,0,11b9686200a99c05,no,hard,LANDED,backup,2949,0,145,0,29b70159d0f75d37,0,0,1,0,0,,,,,,,,,,,,,
+150,tmr,3,corrupt@59:0:82 crash@231:1 flip@306:1:110:harmful,1,0,7e4b10f2d1697980,yes,soft,LANDED,guidance,767,0,0,0,7e4b10f2d1697980,1,1,1,0,3,TRIPLEX,3,3,2,0,1,0,3,0,0,0,47,0
+150,single,3,corrupt@59:0:82 crash@231:1 flip@306:1:110:harmful,1,0,7e4b10f2d1697980,no,soft,LANDED,guidance,768,318,1,1,878c433b149218ba,1,1,1,0,1,,,,,,,,,,,,,
+150,bare,3,corrupt@59:0:82 crash@231:1 flip@306:1:110:harmful,1,0,7e4b10f2d1697980,no,hard,LANDED,backup,2949,1,127,0,3aa7eeee63f6229d,0,1,1,0,0,,,,,,,,,,,,,
+151,tmr,2,corrupt@134:0:46 hang@337:0,0,0,42593fe178254714,yes,soft,LANDED,guidance,777,0,0,0,42593fe178254714,0,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,46,0
+151,single,2,corrupt@134:0:46 hang@337:0,0,0,42593fe178254714,no,hard,LANDED,backup,2915,1,67,0,dea616a4dfe3af65,0,1,0,1,0,,,,,,,,,,,,,
+151,bare,2,corrupt@134:0:46 hang@337:0,0,0,42593fe178254714,no,hard,LANDED,backup,2915,1,67,0,dea616a4dfe3af65,0,1,0,1,0,,,,,,,,,,,,,
+152,tmr,3,flip@165:0:48:harmless crash@213:1 hang@313:0,1,1,be00933dc9cf3e94,yes,soft,LANDED,guidance,780,0,0,0,be00933dc9cf3e94,1,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,46,0
+152,single,3,flip@165:0:48:harmless crash@213:1 hang@313:0,1,1,be00933dc9cf3e94,no,hard,LANDED,backup,2961,98,77,1,71dd60fee66d81e1,1,0,1,1,1,,,,,,,,,,,,,
+152,bare,3,flip@165:0:48:harmless crash@213:1 hang@313:0,1,1,be00933dc9cf3e94,no,hard,LANDED,backup,2945,0,139,0,39da9818244785a3,1,0,1,0,0,,,,,,,,,,,,,
+153,tmr,3,corrupt@207:1:63 hang@319:0 corrupt@320:1:120,0,0,d46f6dbe431f039f,no,hard,LANDED,backup,2934,0,75,0,fbf63f615c9723a9,0,2,0,1,1,SAFE_STOP,4,2,3,1,0,0,1,0,1,74,30,0
+153,single,3,corrupt@207:1:63 hang@319:0 corrupt@320:1:120,0,0,d46f6dbe431f039f,no,hard,LANDED,backup,2921,1,76,0,5243220bcbbad080,0,1,0,1,0,,,,,,,,,,,,,
+153,bare,3,corrupt@207:1:63 hang@319:0 corrupt@320:1:120,0,0,d46f6dbe431f039f,no,hard,LANDED,backup,2921,1,76,0,5243220bcbbad080,0,1,0,1,0,,,,,,,,,,,,,
+154,tmr,2,corrupt@216:0:24 corrupt@368:2:88,0,0,0c4e3adf7c76681d,yes,soft,LANDED,guidance,769,0,0,0,0c4e3adf7c76681d,0,2,0,0,2,TRIPLEX,2,2,2,0,0,0,2,0,0,0,47,0
+154,single,2,corrupt@216:0:24 corrupt@368:2:88,0,0,0c4e3adf7c76681d,yes,soft,LANDED,guidance,769,2,0,0,0c4e3adf7c76681d,0,2,0,0,0,,,,,,,,,,,,,
+154,bare,2,corrupt@216:0:24 corrupt@368:2:88,0,0,0c4e3adf7c76681d,yes,soft,LANDED,guidance,769,2,0,0,0c4e3adf7c76681d,0,2,0,0,0,,,,,,,,,,,,,
+155,tmr,2,crash@50:1 flip@116:2:16:harmless,1,1,b182eddcd87644e1,yes,soft,LANDED,guidance,781,0,0,0,b182eddcd87644e1,1,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+155,single,2,crash@50:1 flip@116:2:16:harmless,1,1,b182eddcd87644e1,no,soft,LANDED,guidance,781,287,1,1,46f2134ec4db1996,1,0,1,0,1,,,,,,,,,,,,,
+155,bare,2,crash@50:1 flip@116:2:16:harmless,1,1,b182eddcd87644e1,no,hard,LANDED,backup,2950,0,262,0,74abafd162ecbdd5,0,0,1,0,0,,,,,,,,,,,,,
+156,tmr,3,hang@26:1 corrupt@138:1:5 corrupt@382:0:99,0,0,0d440c71c2aff8f8,yes,soft,LANDED,guidance,782,0,0,0,0d440c71c2aff8f8,0,2,0,1,3,TRIPLEX,3,3,2,1,0,0,3,0,0,0,45,0
+156,single,3,hang@26:1 corrupt@138:1:5 corrupt@382:0:99,0,0,0d440c71c2aff8f8,no,hard,LANDED,backup,2962,0,286,0,10253b9329e93fe3,0,0,0,1,0,,,,,,,,,,,,,
+156,bare,3,hang@26:1 corrupt@138:1:5 corrupt@382:0:99,0,0,0d440c71c2aff8f8,no,hard,LANDED,backup,2962,0,286,0,10253b9329e93fe3,0,0,0,1,0,,,,,,,,,,,,,
+157,tmr,1,hang@40:1,0,0,e35060c72db225d9,yes,soft,LANDED,guidance,775,0,0,0,e35060c72db225d9,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,46,0
+157,single,1,hang@40:1,0,0,e35060c72db225d9,no,hard,LANDED,backup,2976,0,272,0,1408319c9424b6b8,0,0,0,1,0,,,,,,,,,,,,,
+157,bare,1,hang@40:1,0,0,e35060c72db225d9,no,hard,LANDED,backup,2976,0,272,0,1408319c9424b6b8,0,0,0,1,0,,,,,,,,,,,,,
+158,tmr,3,crash@273:2 corrupt@286:2:48 corrupt@353:2:124,0,0,0e12872f6179ea64,yes,soft,LANDED,guidance,771,0,0,0,0e12872f6179ea64,0,2,1,0,3,TRIPLEX,3,3,2,0,1,0,3,0,0,0,47,0
+158,single,3,crash@273:2 corrupt@286:2:48 corrupt@353:2:124,0,0,0e12872f6179ea64,no,soft,LANDED,guidance,762,215,2,1,8571e960e0034768,0,2,1,0,1,,,,,,,,,,,,,
+158,bare,3,crash@273:2 corrupt@286:2:48 corrupt@353:2:124,0,0,0e12872f6179ea64,no,hard,LANDED,backup,2946,0,102,0,0439a256cc27e1d7,0,0,1,0,0,,,,,,,,,,,,,
+159,tmr,3,crash@35:1 crash@192:0 flip@383:2:120:harmful,1,0,c020c75139347a86,yes,soft,LANDED,guidance,765,0,0,0,c020c75139347a86,1,0,2,0,3,TRIPLEX,3,3,1,0,2,0,3,0,0,0,47,0
+159,single,3,crash@35:1 crash@192:0 flip@383:2:120:harmful,1,0,c020c75139347a86,no,crashed,CRASHED,guidance,134380,1886,4,2,83bc94414aa7918f,1,0,2,0,2,,,,,,,,,,,,,
+159,bare,3,crash@35:1 crash@192:0 flip@383:2:120:harmful,1,0,c020c75139347a86,no,hard,LANDED,backup,2959,0,277,0,15ddae3eab647123,0,0,1,0,0,,,,,,,,,,,,,
+160,tmr,1,crash@169:2,0,0,d22e28619c3c245e,yes,soft,LANDED,guidance,784,0,0,0,d22e28619c3c245e,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+160,single,1,crash@169:2,0,0,d22e28619c3c245e,no,soft,LANDED,guidance,798,319,3,1,0148fb61bc5cbe78,0,0,1,0,1,,,,,,,,,,,,,
+160,bare,1,crash@169:2,0,0,d22e28619c3c245e,no,hard,LANDED,backup,2922,0,169,0,456e62c01e5df105,0,0,1,0,0,,,,,,,,,,,,,
+161,tmr,1,hang@317:0,0,0,0fb6c714a2678cb0,yes,soft,LANDED,guidance,791,0,0,0,0fb6c714a2678cb0,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,46,0
+161,single,1,hang@317:0,0,0,0fb6c714a2678cb0,no,hard,LANDED,backup,2947,0,77,0,b19c7fa3c903814d,0,0,0,1,0,,,,,,,,,,,,,
+161,bare,1,hang@317:0,0,0,0fb6c714a2678cb0,no,hard,LANDED,backup,2947,0,77,0,b19c7fa3c903814d,0,0,0,1,0,,,,,,,,,,,,,
+162,tmr,1,corrupt@85:2:9,0,0,c977e84ba88aa830,yes,soft,LANDED,guidance,783,0,0,0,c977e84ba88aa830,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+162,single,1,corrupt@85:2:9,0,0,c977e84ba88aa830,yes,soft,LANDED,guidance,783,1,0,0,c977e84ba88aa830,0,1,0,0,0,,,,,,,,,,,,,
+162,bare,1,corrupt@85:2:9,0,0,c977e84ba88aa830,yes,soft,LANDED,guidance,783,1,0,0,c977e84ba88aa830,0,1,0,0,0,,,,,,,,,,,,,
+163,tmr,3,hang@71:1 crash@219:1 hang@397:2,0,0,59bfbbbfcd2e2925,yes,soft,LANDED,guidance,782,0,0,0,59bfbbbfcd2e2925,0,0,1,2,3,TRIPLEX,3,3,0,2,1,0,3,0,0,0,44,0
+163,single,3,hang@71:1 crash@219:1 hang@397:2,0,0,59bfbbbfcd2e2925,no,hard,LANDED,backup,2944,0,243,0,bfde81fece76ae5a,0,0,0,1,0,,,,,,,,,,,,,
+163,bare,3,hang@71:1 crash@219:1 hang@397:2,0,0,59bfbbbfcd2e2925,no,hard,LANDED,backup,2944,0,243,0,bfde81fece76ae5a,0,0,0,1,0,,,,,,,,,,,,,
+164,tmr,3,hang@108:0 corrupt@177:1:16 crash@372:2,0,0,e3ba00827cb6f0aa,yes,soft,LANDED,guidance,768,0,0,0,e3ba00827cb6f0aa,0,1,1,1,3,TRIPLEX,3,3,1,1,1,0,3,0,0,0,45,0
+164,single,3,hang@108:0 corrupt@177:1:16 crash@372:2,0,0,e3ba00827cb6f0aa,no,hard,LANDED,backup,2943,0,213,0,04f709fe3a7ef0ac,0,0,0,1,0,,,,,,,,,,,,,
+164,bare,3,hang@108:0 corrupt@177:1:16 crash@372:2,0,0,e3ba00827cb6f0aa,no,hard,LANDED,backup,2943,0,213,0,04f709fe3a7ef0ac,0,0,0,1,0,,,,,,,,,,,,,
+165,tmr,3,flip@298:2:81:harmful flip@363:0:76:harmful flip@408:1:76:harmful,3,0,db8c11fd941f4555,yes,soft,LANDED,guidance,779,0,0,0,db8c11fd941f4555,3,0,0,0,3,TRIPLEX,3,3,3,0,0,0,3,0,0,0,47,0
+165,single,3,flip@298:2:81:harmful flip@363:0:76:harmful flip@408:1:76:harmful,3,0,db8c11fd941f4555,no,soft,LANDED,guidance,769,200,0,0,5e4975a649dbbfb4,3,0,0,0,0,,,,,,,,,,,,,
+165,bare,3,flip@298:2:81:harmful flip@363:0:76:harmful flip@408:1:76:harmful,3,0,db8c11fd941f4555,no,soft,LANDED,guidance,769,200,0,0,5e4975a649dbbfb4,3,0,0,0,0,,,,,,,,,,,,,
+166,tmr,2,flip@102:1:104:harmful crash@201:1,1,0,8097ca9c6de7b6e0,yes,soft,LANDED,guidance,791,0,0,0,8097ca9c6de7b6e0,1,0,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+166,single,2,flip@102:1:104:harmful crash@201:1,1,0,8097ca9c6de7b6e0,no,soft,LANDED,guidance,779,388,1,1,1189f10023527e17,1,0,1,0,1,,,,,,,,,,,,,
+166,bare,2,flip@102:1:104:harmful crash@201:1,1,0,8097ca9c6de7b6e0,no,hard,LANDED,backup,2952,99,147,0,42aa76f399e2692f,1,0,1,0,0,,,,,,,,,,,,,
+167,tmr,3,flip@319:2:34:harmless flip@326:2:118:harmful flip@406:0:27:harmless,3,2,d43d07175a5c698b,yes,soft,LANDED,guidance,794,0,0,0,d43d07175a5c698b,3,0,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+167,single,3,flip@319:2:34:harmless flip@326:2:118:harmful flip@406:0:27:harmless,3,2,d43d07175a5c698b,no,crashed,CRASHED,guidance,142183,1804,0,0,87ba26f2c275c123,3,0,0,0,0,,,,,,,,,,,,,
+167,bare,3,flip@319:2:34:harmless flip@326:2:118:harmful flip@406:0:27:harmless,3,2,d43d07175a5c698b,no,crashed,CRASHED,guidance,142183,1804,0,0,87ba26f2c275c123,3,0,0,0,0,,,,,,,,,,,,,
+168,tmr,1,hang@37:2,0,0,d694937c181a1e09,yes,soft,LANDED,guidance,767,0,0,0,d694937c181a1e09,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,46,0
+168,single,1,hang@37:2,0,0,d694937c181a1e09,no,hard,LANDED,backup,2932,0,276,0,cfc8af6ca06ff335,0,0,0,1,0,,,,,,,,,,,,,
+168,bare,1,hang@37:2,0,0,d694937c181a1e09,no,hard,LANDED,backup,2932,0,276,0,cfc8af6ca06ff335,0,0,0,1,0,,,,,,,,,,,,,
+169,tmr,3,crash@90:1 flip@100:2:13:harmless corrupt@316:1:61,1,1,2f7f9c81f0cbb67c,yes,soft,LANDED,guidance,773,0,0,0,2f7f9c81f0cbb67c,1,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+169,single,3,crash@90:1 flip@100:2:13:harmless corrupt@316:1:61,1,1,2f7f9c81f0cbb67c,no,soft,LANDED,guidance,774,405,2,1,43a611b2b2181c36,1,1,1,0,1,,,,,,,,,,,,,
+169,bare,3,crash@90:1 flip@100:2:13:harmless corrupt@316:1:61,1,1,2f7f9c81f0cbb67c,no,hard,LANDED,backup,2928,0,227,0,11644427bda39f00,0,0,1,0,0,,,,,,,,,,,,,
+170,tmr,1,hang@401:2,0,0,dad0227fe3c0a9cd,yes,soft,LANDED,guidance,777,0,0,0,dad0227fe3c0a9cd,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+170,single,1,hang@401:2,0,0,dad0227fe3c0a9cd,no,hard,LANDED,backup,2939,0,38,0,89b0e08f0bb518ff,0,0,0,1,0,,,,,,,,,,,,,
+170,bare,1,hang@401:2,0,0,dad0227fe3c0a9cd,no,hard,LANDED,backup,2939,0,38,0,89b0e08f0bb518ff,0,0,0,1,0,,,,,,,,,,,,,
+171,tmr,3,flip@227:1:38:harmless corrupt@286:2:27 corrupt@419:1:13,1,1,834377548e9b19da,yes,soft,LANDED,guidance,756,0,0,0,834377548e9b19da,1,2,0,0,2,TRIPLEX,2,2,2,0,0,0,2,0,0,0,47,0
+171,single,3,flip@227:1:38:harmless corrupt@286:2:27 corrupt@419:1:13,1,1,834377548e9b19da,yes,soft,LANDED,guidance,756,2,0,0,834377548e9b19da,1,2,0,0,0,,,,,,,,,,,,,
+171,bare,3,flip@227:1:38:harmless corrupt@286:2:27 corrupt@419:1:13,1,1,834377548e9b19da,yes,soft,LANDED,guidance,756,2,0,0,834377548e9b19da,1,2,0,0,0,,,,,,,,,,,,,
+172,tmr,2,corrupt@178:2:45 corrupt@215:2:34,0,0,b10a1cc7a18df5ba,yes,soft,LANDED,guidance,775,0,0,0,b10a1cc7a18df5ba,0,2,0,0,2,TRIPLEX,2,2,2,0,0,0,2,0,0,0,48,0
+172,single,2,corrupt@178:2:45 corrupt@215:2:34,0,0,b10a1cc7a18df5ba,no,soft,LANDED,guidance,787,2,0,0,7fd68f74258b774f,0,2,0,0,0,,,,,,,,,,,,,
+172,bare,2,corrupt@178:2:45 corrupt@215:2:34,0,0,b10a1cc7a18df5ba,no,soft,LANDED,guidance,787,2,0,0,7fd68f74258b774f,0,2,0,0,0,,,,,,,,,,,,,
+173,tmr,3,flip@75:1:79:harmful corrupt@232:0:30 crash@258:0,1,0,c2598cddea5a6b9f,yes,soft,LANDED,guidance,775,0,0,0,c2598cddea5a6b9f,1,1,1,0,3,TRIPLEX,3,3,2,0,1,0,3,0,0,0,47,0
+173,single,3,flip@75:1:79:harmful corrupt@232:0:30 crash@258:0,1,0,c2598cddea5a6b9f,no,soft,LANDED,guidance,764,414,1,1,21860f304826420b,1,1,1,0,1,,,,,,,,,,,,,
+173,bare,3,flip@75:1:79:harmful corrupt@232:0:30 crash@258:0,1,0,c2598cddea5a6b9f,no,hard,LANDED,backup,2922,183,111,0,d2ae2d33302b8d83,1,1,1,0,0,,,,,,,,,,,,,
+174,tmr,3,corrupt@102:1:66 corrupt@283:1:123 hang@377:1,0,0,53612a1a4535e4a8,yes,soft,LANDED,guidance,780,0,0,0,53612a1a4535e4a8,0,2,0,1,3,TRIPLEX,3,3,2,1,0,0,3,0,0,0,46,0
+174,single,3,corrupt@102:1:66 corrupt@283:1:123 hang@377:1,0,0,53612a1a4535e4a8,no,hard,LANDED,backup,2942,2,48,0,492b009234bed628,0,2,0,1,0,,,,,,,,,,,,,
+174,bare,3,corrupt@102:1:66 corrupt@283:1:123 hang@377:1,0,0,53612a1a4535e4a8,no,hard,LANDED,backup,2942,2,48,0,492b009234bed628,0,2,0,1,0,,,,,,,,,,,,,
+175,tmr,3,crash@234:2 flip@358:1:42:harmless hang@376:1,1,1,34ac514f26c978a2,yes,soft,LANDED,guidance,780,0,0,0,34ac514f26c978a2,1,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,46,0
+175,single,3,crash@234:2 flip@358:1:42:harmless hang@376:1,1,1,34ac514f26c978a2,no,hard,LANDED,backup,2927,140,47,1,ece631aa6d72ff59,1,0,1,1,1,,,,,,,,,,,,,
+175,bare,3,crash@234:2 flip@358:1:42:harmless hang@376:1,1,1,34ac514f26c978a2,no,hard,LANDED,backup,2962,0,125,0,46b4a50e9c3c2d94,0,0,1,0,0,,,,,,,,,,,,,
+176,tmr,3,crash@145:1 hang@240:0 hang@286:1,0,0,b9dcea3b8903321e,yes,soft,LANDED,guidance,775,0,0,0,b9dcea3b8903321e,0,0,1,2,3,TRIPLEX,3,3,0,2,1,0,3,0,0,0,44,0
+176,single,3,crash@145:1 hang@240:0 hang@286:1,0,0,b9dcea3b8903321e,no,hard,LANDED,backup,2924,93,121,1,a795554b3b61bfd2,0,0,1,1,1,,,,,,,,,,,,,
+176,bare,3,crash@145:1 hang@240:0 hang@286:1,0,0,b9dcea3b8903321e,no,hard,LANDED,backup,2933,0,186,0,f8c64ed0f30281f0,0,0,1,0,0,,,,,,,,,,,,,
+177,tmr,2,corrupt@183:2:118 hang@236:0,0,0,0816c27f49796eda,yes,soft,LANDED,guidance,775,0,0,0,0816c27f49796eda,0,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,45,0
+177,single,2,corrupt@183:2:118 hang@236:0,0,0,0816c27f49796eda,no,hard,LANDED,backup,2950,1,124,0,fd7edc9ca5dd9abb,0,1,0,1,0,,,,,,,,,,,,,
+177,bare,2,corrupt@183:2:118 hang@236:0,0,0,0816c27f49796eda,no,hard,LANDED,backup,2950,1,124,0,fd7edc9ca5dd9abb,0,1,0,1,0,,,,,,,,,,,,,
+178,tmr,1,hang@404:1,0,0,6883cd7cdd4be973,yes,soft,LANDED,guidance,790,0,0,0,6883cd7cdd4be973,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+178,single,1,hang@404:1,0,0,6883cd7cdd4be973,no,hard,LANDED,backup,2946,0,36,0,255846b98f6c324e,0,0,0,1,0,,,,,,,,,,,,,
+178,bare,1,hang@404:1,0,0,6883cd7cdd4be973,no,hard,LANDED,backup,2946,0,36,0,255846b98f6c324e,0,0,0,1,0,,,,,,,,,,,,,
+179,tmr,2,hang@263:0 hang@341:0,0,0,fc8817cc6f6c8be6,yes,soft,LANDED,guidance,780,0,0,0,fc8817cc6f6c8be6,0,0,0,2,2,TRIPLEX,2,2,0,2,0,0,2,0,0,0,44,0
+179,single,2,hang@263:0 hang@341:0,0,0,fc8817cc6f6c8be6,no,hard,LANDED,backup,2919,0,108,0,74ffca7d6b1713dc,0,0,0,1,0,,,,,,,,,,,,,
+179,bare,2,hang@263:0 hang@341:0,0,0,fc8817cc6f6c8be6,no,hard,LANDED,backup,2919,0,108,0,74ffca7d6b1713dc,0,0,0,1,0,,,,,,,,,,,,,
+180,tmr,3,hang@30:0 crash@204:0 flip@314:0:2:harmless,1,1,1916f9145448787f,yes,soft,LANDED,guidance,779,0,0,0,1916f9145448787f,1,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,46,0
+180,single,3,hang@30:0 crash@204:0 flip@314:0:2:harmless,1,1,1916f9145448787f,no,hard,LANDED,backup,2922,0,283,0,2394ab9449272471,0,0,0,1,0,,,,,,,,,,,,,
+180,bare,3,hang@30:0 crash@204:0 flip@314:0:2:harmless,1,1,1916f9145448787f,no,hard,LANDED,backup,2922,0,283,0,2394ab9449272471,0,0,0,1,0,,,,,,,,,,,,,
+181,tmr,1,corrupt@206:2:43,0,0,808fe67b22c13c8b,yes,soft,LANDED,guidance,752,0,0,0,808fe67b22c13c8b,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+181,single,1,corrupt@206:2:43,0,0,808fe67b22c13c8b,no,soft,LANDED,guidance,751,1,0,0,f87787acbd393038,0,1,0,0,0,,,,,,,,,,,,,
+181,bare,1,corrupt@206:2:43,0,0,808fe67b22c13c8b,no,soft,LANDED,guidance,751,1,0,0,f87787acbd393038,0,1,0,0,0,,,,,,,,,,,,,
+182,tmr,2,crash@28:2 flip@152:1:58:harmless,1,1,ccf84668d7598fee,yes,soft,LANDED,guidance,775,0,0,0,ccf84668d7598fee,1,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+182,single,2,crash@28:2 flip@152:1:58:harmless,1,1,ccf84668d7598fee,yes,soft,LANDED,guidance,775,0,2,1,ccf84668d7598fee,1,0,1,0,1,,,,,,,,,,,,,
+182,bare,2,crash@28:2 flip@152:1:58:harmless,1,1,ccf84668d7598fee,no,hard,LANDED,backup,2979,0,284,0,dad22b4b3e5e5235,0,0,1,0,0,,,,,,,,,,,,,
+183,tmr,1,crash@120:1,0,0,9be30a4cca85daa0,yes,soft,LANDED,guidance,774,0,0,0,9be30a4cca85daa0,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+183,single,1,crash@120:1,0,0,9be30a4cca85daa0,no,soft,LANDED,guidance,777,374,1,1,3b238a917c0ebc9c,0,0,1,0,1,,,,,,,,,,,,,
+183,bare,1,crash@120:1,0,0,9be30a4cca85daa0,no,hard,LANDED,backup,2939,0,204,0,bae3b00b48aef6e7,0,0,1,0,0,,,,,,,,,,,,,
+184,tmr,1,corrupt@407:1:29,0,0,5520b9607ad86f48,yes,soft,LANDED,guidance,780,0,0,0,5520b9607ad86f48,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+184,single,1,corrupt@407:1:29,0,0,5520b9607ad86f48,yes,soft,LANDED,guidance,780,1,0,0,5520b9607ad86f48,0,1,0,0,0,,,,,,,,,,,,,
+184,bare,1,corrupt@407:1:29,0,0,5520b9607ad86f48,yes,soft,LANDED,guidance,780,1,0,0,5520b9607ad86f48,0,1,0,0,0,,,,,,,,,,,,,
+185,tmr,3,hang@38:0 corrupt@91:1:69 flip@341:1:42:harmless,1,1,c3a27505d11a2559,yes,soft,LANDED,guidance,767,0,0,0,c3a27505d11a2559,1,1,0,1,2,TRIPLEX,2,2,1,1,0,0,2,0,0,0,46,0
+185,single,3,hang@38:0 corrupt@91:1:69 flip@341:1:42:harmless,1,1,c3a27505d11a2559,no,hard,LANDED,backup,2921,0,275,0,dcf973e274354fb9,0,0,0,1,0,,,,,,,,,,,,,
+185,bare,3,hang@38:0 corrupt@91:1:69 flip@341:1:42:harmless,1,1,c3a27505d11a2559,no,hard,LANDED,backup,2921,0,275,0,dcf973e274354fb9,0,0,0,1,0,,,,,,,,,,,,,
+186,tmr,1,corrupt@115:1:98,0,0,8de9b68ff3dcc9cb,yes,soft,LANDED,guidance,755,0,0,0,8de9b68ff3dcc9cb,0,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+186,single,1,corrupt@115:1:98,0,0,8de9b68ff3dcc9cb,yes,soft,LANDED,guidance,755,1,0,0,8de9b68ff3dcc9cb,0,1,0,0,0,,,,,,,,,,,,,
+186,bare,1,corrupt@115:1:98,0,0,8de9b68ff3dcc9cb,yes,soft,LANDED,guidance,755,1,0,0,8de9b68ff3dcc9cb,0,1,0,0,0,,,,,,,,,,,,,
+187,tmr,2,flip@230:1:54:harmless corrupt@275:2:8,1,1,8f45f6de72931bad,yes,soft,LANDED,guidance,776,0,0,0,8f45f6de72931bad,1,1,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+187,single,2,flip@230:1:54:harmless corrupt@275:2:8,1,1,8f45f6de72931bad,yes,soft,LANDED,guidance,776,1,0,0,8f45f6de72931bad,1,1,0,0,0,,,,,,,,,,,,,
+187,bare,2,flip@230:1:54:harmless corrupt@275:2:8,1,1,8f45f6de72931bad,yes,soft,LANDED,guidance,776,1,0,0,8f45f6de72931bad,1,1,0,0,0,,,,,,,,,,,,,
+188,tmr,2,crash@264:2 flip@397:1:5:harmless,1,1,d00fc390321585d0,yes,soft,LANDED,guidance,767,0,0,0,d00fc390321585d0,1,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,49,0
+188,single,2,crash@264:2 flip@397:1:5:harmless,1,1,d00fc390321585d0,no,soft,LANDED,guidance,774,222,4,1,aa015da014c81c50,1,0,1,0,1,,,,,,,,,,,,,
+188,bare,2,crash@264:2 flip@397:1:5:harmless,1,1,d00fc390321585d0,no,hard,LANDED,backup,2932,0,107,0,07f1fef28320851a,0,0,1,0,0,,,,,,,,,,,,,
+189,tmr,3,hang@145:2 corrupt@155:2:102 crash@256:1,0,0,4278e5b09089cc4c,yes,soft,LANDED,guidance,756,0,0,0,4278e5b09089cc4c,0,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,46,0
+189,single,3,hang@145:2 corrupt@155:2:102 crash@256:1,0,0,4278e5b09089cc4c,no,hard,LANDED,backup,2941,0,186,0,6ffaddd8a2e3c5b5,0,0,0,1,0,,,,,,,,,,,,,
+189,bare,3,hang@145:2 corrupt@155:2:102 crash@256:1,0,0,4278e5b09089cc4c,no,hard,LANDED,backup,2941,0,186,0,6ffaddd8a2e3c5b5,0,0,0,1,0,,,,,,,,,,,,,
+190,tmr,3,corrupt@172:1:5 flip@232:2:74:harmful flip@288:1:11:harmless,2,1,8cf585bacf70ff7f,yes,soft,LANDED,guidance,772,0,0,0,8cf585bacf70ff7f,2,1,0,0,2,TRIPLEX,2,2,2,0,0,0,2,0,0,0,48,0
+190,single,3,corrupt@172:1:5 flip@232:2:74:harmful flip@288:1:11:harmless,2,1,8cf585bacf70ff7f,no,soft,LANDED,guidance,772,269,0,0,c8c2dd9f52249aa3,2,1,0,0,0,,,,,,,,,,,,,
+190,bare,3,corrupt@172:1:5 flip@232:2:74:harmful flip@288:1:11:harmless,2,1,8cf585bacf70ff7f,no,soft,LANDED,guidance,772,269,0,0,c8c2dd9f52249aa3,2,1,0,0,0,,,,,,,,,,,,,
+191,tmr,1,crash@146:0,0,0,154a71faae5b64c8,yes,soft,LANDED,guidance,787,0,0,0,154a71faae5b64c8,0,0,1,0,1,TRIPLEX,1,1,0,0,1,0,1,0,0,0,48,0
+191,single,1,crash@146:0,0,0,154a71faae5b64c8,no,soft,LANDED,guidance,787,345,2,1,c28367516ee63f1a,0,0,1,0,1,,,,,,,,,,,,,
+191,bare,1,crash@146:0,0,0,154a71faae5b64c8,no,hard,LANDED,backup,2944,0,185,0,3b7c2a9ce680334f,0,0,1,0,0,,,,,,,,,,,,,
+192,tmr,2,crash@109:1 hang@401:2,0,0,e8b90ece25735a8c,yes,soft,LANDED,guidance,767,0,0,0,e8b90ece25735a8c,0,0,1,1,2,TRIPLEX,2,2,0,1,1,0,2,0,0,0,45,0
+192,single,2,crash@109:1 hang@401:2,0,0,e8b90ece25735a8c,no,hard,LANDED,backup,2954,290,38,1,5d964dda1ca86d41,0,0,1,1,1,,,,,,,,,,,,,
+192,bare,2,crash@109:1 hang@401:2,0,0,e8b90ece25735a8c,no,hard,LANDED,backup,2942,0,212,0,16ceb8da9fc4c275,0,0,1,0,0,,,,,,,,,,,,,
+193,tmr,3,crash@71:2 flip@130:0:109:harmful hang@322:2,1,0,3c2c1158b4db55d9,yes,soft,LANDED,guidance,765,0,0,0,3c2c1158b4db55d9,1,0,1,1,3,TRIPLEX,3,3,1,1,1,0,3,0,0,0,45,0
+193,single,3,crash@71:2 flip@130:0:109:harmful hang@322:2,1,0,3c2c1158b4db55d9,no,hard,LANDED,backup,2943,248,80,1,4aa5d68a9a3e83e7,1,0,1,1,1,,,,,,,,,,,,,
+193,bare,3,crash@71:2 flip@130:0:109:harmful hang@322:2,1,0,3c2c1158b4db55d9,no,hard,LANDED,backup,2941,0,242,0,435fcbc9eebf0720,0,0,1,0,0,,,,,,,,,,,,,
+194,tmr,2,flip@92:2:122:harmful flip@200:0:35:harmless,2,1,6ae23ff196a09f5d,yes,soft,LANDED,guidance,764,0,0,0,6ae23ff196a09f5d,2,0,0,0,1,TRIPLEX,1,1,1,0,0,0,1,0,0,0,49,0
+194,single,2,flip@92:2:122:harmful flip@200:0:35:harmless,2,1,6ae23ff196a09f5d,no,crashed,CRASHED,guidance,168916,2198,0,0,6ba3a983437c2997,2,0,0,0,0,,,,,,,,,,,,,
+194,bare,2,flip@92:2:122:harmful flip@200:0:35:harmless,2,1,6ae23ff196a09f5d,no,crashed,CRASHED,guidance,168916,2198,0,0,6ba3a983437c2997,2,0,0,0,0,,,,,,,,,,,,,
+195,tmr,2,crash@46:1 corrupt@219:1:123,0,0,9d7b38437da85ca5,yes,soft,LANDED,guidance,783,0,0,0,9d7b38437da85ca5,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,47,0
+195,single,2,crash@46:1 corrupt@219:1:123,0,0,9d7b38437da85ca5,no,soft,LANDED,guidance,783,191,4,1,ea230f55d28900af,0,1,1,0,1,,,,,,,,,,,,,
+195,bare,2,crash@46:1 corrupt@219:1:123,0,0,9d7b38437da85ca5,no,hard,LANDED,backup,2934,0,267,0,16ec437ca97757a2,0,0,1,0,0,,,,,,,,,,,,,
+196,tmr,2,crash@191:0 crash@227:1,0,0,fcc3ceb90ff45be1,yes,soft,LANDED,guidance,773,0,0,0,fcc3ceb90ff45be1,0,0,2,0,2,TRIPLEX,2,2,0,0,2,0,2,0,0,0,49,0
+196,single,2,crash@191:0 crash@227:1,0,0,fcc3ceb90ff45be1,no,soft,LANDED,guidance,778,295,2,2,aef707d3f258565b,0,0,2,0,2,,,,,,,,,,,,,
+196,bare,2,crash@191:0 crash@227:1,0,0,fcc3ceb90ff45be1,no,hard,LANDED,backup,2933,0,154,0,f70738471f6f55f9,0,0,1,0,0,,,,,,,,,,,,,
+197,tmr,1,hang@344:0,0,0,a616e2cd8185b635,yes,soft,LANDED,guidance,771,0,0,0,a616e2cd8185b635,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+197,single,1,hang@344:0,0,0,a616e2cd8185b635,no,hard,LANDED,backup,2957,0,63,0,da4c559897ee0969,0,0,0,1,0,,,,,,,,,,,,,
+197,bare,1,hang@344:0,0,0,a616e2cd8185b635,no,hard,LANDED,backup,2957,0,63,0,da4c559897ee0969,0,0,0,1,0,,,,,,,,,,,,,
+198,tmr,2,crash@327:0 corrupt@383:2:123,0,0,d63cbf84a033129d,yes,soft,LANDED,guidance,770,0,0,0,d63cbf84a033129d,0,1,1,0,2,TRIPLEX,2,2,1,0,1,0,2,0,0,0,48,0
+198,single,2,crash@327:0 corrupt@383:2:123,0,0,d63cbf84a033129d,no,soft,LANDED,guidance,802,161,2,1,7c75968f2269d673,0,1,1,0,1,,,,,,,,,,,,,
+198,bare,2,crash@327:0 corrupt@383:2:123,0,0,d63cbf84a033129d,no,hard,LANDED,backup,2953,0,72,0,0c5c7b4fb233d877,0,0,1,0,0,,,,,,,,,,,,,
+199,tmr,3,crash@49:0 hang@109:0 hang@410:2,0,0,cb7c539653b03287,yes,soft,LANDED,guidance,777,0,0,0,cb7c539653b03287,0,0,1,2,3,TRIPLEX,3,3,0,2,1,0,3,0,0,0,42,0
+199,single,3,crash@49:0 hang@109:0 hang@410:2,0,0,cb7c539653b03287,no,hard,LANDED,backup,2982,41,215,1,af10a7851a0bdf00,0,0,1,1,1,,,,,,,,,,,,,
+199,bare,3,crash@49:0 hang@109:0 hang@410:2,0,0,cb7c539653b03287,no,hard,LANDED,backup,2941,0,263,0,f90488e4d456489c,0,0,1,0,0,,,,,,,,,,,,,
+200,tmr,1,hang@112:0,0,0,8f75a578f76773b5,yes,soft,LANDED,guidance,798,0,0,0,8f75a578f76773b5,0,0,0,1,1,TRIPLEX,1,1,0,1,0,0,1,0,0,0,47,0
+200,single,1,hang@112:0,0,0,8f75a578f76773b5,no,hard,LANDED,backup,2934,0,210,0,0faf657bd92ba88b,0,0,0,1,0,,,,,,,,,,,,,
+200,bare,1,hang@112:0,0,0,8f75a578f76773b5,no,hard,LANDED,backup,2934,0,210,0,0faf657bd92ba88b,0,0,0,1,0,,,,,,,,,,,,,

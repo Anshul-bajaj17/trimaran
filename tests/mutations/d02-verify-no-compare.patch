@@ -1,0 +1,12 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -568,8 +568,7 @@
+         if (dead) {
+             snprintf(why, sizeof why, "get_state_send_error(%s)", strerror(err));
+             lifecycle_fail_start(slot, why);
+-        } else if (rc < 0 || (size_t)rc != rs.len
+-                   || memcmp(rp->ctl_reply, g.replica[rs.donor[0]].ctl_reply, rs.len) != 0) {
++        } else if (rc < 0) {
+             lifecycle_fail_start(slot, "verify_mismatch");
+         } else {
+             /* R7. The next request is sent to all three. All three states have just been compared: the

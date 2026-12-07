@@ -1,0 +1,202 @@
+Scene sweep on the target, 2026-11-28 07:29:12 UTC
+commit: f0dac82
+QNX tmr-qemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+limits: soft_landing_max_mmps=2000 hard_landing_max_mmps=5000
+sweep: seeds 1 to 20, scenes 2 3 4, pace_ms=10
+sweep: seed=1 scene=2 config=tmr flip_bit=112 landing=SOFT_LANDING law=guidance touchdown_mmps=766 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=63c3c4ec43619df7
+sweep: seed=1 scene=2 config=single flip_bit=112 landing=SOFT_LANDING law=guidance touchdown_mmps=773 wrong=449 refused=0 returns=0 restarts=0 mode=- hash=3ae4f84b546323df
+sweep: seed=1 scene=2 config=bare flip_bit=112 landing=SOFT_LANDING law=guidance touchdown_mmps=773 wrong=449 refused=0 returns=0 restarts=0 mode=- hash=3ae4f84b546323df
+sweep: seed=1 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=766 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=63c3c4ec43619df7
+sweep: seed=1 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2954 wrong=108 refused=84 returns=1 restarts=1 mode=- hash=aa4f425f424197d5
+sweep: seed=1 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2960 wrong=0 refused=154 returns=0 restarts=0 mode=- hash=5ff168c0091b0c2d
+sweep: seed=1 scene=4 config=tmr flip_bit=112 landing=HARD_LANDING law=backup touchdown_mmps=2928 wrong=0 refused=200 returns=0 restarts=0 mode=SAFE_STOP hash=8f5953c852e555e8
+sweep: seed=1 scene=4 config=single flip_bit=112 landing=HARD_LANDING law=backup touchdown_mmps=2946 wrong=3 refused=200 returns=0 restarts=0 mode=- hash=871cb4e849381fff
+sweep: seed=1 scene=4 config=bare flip_bit=112 landing=HARD_LANDING law=backup touchdown_mmps=2946 wrong=3 refused=200 returns=0 restarts=0 mode=- hash=871cb4e849381fff
+sweep: seed=2 scene=2 config=tmr flip_bit=119 landing=SOFT_LANDING law=guidance touchdown_mmps=767 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=ae3dde8fad65320b
+sweep: seed=2 scene=2 config=single flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=170075 wrong=2219 refused=0 returns=0 restarts=0 mode=- hash=1d0945005ba173ba
+sweep: seed=2 scene=2 config=bare flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=170075 wrong=2219 refused=0 returns=0 restarts=0 mode=- hash=1d0945005ba173ba
+sweep: seed=2 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=767 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=ae3dde8fad65320b
+sweep: seed=2 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2907 wrong=90 refused=96 returns=1 restarts=1 mode=- hash=98fb7e055b513c51
+sweep: seed=2 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2931 wrong=0 refused=156 returns=0 restarts=0 mode=- hash=a4bc72aaaaa75c28
+sweep: seed=2 scene=4 config=tmr flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2910 wrong=0 refused=203 returns=0 restarts=0 mode=SAFE_STOP hash=aa7438ba7769b7a2
+sweep: seed=2 scene=4 config=single flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2932 wrong=3 refused=203 returns=0 restarts=0 mode=- hash=bf0975292a1cbe95
+sweep: seed=2 scene=4 config=bare flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2932 wrong=3 refused=203 returns=0 restarts=0 mode=- hash=bf0975292a1cbe95
+sweep: seed=3 scene=2 config=tmr flip_bit=115 landing=SOFT_LANDING law=guidance touchdown_mmps=762 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=0e17ba6f750c8d59
+sweep: seed=3 scene=2 config=single flip_bit=115 landing=SOFT_LANDING law=guidance touchdown_mmps=770 wrong=683 refused=0 returns=0 restarts=0 mode=- hash=7ce1d36d2cae0f1c
+sweep: seed=3 scene=2 config=bare flip_bit=115 landing=SOFT_LANDING law=guidance touchdown_mmps=770 wrong=683 refused=0 returns=0 restarts=0 mode=- hash=7ce1d36d2cae0f1c
+sweep: seed=3 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=762 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=0e17ba6f750c8d59
+sweep: seed=3 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2943 wrong=100 refused=96 returns=1 restarts=1 mode=- hash=215c6a53bfe46d83
+sweep: seed=3 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2947 wrong=0 refused=163 returns=0 restarts=0 mode=- hash=101aeccac954d4d1
+sweep: seed=3 scene=4 config=tmr flip_bit=115 landing=HARD_LANDING law=backup touchdown_mmps=2948 wrong=0 refused=214 returns=0 restarts=0 mode=SAFE_STOP hash=d1ca1d5166c41a8b
+sweep: seed=3 scene=4 config=single flip_bit=115 landing=HARD_LANDING law=backup touchdown_mmps=2931 wrong=3 refused=215 returns=0 restarts=0 mode=- hash=d1b6f3fa559f3bed
+sweep: seed=3 scene=4 config=bare flip_bit=115 landing=HARD_LANDING law=backup touchdown_mmps=2931 wrong=3 refused=215 returns=0 restarts=0 mode=- hash=d1b6f3fa559f3bed
+sweep: seed=4 scene=2 config=tmr flip_bit=112 landing=SOFT_LANDING law=guidance touchdown_mmps=770 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=ffa6adc52247762e
+sweep: seed=4 scene=2 config=single flip_bit=112 landing=SOFT_LANDING law=guidance touchdown_mmps=776 wrong=387 refused=0 returns=0 restarts=0 mode=- hash=175599b15d364e99
+sweep: seed=4 scene=2 config=bare flip_bit=112 landing=SOFT_LANDING law=guidance touchdown_mmps=776 wrong=387 refused=0 returns=0 restarts=0 mode=- hash=175599b15d364e99
+sweep: seed=4 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=770 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=ffa6adc52247762e
+sweep: seed=4 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2963 wrong=100 refused=95 returns=1 restarts=1 mode=- hash=6ee6b7d73194c146
+sweep: seed=4 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2937 wrong=0 refused=162 returns=0 restarts=0 mode=- hash=9f6da1d69309f117
+sweep: seed=4 scene=4 config=tmr flip_bit=112 landing=HARD_LANDING law=backup touchdown_mmps=2931 wrong=0 refused=215 returns=0 restarts=0 mode=SAFE_STOP hash=abe5e4aa97b32146
+sweep: seed=4 scene=4 config=single flip_bit=112 landing=HARD_LANDING law=backup touchdown_mmps=2946 wrong=3 refused=215 returns=0 restarts=0 mode=- hash=8d9b2be9a53dfc38
+sweep: seed=4 scene=4 config=bare flip_bit=112 landing=HARD_LANDING law=backup touchdown_mmps=2946 wrong=3 refused=215 returns=0 restarts=0 mode=- hash=8d9b2be9a53dfc38
+sweep: seed=5 scene=2 config=tmr flip_bit=115 landing=SOFT_LANDING law=guidance touchdown_mmps=779 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=72f2495686615104
+sweep: seed=5 scene=2 config=single flip_bit=115 landing=SOFT_LANDING law=guidance touchdown_mmps=775 wrong=679 refused=0 returns=0 restarts=0 mode=- hash=72ccdd04626e0e10
+sweep: seed=5 scene=2 config=bare flip_bit=115 landing=SOFT_LANDING law=guidance touchdown_mmps=775 wrong=679 refused=0 returns=0 restarts=0 mode=- hash=72ccdd04626e0e10
+sweep: seed=5 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=779 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=72f2495686615104
+sweep: seed=5 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2960 wrong=116 refused=71 returns=1 restarts=1 mode=- hash=a1b1dbe934fd4c36
+sweep: seed=5 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2956 wrong=0 refused=144 returns=0 restarts=0 mode=- hash=167a831ba1908dfc
+sweep: seed=5 scene=4 config=tmr flip_bit=115 landing=HARD_LANDING law=backup touchdown_mmps=2954 wrong=0 refused=219 returns=0 restarts=0 mode=SAFE_STOP hash=f191ef3bd4f8fa66
+sweep: seed=5 scene=4 config=single flip_bit=115 landing=HARD_LANDING law=backup touchdown_mmps=2934 wrong=3 refused=220 returns=0 restarts=0 mode=- hash=e8d6925496538707
+sweep: seed=5 scene=4 config=bare flip_bit=115 landing=HARD_LANDING law=backup touchdown_mmps=2934 wrong=3 refused=220 returns=0 restarts=0 mode=- hash=e8d6925496538707
+sweep: seed=6 scene=2 config=tmr flip_bit=119 landing=SOFT_LANDING law=guidance touchdown_mmps=773 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=d6f74e6e68bdf3b9
+sweep: seed=6 scene=2 config=single flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=170696 wrong=2231 refused=0 returns=0 restarts=0 mode=- hash=e0cd8fe36c332882
+sweep: seed=6 scene=2 config=bare flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=170696 wrong=2231 refused=0 returns=0 restarts=0 mode=- hash=e0cd8fe36c332882
+sweep: seed=6 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=773 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=d6f74e6e68bdf3b9
+sweep: seed=6 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2913 wrong=97 refused=97 returns=1 restarts=1 mode=- hash=0623bea6a8328598
+sweep: seed=6 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2951 wrong=0 refused=161 returns=0 restarts=0 mode=- hash=62653304714d550e
+sweep: seed=6 scene=4 config=tmr flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2914 wrong=0 refused=224 returns=0 restarts=0 mode=SAFE_STOP hash=a8d88ed51053cd75
+sweep: seed=6 scene=4 config=single flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2926 wrong=3 refused=224 returns=0 restarts=0 mode=- hash=b1a69234f5da83fd
+sweep: seed=6 scene=4 config=bare flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2926 wrong=3 refused=224 returns=0 restarts=0 mode=- hash=b1a69234f5da83fd
+sweep: seed=7 scene=2 config=tmr flip_bit=119 landing=SOFT_LANDING law=guidance touchdown_mmps=778 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=3bfca32c5f9968a7
+sweep: seed=7 scene=2 config=single flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=170645 wrong=2228 refused=0 returns=0 restarts=0 mode=- hash=0bebfad22be09bc8
+sweep: seed=7 scene=2 config=bare flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=170645 wrong=2228 refused=0 returns=0 restarts=0 mode=- hash=0bebfad22be09bc8
+sweep: seed=7 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=778 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=3bfca32c5f9968a7
+sweep: seed=7 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2937 wrong=110 refused=85 returns=1 restarts=1 mode=- hash=440d0a0d1eff7dc3
+sweep: seed=7 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2955 wrong=0 refused=156 returns=0 restarts=0 mode=- hash=24cb7d12b17112d5
+sweep: seed=7 scene=4 config=tmr flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2960 wrong=0 refused=221 returns=0 restarts=0 mode=SAFE_STOP hash=18863d56a5f73e0c
+sweep: seed=7 scene=4 config=single flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2972 wrong=3 refused=221 returns=0 restarts=0 mode=- hash=4f5caaa0316acc4f
+sweep: seed=7 scene=4 config=bare flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2972 wrong=3 refused=221 returns=0 restarts=0 mode=- hash=4f5caaa0316acc4f
+sweep: seed=8 scene=2 config=tmr flip_bit=117 landing=SOFT_LANDING law=guidance touchdown_mmps=770 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=4c1d3d33d3926c4b
+sweep: seed=8 scene=2 config=single flip_bit=117 landing=CRASHED law=guidance touchdown_mmps=44912 wrong=92 refused=0 returns=0 restarts=0 mode=- hash=7c1145b72868adcf
+sweep: seed=8 scene=2 config=bare flip_bit=117 landing=CRASHED law=guidance touchdown_mmps=44912 wrong=92 refused=0 returns=0 restarts=0 mode=- hash=7c1145b72868adcf
+sweep: seed=8 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=770 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=4c1d3d33d3926c4b
+sweep: seed=8 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2924 wrong=104 refused=105 returns=1 restarts=1 mode=- hash=6ed8f61e0472713c
+sweep: seed=8 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2975 wrong=0 refused=176 returns=0 restarts=0 mode=- hash=b88ec63a0f965487
+sweep: seed=8 scene=4 config=tmr flip_bit=117 landing=HARD_LANDING law=backup touchdown_mmps=2958 wrong=0 refused=229 returns=0 restarts=0 mode=SAFE_STOP hash=dc0fb9168bd4fdc7
+sweep: seed=8 scene=4 config=single flip_bit=117 landing=HARD_LANDING law=backup touchdown_mmps=2936 wrong=3 refused=230 returns=0 restarts=0 mode=- hash=8a73c931ccdad97b
+sweep: seed=8 scene=4 config=bare flip_bit=117 landing=HARD_LANDING law=backup touchdown_mmps=2936 wrong=3 refused=230 returns=0 restarts=0 mode=- hash=8a73c931ccdad97b
+sweep: seed=9 scene=2 config=tmr flip_bit=118 landing=SOFT_LANDING law=guidance touchdown_mmps=773 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=098e787590b286ba
+sweep: seed=9 scene=2 config=single flip_bit=118 landing=CRASHED law=guidance touchdown_mmps=44860 wrong=92 refused=0 returns=0 restarts=0 mode=- hash=9f204f8c5707091d
+sweep: seed=9 scene=2 config=bare flip_bit=118 landing=CRASHED law=guidance touchdown_mmps=44860 wrong=92 refused=0 returns=0 restarts=0 mode=- hash=9f204f8c5707091d
+sweep: seed=9 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=773 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=098e787590b286ba
+sweep: seed=9 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2928 wrong=94 refused=108 returns=1 restarts=1 mode=- hash=b384c89f5f9e1a7b
+sweep: seed=9 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2940 wrong=0 refused=173 returns=0 restarts=0 mode=- hash=7b0c4995b8af3b1f
+sweep: seed=9 scene=4 config=tmr flip_bit=118 landing=HARD_LANDING law=backup touchdown_mmps=2949 wrong=0 refused=200 returns=0 restarts=0 mode=SAFE_STOP hash=65d442286f027683
+sweep: seed=9 scene=4 config=single flip_bit=118 landing=HARD_LANDING law=backup touchdown_mmps=2929 wrong=3 refused=201 returns=0 restarts=0 mode=- hash=8cb705ced67211b8
+sweep: seed=9 scene=4 config=bare flip_bit=118 landing=HARD_LANDING law=backup touchdown_mmps=2929 wrong=3 refused=201 returns=0 restarts=0 mode=- hash=8cb705ced67211b8
+sweep: seed=10 scene=2 config=tmr flip_bit=116 landing=SOFT_LANDING law=guidance touchdown_mmps=768 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=fd9f6d2450edb65f
+sweep: seed=10 scene=2 config=single flip_bit=116 landing=CRASHED law=guidance touchdown_mmps=44545 wrong=90 refused=0 returns=0 restarts=0 mode=- hash=9eeff63eade6acd9
+sweep: seed=10 scene=2 config=bare flip_bit=116 landing=CRASHED law=guidance touchdown_mmps=44545 wrong=90 refused=0 returns=0 restarts=0 mode=- hash=9eeff63eade6acd9
+sweep: seed=10 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=768 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=fd9f6d2450edb65f
+sweep: seed=10 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2928 wrong=102 refused=98 returns=1 restarts=1 mode=- hash=25ee7f6d949561a7
+sweep: seed=10 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2915 wrong=0 refused=167 returns=0 restarts=0 mode=- hash=f16e448fafc9e626
+sweep: seed=10 scene=4 config=tmr flip_bit=116 landing=HARD_LANDING law=backup touchdown_mmps=2943 wrong=0 refused=212 returns=0 restarts=0 mode=SAFE_STOP hash=4adb8acf774272aa
+sweep: seed=10 scene=4 config=single flip_bit=116 landing=HARD_LANDING law=backup touchdown_mmps=2933 wrong=3 refused=213 returns=0 restarts=0 mode=- hash=7cfe1839a2e5fa43
+sweep: seed=10 scene=4 config=bare flip_bit=116 landing=HARD_LANDING law=backup touchdown_mmps=2933 wrong=3 refused=213 returns=0 restarts=0 mode=- hash=7cfe1839a2e5fa43
+sweep: seed=11 scene=2 config=tmr flip_bit=116 landing=SOFT_LANDING law=guidance touchdown_mmps=771 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=6739c8112c009243
+sweep: seed=11 scene=2 config=single flip_bit=116 landing=CRASHED law=guidance touchdown_mmps=43251 wrong=290 refused=0 returns=0 restarts=0 mode=- hash=ed66cffec4e225f1
+sweep: seed=11 scene=2 config=bare flip_bit=116 landing=CRASHED law=guidance touchdown_mmps=43251 wrong=290 refused=0 returns=0 restarts=0 mode=- hash=ed66cffec4e225f1
+sweep: seed=11 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=771 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=6739c8112c009243
+sweep: seed=11 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2940 wrong=96 refused=89 returns=1 restarts=1 mode=- hash=c6feaefeb381b64c
+sweep: seed=11 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2928 wrong=0 refused=152 returns=0 restarts=0 mode=- hash=ddef8078d9e62987
+sweep: seed=11 scene=4 config=tmr flip_bit=116 landing=HARD_LANDING law=backup touchdown_mmps=2958 wrong=0 refused=229 returns=0 restarts=0 mode=SAFE_STOP hash=688bf490f5dfb5ec
+sweep: seed=11 scene=4 config=single flip_bit=116 landing=HARD_LANDING law=backup touchdown_mmps=2944 wrong=3 refused=230 returns=0 restarts=0 mode=- hash=547438ad17585964
+sweep: seed=11 scene=4 config=bare flip_bit=116 landing=HARD_LANDING law=backup touchdown_mmps=2944 wrong=3 refused=230 returns=0 restarts=0 mode=- hash=547438ad17585964
+sweep: seed=12 scene=2 config=tmr flip_bit=119 landing=SOFT_LANDING law=guidance touchdown_mmps=764 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=b1158a18fd5fb024
+sweep: seed=12 scene=2 config=single flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=168732 wrong=2193 refused=0 returns=0 restarts=0 mode=- hash=b443a0d2baa71735
+sweep: seed=12 scene=2 config=bare flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=168732 wrong=2193 refused=0 returns=0 restarts=0 mode=- hash=b443a0d2baa71735
+sweep: seed=12 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=764 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=b1158a18fd5fb024
+sweep: seed=12 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2935 wrong=111 refused=70 returns=1 restarts=1 mode=- hash=f4c3efb2fac8f405
+sweep: seed=12 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2947 wrong=0 refused=139 returns=0 restarts=0 mode=- hash=da8a08c6c13cedb0
+sweep: seed=12 scene=4 config=tmr flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2938 wrong=0 refused=189 returns=0 restarts=0 mode=SAFE_STOP hash=a12405c4e72903a2
+sweep: seed=12 scene=4 config=single flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2945 wrong=3 refused=190 returns=0 restarts=0 mode=- hash=b961b4e73b48bb59
+sweep: seed=12 scene=4 config=bare flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2945 wrong=3 refused=190 returns=0 restarts=0 mode=- hash=b961b4e73b48bb59
+sweep: seed=13 scene=2 config=tmr flip_bit=116 landing=SOFT_LANDING law=guidance touchdown_mmps=779 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=148d574afa58273d
+sweep: seed=13 scene=2 config=single flip_bit=116 landing=CRASHED law=guidance touchdown_mmps=39624 wrong=315 refused=0 returns=0 restarts=0 mode=- hash=d314456093f57c3b
+sweep: seed=13 scene=2 config=bare flip_bit=116 landing=CRASHED law=guidance touchdown_mmps=39624 wrong=315 refused=0 returns=0 restarts=0 mode=- hash=d314456093f57c3b
+sweep: seed=13 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=779 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=148d574afa58273d
+sweep: seed=13 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2948 wrong=110 refused=101 returns=1 restarts=1 mode=- hash=b530fbe091935fa8
+sweep: seed=13 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2919 wrong=0 refused=176 returns=0 restarts=0 mode=- hash=d1ae8fbec78ade61
+sweep: seed=13 scene=4 config=tmr flip_bit=116 landing=HARD_LANDING law=backup touchdown_mmps=2924 wrong=0 refused=232 returns=0 restarts=0 mode=SAFE_STOP hash=7df34c6701b7f0b3
+sweep: seed=13 scene=4 config=single flip_bit=116 landing=HARD_LANDING law=backup touchdown_mmps=2935 wrong=3 refused=232 returns=0 restarts=0 mode=- hash=1f01b466749fc04c
+sweep: seed=13 scene=4 config=bare flip_bit=116 landing=HARD_LANDING law=backup touchdown_mmps=2935 wrong=3 refused=232 returns=0 restarts=0 mode=- hash=1f01b466749fc04c
+sweep: seed=14 scene=2 config=tmr flip_bit=113 landing=SOFT_LANDING law=guidance touchdown_mmps=764 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=a6c4b9e490570db4
+sweep: seed=14 scene=2 config=single flip_bit=113 landing=SOFT_LANDING law=guidance touchdown_mmps=762 wrong=472 refused=0 returns=0 restarts=0 mode=- hash=6930ba12be67f328
+sweep: seed=14 scene=2 config=bare flip_bit=113 landing=SOFT_LANDING law=guidance touchdown_mmps=762 wrong=472 refused=0 returns=0 restarts=0 mode=- hash=6930ba12be67f328
+sweep: seed=14 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=764 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=a6c4b9e490570db4
+sweep: seed=14 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2952 wrong=112 refused=92 returns=1 restarts=1 mode=- hash=832e0ca7fda76765
+sweep: seed=14 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2942 wrong=0 refused=167 returns=0 restarts=0 mode=- hash=70c6433ecf9f091f
+sweep: seed=14 scene=4 config=tmr flip_bit=113 landing=HARD_LANDING law=backup touchdown_mmps=2948 wrong=0 refused=226 returns=0 restarts=0 mode=SAFE_STOP hash=727dd49ec56a81fe
+sweep: seed=14 scene=4 config=single flip_bit=113 landing=HARD_LANDING law=backup touchdown_mmps=2959 wrong=3 refused=226 returns=0 restarts=0 mode=- hash=6acabacde68813a5
+sweep: seed=14 scene=4 config=bare flip_bit=113 landing=HARD_LANDING law=backup touchdown_mmps=2959 wrong=3 refused=226 returns=0 restarts=0 mode=- hash=6acabacde68813a5
+sweep: seed=15 scene=2 config=tmr flip_bit=113 landing=SOFT_LANDING law=guidance touchdown_mmps=758 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=472bd42cd68fcac2
+sweep: seed=15 scene=2 config=single flip_bit=113 landing=SOFT_LANDING law=guidance touchdown_mmps=772 wrong=464 refused=0 returns=0 restarts=0 mode=- hash=4de9530483342497
+sweep: seed=15 scene=2 config=bare flip_bit=113 landing=SOFT_LANDING law=guidance touchdown_mmps=772 wrong=464 refused=0 returns=0 restarts=0 mode=- hash=4de9530483342497
+sweep: seed=15 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=758 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=472bd42cd68fcac2
+sweep: seed=15 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2933 wrong=111 refused=82 returns=1 restarts=1 mode=- hash=7e01d47e13076daf
+sweep: seed=15 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2943 wrong=0 refused=154 returns=0 restarts=0 mode=- hash=66616801ef7e9578
+sweep: seed=15 scene=4 config=tmr flip_bit=113 landing=HARD_LANDING law=backup touchdown_mmps=2936 wrong=0 refused=231 returns=0 restarts=0 mode=SAFE_STOP hash=e229c2aad1746d3f
+sweep: seed=15 scene=4 config=single flip_bit=113 landing=HARD_LANDING law=backup touchdown_mmps=2945 wrong=3 refused=231 returns=0 restarts=0 mode=- hash=0c93d5326a9f5b17
+sweep: seed=15 scene=4 config=bare flip_bit=113 landing=HARD_LANDING law=backup touchdown_mmps=2945 wrong=3 refused=231 returns=0 restarts=0 mode=- hash=0c93d5326a9f5b17
+sweep: seed=16 scene=2 config=tmr flip_bit=118 landing=SOFT_LANDING law=guidance touchdown_mmps=775 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=5b9e189df44eccaf
+sweep: seed=16 scene=2 config=single flip_bit=118 landing=CRASHED law=guidance touchdown_mmps=169749 wrong=878 refused=0 returns=0 restarts=0 mode=- hash=66066dee1a298874
+sweep: seed=16 scene=2 config=bare flip_bit=118 landing=CRASHED law=guidance touchdown_mmps=169749 wrong=878 refused=0 returns=0 restarts=0 mode=- hash=66066dee1a298874
+sweep: seed=16 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=775 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=5b9e189df44eccaf
+sweep: seed=16 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2948 wrong=115 refused=77 returns=1 restarts=1 mode=- hash=890ade7cd86fcc7b
+sweep: seed=16 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2942 wrong=0 refused=150 returns=0 restarts=0 mode=- hash=bd4ed603dd27f433
+sweep: seed=16 scene=4 config=tmr flip_bit=118 landing=HARD_LANDING law=backup touchdown_mmps=2915 wrong=0 refused=216 returns=0 restarts=0 mode=SAFE_STOP hash=b52c4211120f203a
+sweep: seed=16 scene=4 config=single flip_bit=118 landing=HARD_LANDING law=backup touchdown_mmps=2929 wrong=3 refused=216 returns=0 restarts=0 mode=- hash=a78a91c9de694524
+sweep: seed=16 scene=4 config=bare flip_bit=118 landing=HARD_LANDING law=backup touchdown_mmps=2929 wrong=3 refused=216 returns=0 restarts=0 mode=- hash=a78a91c9de694524
+sweep: seed=17 scene=2 config=tmr flip_bit=117 landing=SOFT_LANDING law=guidance touchdown_mmps=785 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=7e39a114597376fb
+sweep: seed=17 scene=2 config=single flip_bit=117 landing=CRASHED law=guidance touchdown_mmps=167252 wrong=389 refused=0 returns=0 restarts=0 mode=- hash=1893189a31e6feb5
+sweep: seed=17 scene=2 config=bare flip_bit=117 landing=CRASHED law=guidance touchdown_mmps=167252 wrong=389 refused=0 returns=0 restarts=0 mode=- hash=1893189a31e6feb5
+sweep: seed=17 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=785 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=7e39a114597376fb
+sweep: seed=17 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2939 wrong=90 refused=83 returns=1 restarts=1 mode=- hash=e651b582574343fe
+sweep: seed=17 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2950 wrong=0 refused=141 returns=0 restarts=0 mode=- hash=e6093ee3818b66d9
+sweep: seed=17 scene=4 config=tmr flip_bit=117 landing=HARD_LANDING law=backup touchdown_mmps=2949 wrong=0 refused=193 returns=0 restarts=0 mode=SAFE_STOP hash=fe248b24010d22e1
+sweep: seed=17 scene=4 config=single flip_bit=117 landing=HARD_LANDING law=backup touchdown_mmps=2939 wrong=3 refused=194 returns=0 restarts=0 mode=- hash=07c5cae9ad2631b8
+sweep: seed=17 scene=4 config=bare flip_bit=117 landing=HARD_LANDING law=backup touchdown_mmps=2939 wrong=3 refused=194 returns=0 restarts=0 mode=- hash=07c5cae9ad2631b8
+sweep: seed=18 scene=2 config=tmr flip_bit=112 landing=SOFT_LANDING law=guidance touchdown_mmps=771 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=aa18ec2c35c44fbd
+sweep: seed=18 scene=2 config=single flip_bit=112 landing=SOFT_LANDING law=guidance touchdown_mmps=791 wrong=460 refused=0 returns=0 restarts=0 mode=- hash=abd9cecb5c47b37c
+sweep: seed=18 scene=2 config=bare flip_bit=112 landing=SOFT_LANDING law=guidance touchdown_mmps=791 wrong=460 refused=0 returns=0 restarts=0 mode=- hash=abd9cecb5c47b37c
+sweep: seed=18 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=771 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=aa18ec2c35c44fbd
+sweep: seed=18 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2920 wrong=95 refused=95 returns=1 restarts=1 mode=- hash=fd47a8a70e1861ea
+sweep: seed=18 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2970 wrong=0 refused=158 returns=0 restarts=0 mode=- hash=03e01cb55b318e97
+sweep: seed=18 scene=4 config=tmr flip_bit=112 landing=HARD_LANDING law=backup touchdown_mmps=2939 wrong=0 refused=225 returns=0 restarts=0 mode=SAFE_STOP hash=13cc35aff84cc387
+sweep: seed=18 scene=4 config=single flip_bit=112 landing=HARD_LANDING law=backup touchdown_mmps=2950 wrong=3 refused=225 returns=0 restarts=0 mode=- hash=865f6d4fc8d250ae
+sweep: seed=18 scene=4 config=bare flip_bit=112 landing=HARD_LANDING law=backup touchdown_mmps=2950 wrong=3 refused=225 returns=0 restarts=0 mode=- hash=865f6d4fc8d250ae
+sweep: seed=19 scene=2 config=tmr flip_bit=119 landing=SOFT_LANDING law=guidance touchdown_mmps=785 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=3c449c69609a949e
+sweep: seed=19 scene=2 config=single flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=168866 wrong=2194 refused=0 returns=0 restarts=0 mode=- hash=563253a7cfec637a
+sweep: seed=19 scene=2 config=bare flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=168866 wrong=2194 refused=0 returns=0 restarts=0 mode=- hash=563253a7cfec637a
+sweep: seed=19 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=785 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=3c449c69609a949e
+sweep: seed=19 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2953 wrong=94 refused=94 returns=1 restarts=1 mode=- hash=4d287c852c76c39f
+sweep: seed=19 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2936 wrong=0 refused=156 returns=0 restarts=0 mode=- hash=24714a7b574f1fa4
+sweep: seed=19 scene=4 config=tmr flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2944 wrong=0 refused=189 returns=0 restarts=0 mode=SAFE_STOP hash=12af1b9baf03a6ef
+sweep: seed=19 scene=4 config=single flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2946 wrong=3 refused=190 returns=0 restarts=0 mode=- hash=2f9b8f5e7f47afeb
+sweep: seed=19 scene=4 config=bare flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2946 wrong=3 refused=190 returns=0 restarts=0 mode=- hash=2f9b8f5e7f47afeb
+sweep: seed=20 scene=2 config=tmr flip_bit=119 landing=SOFT_LANDING law=guidance touchdown_mmps=764 wrong=0 refused=0 returns=0 restarts=1 mode=TRIPLEX hash=264da5d4ccd3e689
+sweep: seed=20 scene=2 config=single flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=171008 wrong=2234 refused=0 returns=0 restarts=0 mode=- hash=32d5526a0354de55
+sweep: seed=20 scene=2 config=bare flip_bit=119 landing=CRASHED law=guidance touchdown_mmps=171008 wrong=2234 refused=0 returns=0 restarts=0 mode=- hash=32d5526a0354de55
+sweep: seed=20 scene=3 config=tmr flip_bit=- landing=SOFT_LANDING law=guidance touchdown_mmps=764 wrong=0 refused=0 returns=0 restarts=2 mode=TRIPLEX hash=264da5d4ccd3e689
+sweep: seed=20 scene=3 config=single flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2926 wrong=98 refused=90 returns=1 restarts=1 mode=- hash=d00ff51e8d1db42d
+sweep: seed=20 scene=3 config=bare flip_bit=- landing=HARD_LANDING law=backup touchdown_mmps=2953 wrong=0 refused=154 returns=0 restarts=0 mode=- hash=2208e30e4170251c
+sweep: seed=20 scene=4 config=tmr flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2944 wrong=0 refused=208 returns=0 restarts=0 mode=SAFE_STOP hash=ef56e14e48ad8509
+sweep: seed=20 scene=4 config=single flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2962 wrong=3 refused=208 returns=0 restarts=0 mode=- hash=8fed51570e82af26
+sweep: seed=20 scene=4 config=bare flip_bit=119 landing=HARD_LANDING law=backup touchdown_mmps=2962 wrong=3 refused=208 returns=0 restarts=0 mode=- hash=8fed51570e82af26
+sweep: done
+
+== counts, seeds 1 to 20 ==
+| Scene | Configuration | Runs | Soft landings | Hard landings | Crashes | Landings on the backup law | Runs with wrong answers | Wrong answers | Ticks without an answer | Restarts |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | protected (tmr_proxy) | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 20 |
+| 2 | restart-only (one service, restarted if it dies) | 20 | 7 | 0 | 13 | 0 | 20 | 19039 | 0 | 0 |
+| 2 | unprotected | 20 | 7 | 0 | 13 | 0 | 20 | 19039 | 0 | 0 |
+| 3 | protected (tmr_proxy) | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
+| 3 | restart-only (one service, restarted if it dies) | 20 | 0 | 20 | 0 | 20 | 20 | 2053 | 1808 | 20 |
+| 3 | unprotected | 20 | 0 | 20 | 0 | 20 | 0 | 0 | 3159 | 0 |
+| 4 | protected (tmr_proxy) | 20 | 0 | 20 | 0 | 20 | 0 | 0 | 4275 | 0 |
+| 4 | restart-only (one service, restarted if it dies) | 20 | 0 | 20 | 0 | 20 | 20 | 60 | 4284 | 0 |
+| 4 | unprotected | 20 | 0 | 20 | 0 | 20 | 20 | 60 | 4284 | 0 |
+
+Soft landing, hard landing and crash are the simulator's words, by these limits (demo/lander/lander.h):
+limits: soft_landing_max_mmps=2000 hard_landing_max_mmps=5000

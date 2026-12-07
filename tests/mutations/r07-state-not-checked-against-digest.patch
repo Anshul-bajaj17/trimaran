@@ -1,0 +1,11 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -340,7 +340,7 @@
+             len = ask(coid, TMR_CTL_GET_STATE, l->state, TMR_STATE_MAX);
+             if (len == -1) {
+                 kind = errno == ETIMEDOUT ? "no_answer" : "refused";
+-            } else if (len < 0 || (size_t)len > TMR_STATE_MAX || tmr_digest64(l->state, (size_t)len) != digest) {
++            } else if (len < 0 || (size_t)len > TMR_STATE_MAX) { /* DEFECT: the bytes are not checked against the digest */
+                 kind = "bad_state"; /* what it gave is not what it said it holds */
+             }
+         }

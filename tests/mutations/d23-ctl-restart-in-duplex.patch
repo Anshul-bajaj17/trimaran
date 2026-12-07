@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -512,7 +512,7 @@
+     if (rp->lc.state != LC_HEALTHY) {
+         return "the slot has no healthy replica to replace";
+     }
+-    if (healthy < TMR_SLOTS) {
++    if (healthy < 2u) { /* DEFECT: a healthy replica is taken out though only two are left */
+         return "fewer than three replicas are healthy; taking one out would leave fewer than two to agree";
+     }
+     if (!comes_back) {

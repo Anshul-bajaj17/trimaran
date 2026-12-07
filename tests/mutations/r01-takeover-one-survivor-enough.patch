@@ -1,0 +1,11 @@
+--- a/src/core/takeover.c
++++ b/src/core/takeover.c
+@@ -27,7 +27,7 @@
+                 mask |= 1u << j;
+             }
+         }
+-        if ((mask & (mask - 1u)) != 0) { /* two bits or more */
++        if (mask != 0) { /* DEFECT: one survivor that answered is enough */
+             *digest = s[i].digest;
+             return mask;
+         }

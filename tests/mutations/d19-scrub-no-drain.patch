@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -407,7 +407,7 @@
+     }
+     /* A replica that became suspect during the drain has been cleared or taken out by now: the drain is
+      * over only when the last open request is closed, and a scrub that lost a replica has ended (scrub_lost). */
+-    if (rs.step == RESYNC_SCRUB_DRAIN && voter_idle()) {
++    if (rs.step == RESYNC_SCRUB_DRAIN) {
+         scrub_ask();
+     }
+ }

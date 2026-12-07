@@ -1,0 +1,11 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -280,7 +280,7 @@
+     if (rs.rc[a] != rs.rc[b]) {
+         return false;
+     }
+-    return rs.rc[a] == 0 ? rs.digest[a] == rs.digest[b] : rs.err[a] == rs.err[b];
++    return true; /* DEFECT: the digests are not compared */
+ }
+ 
+ /* What slot i answered to DIGEST, for the log. */

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<!--
+  The demos' graphical viewer (PLAN.md 6.11, and the viewer's briefs). One file: no
+  network, no outside library, font or image. It is served by viewer/serve.py on 127.0.0.1 and draws the
+  stream the dashes write (demo/viewer_feed.h): one plot of the run against tick, a red line at each
+  fault, both machines at the heads of their traces, and under them the two results. It computes
+  nothing but the drawing: the numbers are the frames', the outcome words the dash's own; the page's
+  own words are labels (the scene's short title, a fault in a word or two, what happened to a replica
+  in a word or two), each taken from the dash's events. The frame's time ("ms") paces a replay and is
+  never drawn. No text is smaller than 18 px.
+
+  URL parameters, for the host test and the screenshots:
+    scene=<n>   start at that scene
+    at=end      show the last frame of the scene and stop; at=<n> the frame with that number
+    dump=1      with "at": write into <pre id="dump"> as JSON every text drawn, by key, and the layout:
+                each text's box on the sheet and the box it belongs to (for the viewer test)
+  Keys: Space pause or go on, Right and Left one frame, PageDown and PageUp a scene, Home the start.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trimaran viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #EEF1F3; overflow: hidden; }
+  svg { display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  svg text { font-family: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums;
+             fill: #14202B; white-space: pre; }
+  svg text.n { font-family: "Bahnschrift SemiCondensed", "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif;
+               font-stretch: semi-condensed; }
+  #dump { display: none; }
+</style>
+</head>
+<body>
+<svg id="sheet" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<pre id="dump"></pre>
+<script>
+"use strict";
+const W = 1920, H = 1080;
+const PAPER = "#EEF1F3", INK = "#14202B", GRID = "#C9D2D9";
+const CMD = "#A3157A", OK = "#1F7A3D", CAUTION = "#E0A100", FAIL = "#C4161C", CHECK = "#0B6FA4";
+const sheet = document.getElementById("sheet");
+
+function fit() {
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  sheet.style.width = (W * s) + "px";
+  sheet.style.height = (H * s) + "px";
+}
+window.addEventListener("resize", fit);
+fit();
+
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+let out = [];          /* the SVG of the frame being drawn */
+let drawn = {};        /* every text drawn, by key: for the host test */
+let tid = 0;
+
+/* The dash's colour names, as statuses. */
+function status(attr) {
+  return { green: "ok", yellow: "caution", red: "fail", alarm: "alarm", cyan: "check" }[attr] || "none";
+}
+
+/* The boxes a text can belong to: a drawn box, or a region of the sheet. For the layout check. */
+function region(id, x, y, w, h) {
+  out.push(`<rect id="${id}" data-box="1" x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="none"/>`);
+}
+function regionAt(x, y) {
+  if (demo === "pump") return y < 136 ? "top" : y < 590 ? "row-l" : "row-r";
+  return y < 150 ? "top" : y < 870 ? "plot" : "results";
+}
+
+/*
+ * txt(key, [text, attr] | string, x, y, size, o): one text. o.narrow for labels, o.anchor, o.weight,
+ * o.max (shrink to fit, never below 18 px), o.color, o.strike, o.rotate (degrees, about x y), o.in (the
+ * id of the box it belongs to; by default the region of the sheet it stands in).
+ */
+function txt(key, item, x, y, size, o) {
+  o = o || {};
+  if (item === undefined || item === null) return 0;
+  let s = Array.isArray(item) ? item[0] : String(item);
+  const st = Array.isArray(item) ? status(item[1]) : (o.status || "none");
+  if (!o.keep) s = s.trim();
+  if (s === "") return 0;
+  size = Math.max(18, size);
+  const id = "t" + (++tid);
+  let fill = INK, block = "";
+  if (st === "caution") block = CAUTION;
+  else if (st === "alarm") { block = FAIL; fill = PAPER; }
+  else if (st === "ok") fill = OK;
+  else if (st === "fail") fill = FAIL;
+  else if (st === "check") fill = CHECK;
+  if (o.color) fill = o.color;
+  const tr = o.rotate ? ` transform="rotate(${o.rotate} ${x} ${y})"` : "";
+  if (block) out.push(`<rect data-block="${id}" fill="${block}"${tr}` + (o.left !== undefined ? ` data-left="${o.left}"` : "") + `/>`);
+  out.push(`<text id="${id}" data-in="${o.in || regionAt(x, y)}"` + (key ? ` data-key="${esc(key)}"` : "") +
+           ` class="${o.narrow ? "n" : ""}" x="${x}" y="${y}" font-size="${size}" font-weight="${o.weight || 400}" ` +
+           `text-anchor="${o.anchor || "start"}" style="fill:${fill}` +
+           (o.halo ? `;stroke:${o.halo};stroke-width:6px;paint-order:stroke;stroke-linejoin:round` : "") + `"${tr}` + (o.max ? ` data-max="${o.max}"` : "") +
+           (o.wrap ? ' data-wrap="1"' : "") + (o.after ? ` data-after="${esc(o.after)}"` : "") +
+           `>${esc(s)}</text>`);
+  if (o.strike) out.push(`<line data-strike="${id}" stroke="${FAIL}" stroke-width="3"${tr}/>`);
+  if (key) drawn[key] = s;
+  return 1;
+}
+function label(s, x, y, o) { return txt(null, s, x, y, 20, Object.assign({ narrow: true }, o || {})); }
+function sentence(s) { s = s.trim(); return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }
+
+/* Each status block behind its text, measured where the text now stands (again after the rows are set). */
+function placeBlocks() {
+  for (const r of sheet.querySelectorAll("rect[data-block]")) {
+    const b = document.getElementById(r.getAttribute("data-block")).getBBox();
+    if (r.hasAttribute("data-left")) {             /* a block set from a given left edge, as far past its text */
+      const left = parseFloat(r.getAttribute("data-left")), pad = b.x - left;
+      r.setAttribute("x", left); r.setAttribute("y", b.y - 4); r.setAttribute("width", b.width + 2 * pad); r.setAttribute("height", b.height + 8);
+    } else {
+      r.setAttribute("x", b.x - 6); r.setAttribute("y", b.y); r.setAttribute("width", b.width + 12); r.setAttribute("height", b.height);
+    }
+  }
+}
+/* After a frame is in the sheet: shrink a text that is wider than its room (never below 18 px), then
+ * fit each status block and strike line to its text. */
+function measure() {
+  for (const t of sheet.querySelectorAll("text[data-max]")) {
+    const max = parseFloat(t.getAttribute("data-max")), w = t.getComputedTextLength();
+    if (w > max && !t.hasAttribute("data-wrap")) t.setAttribute("font-size", String(Math.max(18, Math.floor(parseFloat(t.getAttribute("font-size")) * max / w))));
+    if (t.getComputedTextLength() > max && !t.hasAttribute("data-wrap")) t.setAttribute("class", "n");
+    /* still too wide, and it may take more lines: break it at spaces, as many words to a line as fit */
+    if (t.hasAttribute("data-wrap") && t.getComputedTextLength() > max) {
+      /* a unit or a sign of two letters or fewer stays with the word before it */
+      const words = t.textContent.split(" ").reduce((w, s) => (w.length && s.length <= 2 ? (w[w.length - 1] += " " + s) : w.push(s), w), []);
+      const x = t.getAttribute("x"), rows = [];
+      let row = [];
+      for (const w of words) {
+        t.textContent = row.concat([w]).join(" ");
+        if (row.length && t.getComputedTextLength() > max) { rows.push(row.join(" ")); row = [w]; } else row.push(w);
+      }
+      rows.push(row.join(" "));
+      t.innerHTML = rows.map((r, i) => `<tspan x="${x}"${i ? ' dy="1.15em"' : ""}>${esc(r)}</tspan>`).join("");
+    }
+  }
+  placeBlocks();
+  for (const l of sheet.querySelectorAll("line[data-strike]")) {
+    const b = document.getElementById(l.getAttribute("data-strike")).getBBox();
+    const y = b.y + b.height * 0.55;
+    l.setAttribute("x1", b.x - 3); l.setAttribute("x2", b.x + b.width + 3); l.setAttribute("y1", y); l.setAttribute("y2", y);
+  }
+}
+
+/* Where everything is on the sheet, for the viewer test: each text's box (with its status block), and
+ * each box a text can belong to. */
+function layout() {
+  const sr = sheet.getBoundingClientRect(), k = W / sr.width;
+  const box = (el) => { const r = el.getBoundingClientRect();
+    return [(r.left - sr.left) * k, (r.top - sr.top) * k, r.width * k, r.height * k].map(v => Math.round(v * 10) / 10); };
+  const texts = [];
+  for (const t of sheet.querySelectorAll("text")) {
+    let b = box(t);
+    const blk = sheet.querySelector(`rect[data-block="${t.id}"]`);
+    if (blk) {
+      const c = box(blk), x0 = Math.min(b[0], c[0]), y0 = Math.min(b[1], c[1]);
+      b = [x0, y0, Math.max(b[0] + b[2], c[0] + c[2]) - x0, Math.max(b[1] + b[3], c[1] + c[3]) - y0];
+    }
+    texts.push({ key: t.getAttribute("data-key") || "", s: t.textContent, in: t.getAttribute("data-in"), box: b,
+                 size: parseFloat(t.getAttribute("font-size")) });
+  }
+  const boxes = {};
+  for (const r of sheet.querySelectorAll("[data-box]")) boxes[r.id] = box(r);
+  const lines = [...sheet.querySelectorAll("[data-obst]")].map(l => ({ what: l.getAttribute("data-obst"), box: box(l) }));
+  return { texts, boxes, lines };
+}
+
+/* ---- Lines, in the drafting conventions -------------------------------------------------------- */
+function line(x1, y1, x2, y2, color, w) {
+  out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color || INK}" stroke-width="${w || 2}" stroke-linecap="square"/>`);
+}
+function rect(x, y, w, h, o) {
+  o = o || {};
+  out.push(`<rect` + (o.id ? ` id="${o.id}" data-box="1"` : "") + ` x="${x}" y="${y}" width="${w}" height="${h}" ` +
+           `fill="${o.fill || "none"}" stroke="${o.color || INK}" stroke-width="${o.w || 2}"` +
+           (o.dashed ? ' stroke-dasharray="12 8"' : "") + `/>`);
+}
+function path(d, o) {
+  o = o || {};
+  out.push(`<path d="${d}" fill="${o.fill || "none"}" stroke="${o.color || INK}" stroke-width="${o.w || 2}" ` +
+           `stroke-linejoin="miter" stroke-linecap="square"/>`);
+}
+/* A signal line: solid; while its client runs, small marks move along it, at a speed (1: the usual). */
+function signal(d, running, speed, color) {
+  path(d, { color });
+  if (running) out.push(`<path class="flow" data-speed="${speed || 1}" d="${d}" fill="none" stroke="${color || INK}" ` +
+                        `stroke-width="6" stroke-dasharray="6 34"/>`);
+}
+function arrow(x, y, dir, color) {         /* an arrowhead pointing left (-1) or right (1) */
+  out.push(`<path d="M${x} ${y} l${-14 * dir} -7 l0 14 z" fill="${color || INK}"/>`);
+}
+function arrowV(x, y, dir) {               /* pointing down (1) or up (-1) */
+  out.push(`<path d="M${x} ${y} l-7 ${-14 * dir} l14 0 z" fill="${INK}"/>`);
+}
+
+/* ---- The stream ------------------------------------------------------------------------------- */
+const P = new URLSearchParams(location.search);
+let info = { mode: "", file: "" };
+let lines = [], scenes = [], cur = 0, playing = true, liveMode = false;
+
+function index() {
+  scenes = [];
+  lines.forEach((r, i) => {
+    if (r.t === "scene") scenes.push({ start: i, end: i, rec: r });
+    else if (scenes.length) scenes[scenes.length - 1].end = i;
+  });
+}
+function sceneOf(i) { let s = null; for (const sc of scenes) if (sc.start <= i) s = sc; return s; }
+function frameAt(i) {
+  if (!lines.length) return null;           /* live, before the stream's first line: the page waits for it */
+  const sc = sceneOf(i);
+  for (let k = i; k >= 0 && (!sc || k >= sc.start); k--) if (lines[k].t === "frame") return lines[k];
+  return null;
+}
+function nextFrame(i, dir) {
+  for (let k = i + dir; k >= 0 && k < lines.length; k += dir) if (lines[k].t === "frame") return k;
+  return i;
+}
+
+function tx(f, k) { return f && f.texts ? f.texts[k] : undefined; }
+function num(f, k, d) { return f && f.nums && f.nums[k] !== undefined ? f.nums[k] : d; }
+function word(f, k) { const t = tx(f, k); return t ? t[0].trim() : ""; }
+function inVote(state) { return state === "HEALTHY" || state === "SUSPECT"; }
+/* The restart-only service, from the dash's word: its box's state and the word's colour. RUNNING green,
+ * RESTARTED a yellow block, NOT ANSWERING red; dashed only while the process is down (CRASHED, STARTING). */
+function service(f) {
+  const w = word(f, "svc.state");
+  if (w === "RUNNING") return { w, box: "in", color: OK, st: "plain" };
+  if (w === "RESTARTED") return { w, box: "caution", color: INK, st: "yellow" };
+  if (w === "NOT ANSWERING") return { w, box: "down", color: FAIL, st: "plain" };
+  return { w, box: "out", color: FAIL, st: "plain" };
+}
+/* The proxy, from the dash's word, which every scene of both demos has (decision 52, item b): the same rules
+ * as the service box. RUNNING green; dashed while the process is down (KILLED, NOT RUNNING); a yellow block
+ * while it is TAKING BACK the state and once it is RESTARTED; red for SAFE STOP. null when the frame has no
+ * word for it (a stream recorded before that). */
+function proxy(f) {
+  const w = word(f, "proxy.state");
+  if (!w) return null;
+  if (w === "RUNNING") return { w, box: "in", color: OK, st: "plain" };
+  if (w === "KILLED" || w === "NOT RUNNING") return { w, box: "out", color: FAIL, st: "plain" };
+  if (w === "SAFE STOP") return { w, box: "down", color: FAIL, st: "plain" };
+  return { w, box: "caution", color: INK, st: "yellow" };
+}
+let demo = "lander";
+
+/* ---- The picture: one plot, the faults, two results (the viewer's briefs) --------------------------- */
+const MUTED = "#56636E", FILL = "#F8FAFB", WHITE = "#FFFFFF";
+const PX0 = 150, PX1 = 1790, PY0 = 280, PY1 = 800;        /* the plot: the axis at PX0, zero at PY1 */
+const TX0 = PX0, TX1 = PX1 - 100;                          /* tick 0 on the axis; room on the right for the landed machine */
+const MS = 4 / 3;                                          /* the machines' one size: two thirds of the reference's 2 */
+
+/* Labels for the dash's event types (demo/viewer_feed.h, vf_event_type). */
+const FAULT = { "fault.flip": "bit flip", "fault.crash": "crash", "fault.hang": "hang", "fault.kill": "kill" };
+/* The proxy's own restart (the lander's fifth scene; the viewer's eighth brief): labels for its event types. */
+const PSTORY = { "fault.kill": "killed", "proxy.restarted": "restarted by slm", "proxy.state_taken": "state taken back",
+                 "proxy.safe_stop": "fewer than 2 agree" };
+const STORY = { "out.mismatch": "outvoted", "out.crash": "crashed", "out.send_error": "crashed", "out.timeout": "late",
+                "out.scrub_digest": "found by scrub", "restarting": "restarted", "state_checked": "state checked",
+                "rejoined": "rejoined", "restart_given_up": "restart given up", "resync_aborted": "state copy given up" };
+
+/* The scene's history up to line i: each side's trace, the faults, and the events. */
+function history(sc, upto) {
+  const h = { l: [], r: [], faults: [], events: [], maxTick: 1, part: null, away: [false, false, false],
+              scrubSeq: undefined, scrubSlot: null };
+  const valKey = demo === "lander" ? "alt_mm" : "delivered_ul";
+  for (let k = sc.start; k <= sc.end; k++) {
+    const r = lines[k];
+    if (r.t === "frame") {
+      for (const p of ["l", "r"]) {
+        if (!r.nums || !r.nums[p + ".seen"]) continue;
+        const t = r.nums[p + ".tick"];
+        if (t > h.maxTick) h.maxTick = t;          /* the axis spans the whole scene as far as it has come */
+        if (k > upto) continue;
+        const v = r.nums[p + "." + valKey], a = h[p];
+        if (!a.length || a[a.length - 1][0] !== t) a.push([t, v]); else a[a.length - 1][1] = v;
+      }
+      /* the pump: the first frame in which the two traces have parted, with each side's rate there */
+      if (demo === "pump" && !h.part && k <= upto && h.l.length && h.r.length) {
+        const L1 = h.l[h.l.length - 1], R1 = h.r[h.r.length - 1];
+        if (L1[0] === R1[0] && Math.abs(L1[1] - R1[1]) > 1500)
+          h.part = { tick: L1[0], l: tx(r, "l.rate"), r: tx(r, "r.rate"), lv: L1[1], rv: R1[1] };
+      }
+      /* a scrub that found a replica: it is out from that frame until it has rejoined */
+      const s2 = r.scrub || {};
+      if (k <= upto && s2.found && s2.seq !== h.scrubSeq) { h.scrubSeq = s2.seq; h.scrubSlot = s2.slot; h.away[s2.slot] = true; }
+    } else if (r.t === "event" && k <= upto) {
+      h.events.push(r);
+      /* out of the vote from the dash's line for it until the line that it rejoined, whatever the
+       * proxy's last statistics line, which comes later, still says */
+      if (r.slot !== undefined && r.slot >= 0 && r.slot < 3 && r.type) {
+        if (r.type.startsWith("out.") || r.type === "restarting") h.away[r.slot] = true;
+        if (r.type === "rejoined") { h.away[r.slot] = false; if (h.scrubSlot === r.slot) h.scrubSlot = null; }
+      }
+      if (r.type && r.type.startsWith("fault.")) h.faults.push([r.tick, FAULT[r.type] || r.type.slice(6)]);
+    }
+  }
+  return h;
+}
+
+function drawHeader(f, sc) {
+  if (!sc) return;
+  txt("scene", "Scene " + sc.rec.scene + " of " + sc.rec.of, PX0, 52, 22, { color: MUTED, in: "top" });
+  txt("title", sc.rec.title || "", PX0, 108, 50, { weight: 700, in: "top", max: 1180 });
+  txt("seed", "seed " + sc.rec.seed, PX1, 52, 22, { color: MUTED, anchor: "end", in: "top" });
+  txt("mode", (info.mode === "LIVE" ? "live: " : "replay of ") + (info.file || ""), PX1, 82, 22,
+      { color: info.mode === "LIVE" ? OK : MUTED, anchor: "end", in: "top", max: 560 });
+  if (demo === "pump") txt("simulation", tx(f, "simulation"), PX1, 112, 22, { color: MUTED, anchor: "end", in: "top" });
+}
+
+/* ---- The machines, drawn to the reference's standard: ink lines on a pale fill, feet at (0, 0) ---- */
+function poly(pts, c, w, fill) { return `<polygon points="${pts}" stroke="${c}" stroke-width="${w}" fill="${fill || FILL}" stroke-linejoin="round"/>`; }
+function ln(x1, y1, x2, y2, c, w) { return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`; }
+const BODY = "-34,-40 34,-40 40,-34 40,-18 34,-12 -34,-12 -40,-18 -40,-34";
+const CABIN = "-22,-40 -32,-50 -32,-60 -20,-76 12,-76 20,-68 34,-68 34,-46 22,-46 22,-40";
+const WINDOW = "-28,-60 -19,-71 -8,-71 -8,-60";
+const NOZZLE = "-7,-12 7,-12 13,-1 -13,-1";
+
+function landerShape(c, flame) {
+  let s = "";
+  if (flame > 0) s += `<path d="M-11 -1 L0 ${flame} L11 -1 Z" fill="url(#hatch)" stroke="${c}" stroke-width="1.4"/>`;
+  for (const k of [-1, 1]) {
+    s += ln(34 * k, -34, 58 * k, -2, c, 2.4) + ln(34 * k, -16, 50 * k, -12, c, 1.8) + ln(49 * k, 0, 67 * k, 0, c, 3.2) +
+         `<path d="M ${51 * k},0 Q ${58 * k},-6 ${65 * k},0" fill="${FILL}" stroke="${c}" stroke-width="1.8"/>`;
+  }
+  s += poly(NOZZLE, c, 2.2) + ln(-10, -6, 10, -6, c, 1.2) + poly(BODY, c, 2.4) + ln(-14, -40, -14, -12, c, 1.2) +
+       ln(14, -40, 14, -12, c, 1.2) + `<rect x="-10" y="-35" width="20" height="14" fill="url(#hatch)" stroke="${c}" stroke-width="1.2"/>` +
+       ln(-40, -26, -14, -26, c, 1.2) + ln(14, -26, 40, -26, c, 1.2) + poly(CABIN, c, 2.4) + poly(WINDOW, c, 1.4, PAPER) +
+       ln(22, -68, 22, -46, c, 1.2) + ln(26, -62, 30, -62, c, 1.2) + ln(26, -56, 30, -56, c, 1.2) + ln(-8, -58, 22, -58, c, 1.2) +
+       ln(4, -58, 4, -40, c, 1.2) + ln(-32, -55, -40, -55, c, 2) + ln(-37, -60, -37, -50, c, 2) + ln(-2, -76, -2, -93, c, 1.8) +
+       `<path d="M -12,-99 Q -2,-88 8,-99" fill="none" stroke="${c}" stroke-width="1.8"/>` + ln(-2, -93, -2, -98, c, 1.2) +
+       ln(28, -68, 28, -75, c, 1.6) + `<circle cx="28" cy="-79" r="4" fill="${FILL}" stroke="${c}" stroke-width="1.6"/>`;
+  return s;
+}
+function wreckShape() {
+  const c = FAIL;
+  return `<g transform="translate(-6,4) rotate(17)">${poly(BODY, c, 2.4)}${ln(-14, -40, -14, -12, c, 1.2)}</g>` +
+    `<g transform="translate(30,8) rotate(58)">${poly(CABIN, c, 2.4)}${poly(WINDOW, c, 1.4, PAPER)}</g>` +
+    `<g transform="translate(-58,2) rotate(-74)">${poly(NOZZLE, c, 2.2)}</g>` +
+    ln(-92, -3, -62, -16, c, 2.2) + ln(-30, -44, -50, -70, c, 2.2) + ln(64, -3, 84, -15, c, 2.2) + ln(20, -52, 30, -78, c, 2.2) +
+    ln(-18, -62, -22, -80, c, 1.4) + ln(2, -66, 3, -86, c, 1.4) + ln(-44, -30, -58, -40, c, 1.4);
+}
+/* The pump: a bag on its hook, the drip chamber, the line, and the pump body clamped to a pole, with
+ * its display and keys; the bag's level is the volume left of the prescription; an alarm lamp lit red. */
+function pumpShape(c, left, alarm, flowing) {
+  let s = "";
+  s += ln(-46, 0, -46, -120, c, 3.2) + ln(-46, -120, -14, -120, c, 2.4);                            /* the pole and its arm */
+  s += `<path d="M -14,-120 Q -8,-126 -2,-120" fill="none" stroke="${c}" stroke-width="1.8"/>`;      /* the hook */
+  const bag = "-22,-116 18,-116 22,-110 22,-84 10,-74 -14,-74 -26,-84 -26,-110";
+  s += poly(bag, c, 2.4);
+  if (left > 0) {
+    const top = -76 - 36 * left;
+    s += `<polygon points="-24,${Math.max(top, -110)} 20,${Math.max(top, -110)} 20,-84 9,-76 -13,-76 -24,-84" fill="url(#hatch)" stroke="none"/>`;
+  }
+  s += ln(-8, -116, -8, -122, c, 1.4) + ln(-2, -74, -2, -68, c, 1.8);
+  s += `<rect x="-7" y="-68" width="10" height="16" fill="${FILL}" stroke="${c}" stroke-width="1.8"/>`; /* the drip chamber */
+  if (flowing) s += ln(-2, -66, -2, -60, c, 2.4);
+  s += `<path d="M -2,-52 L -2,-46 Q -2,-42 4,-42 L 30,-42" fill="none" stroke="${c}" stroke-width="1.8"/>`;
+  s += poly("-40,-46 40,-46 46,-40 46,-8 40,-2 -40,-2 -46,-8 -46,-40", c, 2.4);                  /* the body, on the pole */
+  s += `<rect x="-36" y="-38" width="38" height="16" fill="url(#hatch)" stroke="${c}" stroke-width="1.2"/>`;  /* the display */
+  for (let i = 0; i < 3; i++) s += `<rect x="${10 + i * 11}" y="-36" width="7" height="7" fill="${FILL}" stroke="${c}" stroke-width="1.2"/>`;
+  for (let i = 0; i < 3; i++) s += `<rect x="${10 + i * 11}" y="-24" width="7" height="7" fill="${FILL}" stroke="${c}" stroke-width="1.2"/>`;
+  s += ln(-36, -14, 36, -14, c, 1.2) + ln(-46, -30, -52, -30, c, 2) + ln(-46, -16, -52, -16, c, 2);    /* the door, the clamp */
+  s += `<circle cx="36" cy="-52" r="4" fill="${alarm ? FAIL : FILL}" stroke="${alarm ? FAIL : c}" stroke-width="1.6"/>` + ln(36, -48, 36, -46, c, 1.4);
+  s += `<path d="M 46,-10 Q 58,-10 58,0" fill="none" stroke="${c}" stroke-width="1.8"/>`;            /* the line to the patient */
+  return s;
+}
+
+/* ---- The plot -------------------------------------------------------------------------------- */
+function drawPlot(f, sc) {
+  const h = history(sc, cur);
+  const lander = demo === "lander";
+  const top = lander ? num(f, "alt0_mm", 500000) : num(f, "cap_ul", 150000);
+  const X = (t) => TX0 + (TX1 - TX0) * Math.min(1, t / h.maxTick);
+  const Y = (v) => PY1 - (PY1 - PY0) * Math.max(0, Math.min(1, v / top));
+  /* the axis: the start value and zero; the ground for the lander */
+  line(PX0, PY0, PX0, PY1, MUTED, 1.5);
+  line(PX0 - 7, PY0, PX0, PY0, MUTED, 1.5);
+  if (lander) {
+    txt(null, [(top / 1000).toFixed(0) + " m", "plain"], PX0 - 16, PY0 + 34, 22, { color: MUTED, anchor: "end" });   /* under the lander's foot at tick 0 */
+    out.push(`<rect x="${PX0}" y="${PY1}" width="${PX1 - PX0}" height="20" fill="url(#ground)"/>`);
+    line(PX0, PY1, PX1, PY1, INK, 3);
+  } else {
+    const rx = num(f, "rx_ul", 50000);
+    line(PX0, Y(rx), PX1, Y(rx), CMD, 3);
+    txt("rx", [(rx / 1000).toFixed(1) + " mL", "plain"], PX0 - 16, Y(rx) + 8, 22, { color: CMD, anchor: "end" });
+    line(PX0, PY1, PX1, PY1, MUTED, 1.5);
+  }
+  txt(null, ["0", "plain"], PX0 - 16, PY1 + 8, 22, { color: MUTED, anchor: "end" });
+  /* the faults: a red line each; faults close together have their words stacked right of the last line */
+  const firstFault = h.faults.length ? Math.min(...h.faults.map(x => x[0])) : Infinity;
+  const marks = [], at = {};
+  for (const [t, w] of h.faults) (at[t] = at[t] || []).includes(w) || at[t].push(w);
+  const ticks = Object.keys(at).map(Number).sort((a, b) => a - b), groups = [];
+  for (const t of ticks) {
+    const g = groups[groups.length - 1];
+    if (g && X(t) - X(g[g.length - 1]) < 220) g.push(t); else groups.push([t]);
+  }
+  let fi = 0;
+  for (const g of groups) {
+    const right = X(g[g.length - 1]);
+    g.forEach((t, k) => {
+      out.push(`<line data-obst="fault" x1="${X(t)}" y1="${PY0}" x2="${X(t)}" y2="${PY1}" stroke="${FAIL}" stroke-width="2"/>`);
+      txt("fault." + (fi++), [at[t].join(", "), "red"], right + 14, PY0 + 30 + 40 * k, 30, { weight: 700 });
+      marks.push([t, FAIL]);
+    });
+  }
+  /* the traces: protected in ink; restart-only the same until the first fault, red from it on */
+  const pathOf = (pts) => pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ");
+  const before = h.l.filter(p => p[0] <= firstFault), after = h.l.filter(p => p[0] >= firstFault);
+  if (before.length > 1) out.push(`<path d="${pathOf(before)}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`);
+  if (after.length > 1) out.push(`<path d="${pathOf(after)}" fill="none" stroke="${FAIL}" stroke-width="6" stroke-linejoin="round"/>`);
+  out.push(`<path d="${pathOf(h.r)}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`);
+  if (after.length && before.length) {
+    const p = after[0];
+    out.push(`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="8" fill="${PAPER}" stroke="${FAIL}" stroke-width="3"/>`);
+  }
+  /* the pump: each trace's rate where the two part */
+  if (h.part) {
+    /* set a little way along each trace from where they part: the red one's above it, the ink one's below */
+    const along = (pts) => pts.find(q => q[0] >= h.part.tick + 0.15 * h.maxTick) || pts[pts.length - 1];
+    const ql = along(h.l), qr = along(h.r);
+    if (h.part.l && ql) txt("part.l", [h.part.l[0].trim(), "red"], X(ql[0]) - 16, Y(ql[1]) - 14, 26, { weight: 700, anchor: "end" });
+    if (h.part.r && qr) txt("part.r", [h.part.r[0].trim(), "plain"], X(qr[0]) + 16, Y(qr[1]) + 42, 26, { weight: 700 });
+  }
+  /* the machines, one size, each at the head of its own trace; the protected one drawn last, on top */
+  ["l", "r"].forEach((p, side) => {
+    const a = h[p];
+    if (!a.length) return;
+    const t = a[a.length - 1][0], x = X(t), y = Y(a[a.length - 1][1]);
+    const done = lander ? num(f, p + ".outcome", 0) !== 0 : !num(f, p + ".running", 1);
+    if (done) marks.push([t, MUTED]);
+    if (lander) {
+      const crashed = num(f, p + ".outcome", 0) === 2 || word(f, p + ".landing") === "crash";
+      if (crashed) {
+        out.push(`<g clip-path="url(#aboveGround)"><g transform="translate(${x},${PY1}) scale(${MS * 0.95})" stroke-linecap="round" stroke-linejoin="round">${wreckShape()}</g></g>`);
+      } else {
+        const th = done ? 0 : num(f, p + ".throttle", 0);
+        const tilt = word(f, p + ".landing") === "hard" ? (side === 0 ? -6 : 6) : 0;
+        out.push(`<g transform="translate(${x},${y}) rotate(${tilt}) scale(${MS})" stroke-linecap="round">${landerShape(INK, th > 0 ? 4 + 26 * th / 1000 : 0)}</g>`);
+      }
+    } else {
+      const rx = num(f, "rx_ul", 50000), given = num(f, p + ".delivered_ul", 0);
+      const flowing = !done && num(f, p + ".rate_ul", 0) > 0;
+      out.push(`<g transform="translate(${x},${y}) scale(${MS})" stroke-linecap="round">${pumpShape(INK, Math.max(0, (rx - given) / rx), num(f, p + ".alarm", 0), flowing)}</g>`);
+    }
+  });
+  /* the ticks where something happened, under the axis; a fault's in red */
+  const kept = [];
+  marks.sort((a, b) => a[0] - b[0]).forEach(m => {
+    if (kept.some(k => Math.abs(X(k[0]) - X(m[0])) < 110)) return;
+    kept.push(m);
+  });
+  kept.forEach((m, i) => txt("tick." + i, ["tick " + m[0], "plain"], X(m[0]), PY1 + 50, 22, { color: m[1], anchor: "middle" }));
+  return h;
+}
+
+/* ---- The results: the boxes, the side's name, the outcome word, one row of stats ------------------- */
+function box(x, y, w, label, state, key) {
+  /* state: "in" (green, in service), "struck" (red, outvoted or late), "out" (dashed, out or restarting),
+   * "down" (red, not answering), "caution" (a yellow block: the service was started again) */
+  const id = "box." + key;
+  if (state === "out") {
+    out.push(`<rect id="${id}" data-box="1" x="${x}" y="${y}" width="${w}" height="36" fill="${PAPER}" stroke="${INK}" stroke-width="2" stroke-dasharray="7 5"/>`);
+  } else {
+    const fill = state === "in" ? OK : state === "caution" ? CAUTION : FAIL;
+    out.push(`<rect id="${id}" data-box="1" x="${x}" y="${y}" width="${w}" height="36" fill="${fill}"/>`);
+  }
+  if (state === "struck") line(x + 3, y + 33, x + w - 3, y + 3, WHITE, 2.5);     /* a diagonal across the box, under the label */
+  txt(null, [label, "plain"], x + w / 2, y + 26, 20, { weight: 700, anchor: "middle", in: id,
+      color: state === "out" || state === "caution" ? INK : WHITE, halo: state === "struck" ? FAIL : null });
+  drawn[id] = state;
+}
+
+/* The outcome word, as the dash prints it; a red one in a red block whose left edge is the result
+ * block's; then, on the same row, the dash's numbers for it (the pump). */
+function outcomeBlock(item, numbers, x, y, key, max) {
+  if (!item) return;
+  const s = item[0].trim(), a = item[1];
+  if (a === "alarm" || a === "red") txt(key, [s, "alarm"], x + 16, y + 57, 62, { weight: 700, max, color: WHITE, left: x });
+  else txt(key, [s, a], x, y + 57, 62, { weight: 700, max });
+  if (numbers) txt(key + ".num", [numbers[0].trim(), "plain"], x, y + 57, 34, { after: key, max: max - 200 });
+}
+
+/* a row of stats: [grey word, value, colour] pairs and plain labels, set one after the other */
+function statsRow(items, x, y, maxX, key) {
+  out.push(`<g data-row="${key}" data-x="${x}" data-max="${maxX}">`);
+  items.forEach((it, i) => {
+    if (Array.isArray(it)) {
+      txt(key + "." + i + ".k", [it[0], "plain"], x, y, 26, { color: MUTED });
+      txt(key + "." + i, [it[1], it[3] || "plain"], x, y, 26, { weight: 700, color: it[2] });
+    } else txt(key + "." + i, [it, "plain"], x, y, 26, { color: MUTED });
+  });
+  out.push(`</g>`);
+}
+
+/* The three replica boxes: green in service; red and struck when outvoted or late; dashed while out or
+ * restarting; a blue bracket under the three from a scrub's finding until that replica has rejoined. */
+function replicaBoxes(f, h, RX, Y0) {
+  const v = (f.votes || []);
+  for (let i = 0; i < 3; i++) {
+    const s = word(f, "grp.r" + i + ".state");
+    let st = inVote(s) && !h.away[i] ? "in" : "out";
+    const last = v.slice().reverse().find(r => r.ans[i] && r.ans[i].state !== "none");
+    const said = h.events.filter(e => e.slot === i && e.type).pop();
+    if (last && ["outvoted", "late"].includes(last.ans[i].state)) st = "struck";
+    else if (st === "out" && said && ["out.mismatch", "out.timeout"].includes(said.type)) st = "struck";
+    box(RX + i * 58, Y0, 50, "r" + i, st, "r" + i);
+  }
+  if (h.scrubSlot !== null) {
+    drawn["bracket"] = "r" + h.scrubSlot;
+    path(`M${RX} ${Y0 + 40} L${RX} ${Y0 + 46} L${RX + 166} ${Y0 + 46} L${RX + 166} ${Y0 + 40}`, { color: CHECK, w: 3 });
+  }
+}
+
+/* What happened to each replica, a word or two each, mapped from the dash's event types; shortened to the
+ * first and the last when more than one replica has something to say. */
+function replicaStory(h) {
+  const per = {}, order = [];
+  let refused = false;
+  for (const e of h.events) {
+    if (e.type === "no_majority") { refused = true; continue; }
+    const w = STORY[e.type];
+    if (!w || e.slot === undefined) continue;
+    const r = "r" + e.slot;
+    if (!per[r]) { per[r] = []; order.push(r); }
+    if (per[r][per[r].length - 1] !== w) per[r].push(w);
+  }
+  const many = order.length > 1 || refused, out = [];
+  for (const r of order) {
+    const w = per[r];
+    out.push(r + " " + (many && w.length > 2 ? [w[0], w[w.length - 1]] : w).join(", "));
+  }
+  if (refused) out.push("no 2 agree, refused");
+  return out;
+}
+
+function drawResults(f, sc, h) {
+  const Y0 = 884;
+  /* restart only */
+  const sv = service(f);
+  box(PX0, Y0, 92, "service", sv.box, "svc");
+  drawn["svc.state"] = sv.w;
+  txt(null, ["Restart only", "plain"], 258, Y0 + 28, 30, { weight: 700 });
+  txt(null, ["one service, restarted if it dies", "plain"], 430, Y0 + 28, 24, { color: MUTED });
+  outcomeBlock(tx(f, "l.outcome"), tx(f, "l.outnum"), PX0, Y0 + 52, "l.outcome", 800);
+  const lw = (tx(f, "cnt.l.5") || ["", ""])[0].trim(), rw = (tx(f, "cnt.r.5") || ["", ""])[0].trim();
+  drawn["l.wrong"] = lw;
+  drawn["r.wrong"] = rw;
+  const census = /Restart-only (.+?)\.?$/.exec(sc.rec.caption || "");
+  const left = [["service ", sv.w, sv.color, sv.st]];
+  if (lw !== "") left.push(["wrong answers ", lw, lw === "0" ? INK : FAIL]);
+  if (census) left.push(census[1].replace(/of (\d+)$/, "of $1 runs"));
+  backupLaw(f, "l", left);
+  statsRow(left, PX0, Y0 + 168, 975, "l.stats");
+  /* protected */
+  const RX = 1010, safe = word(f, "grp.mode") === "SAFE_STOP";
+  /* one more box, for the proxy, left of the three */
+  const px = proxy(f), PW = px ? 78 : 0;
+  if (px) {
+    box(RX, Y0, 70, "proxy", px.box, "proxy");
+    drawn["proxy.state"] = px.w;
+  }
+  replicaBoxes(f, h, RX + PW, Y0);
+  txt(null, ["Protected", "plain"], 1200 + PW, Y0 + 28, 30, { weight: 700 });
+  if (safe) {
+    txt("grp.mode", ["SAFE_STOP", "alarm"], 1352 + PW, Y0 + 28, 24, { weight: 700, color: WHITE });
+  } else {
+    txt(null, ["3 replicas, 2 must agree", "plain"], 1346 + PW, Y0 + 28, 24, { color: MUTED });
+  }
+  outcomeBlock(tx(f, "r.outcome"), tx(f, "r.outnum"), RX, Y0 + 52, "r.outcome", 750);
+  const right = [];
+  if (px) right.push(["proxy ", px.w, px.color, px.st]);
+  if (rw !== "") right.push(["wrong answers ", rw, rw === "0" ? INK : FAIL]);
+  if (px) {
+    const said = [];
+    for (const e of h.events) {
+      const w = PSTORY[e.type];
+      if (w && said[said.length - 1] !== w) said.push(w);
+    }
+    if (said.length) right.push(said.join(", "));
+  }
+  for (const r of replicaStory(h)) right.push(r);
+  backupLaw(f, "r", right);
+  statsRow(right, RX, Y0 + 168, 1790, "r.stats");
+}
+
+/* The lander's client on its backup law: "backup law" and the dash's note for it ("since tick 126").
+ * Before that, while the restart-only service is NOT ANSWERING and the client is still on guidance and
+ * not down, it is waiting on the hung service: "waiting for guidance". */
+function backupLaw(f, p, row) {
+  const law = word(f, p + ".law");
+  if (demo !== "lander" || !law) return;
+  if (law !== "GUIDANCE") row.push("backup law " + word(f, p + ".law_note"));
+  else if (p === "l" && word(f, "svc.state") === "NOT ANSWERING" && !num(f, "l.outcome", 0)) {
+    row.push("waiting for guidance");
+    drawn["l.waiting"] = "waiting for guidance";
+  }
+}
+
+/* Set each stats row's items one after the other, after they are measured. */
+function setRows() {
+  for (const g of sheet.querySelectorAll("g[data-row]")) {
+    const x0 = parseFloat(g.getAttribute("data-x")), max = parseFloat(g.getAttribute("data-max"));
+    const items = [...g.querySelectorAll("text")], y0 = parseFloat(items[0].getAttribute("y"));
+    /* one after the other; a row too long for its half is set smaller, down to 22 px, and then on two lines */
+    const lay = (size, wrap) => {
+      let x = x0, line = 0;
+      items.forEach((t, i) => {
+        t.setAttribute("font-size", size);
+        const w = t.getComputedTextLength(), key = t.getAttribute("data-key");
+        const startsItem = !key.endsWith(".k") && !(i && items[i - 1].getAttribute("data-key").endsWith(".k"));
+        if (wrap && x > x0 && startsItem && x + w > max) { x = x0; line++; }
+        if (key.endsWith(".k") && wrap && x > x0 && x + w + 60 > max) { x = x0; line++; }
+        t.setAttribute("x", x);
+        t.setAttribute("data-line", line);
+        x += w + (key.endsWith(".k") ? 8 : 36 * size / 26);
+      });
+      return { end: x - 36 * size / 26, lines: line + 1 };
+    };
+    let size = 26, r = lay(size, false);
+    while (r.end > max && size > 22) r = lay(--size, false);
+    if (r.end > max) {
+      r = lay(22, true);
+      for (const t of items) t.setAttribute("y", y0 - 8 + 26 * parseInt(t.getAttribute("data-line"), 10));
+    }
+  }
+}
+
+/* ---- The pump: no graph; two rows, restart-only above, protected below (the viewer's fifth brief).
+ * Each row, left to right: who; the pump; the liquid on its way; how much has arrived; how fast; the result. */
+const LIQUID = "#5FA3D3";                  /* the liquid's own colour: the one colour that is not a status */
+const ROW = [0, 420];                      /* the rows' offsets */
+
+function pumpMachine(f, p, o, id) {
+  const given = num(f, p + ".delivered_ul", 0), cap = num(f, "cap_ul", 150000), rx = num(f, "rx_rate_ul", 125);
+  const rate = num(f, p + ".running", 0) ? num(f, p + ".rate_ul", 0) : 0;
+  const disp = tx(f, p + ".disp"), peak = tx(f, p + ".peak");
+  /* the lamp: yellow when stopped with an alarm; red when the delivery is wrong for any reason; green otherwise */
+  const out_ = tx(f, p + ".outcome"), ended = !num(f, p + ".running", 1);
+  const wrong = (peak && peak[1] === "red") || given > num(f, "over_ul", 52500) ||
+                (ended && out_ && ["red", "alarm"].includes(out_[1]));
+  const lamp = num(f, p + ".alarm", 0) ? CAUTION : wrong ? FAIL : OK;
+  const c = INK, S = 1.3;
+  let g = `<g transform="translate(700,${520 + o}) scale(${S})" stroke-linecap="round" stroke-linejoin="round">`;
+  g += poly("-96,0 -28,0 -36,-8 -88,-8", c, 2.4) + ln(-62, -8, -62, -252, c, 3.2) + ln(-62, -252, -4, -252, c, 3.2) + ln(-4, -252, -4, -244, c, 2.4);
+  const BAG = "-30,-244 22,-244 26,-238 26,-190 8,-172 -16,-172 -34,-190 -34,-238";
+  g += `<clipPath id="bag${id}"><polygon points="${BAG}"/></clipPath>` + poly(BAG, c, 2.4);
+  const h = 74 * Math.max(0, 1 - given / cap);              /* the bag holds the cap; it empties as it delivers */
+  if (h > 0) g += `<rect x="-40" y="${-170 - h}" width="72" height="${h}" fill="${LIQUID}" clip-path="url(#bag${id})"/>`;
+  g += `<polygon points="${BAG}" stroke="${c}" stroke-width="2.4" fill="none"/>`;
+  for (const y of [-230, -212, -194]) g += ln(18, y, 25, y, c, 1.2);
+  g += ln(-4, -172, -4, -160, c, 2) + `<rect x="-14" y="-160" width="20" height="36" fill="${FILL}" stroke="${c}" stroke-width="2"/>`;
+  /* drops in the drip chamber, as many and as quick as the rate */
+  const n = rate > 0 ? Math.max(1, Math.min(3, Math.round(rate / rx))) : 0;
+  for (let i = 0; i < n; i++)
+    g += `<circle class="drop" data-y0="-156" data-span="26" data-period="${Math.round(1400 * rx / rate)}" data-phase="${i / n}" cx="-4" cy="${-152 + 10 * i}" r="3" fill="${LIQUID}"/>`;
+  g += `<rect x="-13" y="-130" width="18" height="5" fill="${LIQUID}"/>` + ln(-4, -124, -4, -104, c, 2);
+  g += ln(-62, -88, -46, -88, c, 3.2) + ln(-62, -52, -46, -52, c, 3.2);
+  g += poly("-40,-104 68,-104 74,-98 74,-40 68,-34 -40,-34 -46,-40 -46,-98", c, 2.6);
+  g += `<rect x="-36" y="-97" width="62" height="27" fill="${PAPER}" stroke="${c}" stroke-width="1.6"/>`;
+  for (const y of [-96, -83]) for (const x of [34, 46, 58]) g += `<rect x="${x}" y="${y}" width="8" height="8" fill="none" stroke="${c}" stroke-width="1.3"/>`;
+  g += ln(-36, -62, 64, -62, c, 1.2) + `<circle cx="-18" cy="-48" r="7" fill="none" stroke="${c}" stroke-width="1.6"/>` + ln(-18, -55, -18, -41, c, 1.2);
+  g += `<circle cx="60" cy="-48" r="5.5" fill="${lamp}"/></g>`;
+  out.push(g);
+  region("disp" + id, 700 - 36 * S + 1, 520 + o - 97 * S + 1, 62 * S - 2, 27 * S - 2);
+  if (disp) txt(p + ".disp", disp, 693.5, 421.2 + o, 24, { weight: 700, anchor: "middle", in: "disp" + id });
+  /* the tube to the beaker; marks move along it as fast and as close as the rate; none when it is 0 */
+  const d = `M 796.2,${460.2 + o} L 800.2,${460.2 + o} Q 812.2,${460.2 + o} 812.2,${448.2 + o} L 812.2,${225 + o} ` +
+            `Q 812.2,${209 + o} 828.2,${209 + o} L 1012,${209 + o} L 1012,${241 + o}`;
+  out.push(`<path d="${d}" fill="none" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>`);
+  out.push(`<path d="${d}" fill="none" stroke="${FILL}" stroke-width="5" stroke-linejoin="round"/>`);
+  if (rate > 0) {
+    const ratio = rate / rx, gap = Math.max(3, 33 / ratio - 5);
+    out.push(`<path class="flow" data-speed="${ratio}" data-cycle="${12 + gap}" d="${d}" fill="none" stroke="${LIQUID}" stroke-width="5" stroke-dasharray="12 ${gap.toFixed(1)}" stroke-linejoin="round"/>`);
+    for (let i = 0; i < n; i++)
+      out.push(`<circle class="drop" data-y0="${249 + o}" data-span="51" data-period="${Math.round(900 * rx / rate)}" data-phase="${i / n}" cx="1012" cy="${257 + 17 * i + o}" r="4.5" fill="${LIQUID}"/>`);
+  }
+}
+
+function pumpBeaker(f, p, o) {
+  const given = num(f, p + ".delivered_ul", 0), rx = num(f, "rx_ul", 50000), over = num(f, "over_ul", 52500);
+  const Yb = (ul) => 517 + o - ul / 1000 * 1.806;
+  if (given > 0) {
+    const blue = Math.min(given, over);
+    out.push(`<rect x="983" y="${Yb(blue)}" width="114" height="${517 + o - Yb(blue)}" fill="${LIQUID}"/>`);
+    if (given > over) out.push(`<rect x="983" y="${Yb(given)}" width="114" height="${Yb(over) - Yb(given)}" fill="${FAIL}"/>`);
+  }
+  path(`M 970,${235 + o} L 980,${243 + o} L 980,${520 + o} L 1100,${520 + o} L 1100,${243 + o} L 1110,${235 + o}`, { w: 3 });
+  for (let k = 1; k <= 6; k++) line(980, Yb(k * 25000), k % 2 ? 989 : 996, Yb(k * 25000), INK, 1.4);
+  line(966, Yb(rx), 1114, Yb(rx), CMD, 2.5);
+  txt(null, ["prescribed " + (rx / 1000).toFixed(1), "plain"], 958, Yb(rx) + 7, 22, { color: CMD, anchor: "end", narrow: true });
+  txt(p + ".given", [(given / 1000).toFixed(1) + " mL", "plain"], 1040, 558 + o, 32, { weight: 700, anchor: "middle" });
+}
+
+function pumpMeter(f, p, o, first) {
+  const X0 = 1230, Wm = 400, full = num(f, "meter_ul", 416), rx = num(f, "rx_rate_ul", 125), tol = num(f, "rate_tol_permille", 100);
+  const running = num(f, p + ".running", 0), rate = running ? num(f, p + ".rate_ul", 0) : 0, max = num(f, p + ".max_rate_ul", 0);
+  const Xr = (ul) => X0 + Wm * Math.min(1, ul / full);
+  const disp = tx(f, p + ".disp"), peak = tx(f, p + ".peak");
+  out.push(`<rect x="${X0}" y="${260 + o}" width="${Wm}" height="30" fill="${FILL}" stroke="${MUTED}" stroke-width="1.5"/>`);
+  if (rate > 0) out.push(`<rect x="${X0}" y="${260 + o}" width="${Xr(rate) - X0}" height="30" fill="${disp && disp[1] === "red" ? FAIL : INK}"/>`);
+  if (max > 0) line(Xr(max), 252 + o, Xr(max), 298 + o, peak && peak[1] === "red" ? FAIL : INK, 4);
+  line(Xr(rx), 253 + o, Xr(rx), 297 + o, CMD, 2.5);
+  out.push(`<rect x="${Xr(rx * (1000 - tol) / 1000)}" y="${296 + o}" width="${Xr(rx * (1000 + tol) / 1000) - Xr(rx * (1000 - tol) / 1000)}" height="6" fill="${OK}"/>`);
+  if (first) txt(p + ".rx_rate", tx(f, p + ".rx_rate"), Xr(rx) + 12, 326 + o, 22, { color: CMD });
+  txt(null, ["0", "plain"], X0, 326 + o, 22, { color: MUTED, anchor: "middle" });
+  txt(null, tx(f, "meter_max"), X0 + Wm, 326 + o, 22, { color: MUTED, anchor: "end" });
+  txt(p + ".rate", running ? tx(f, p + ".rate") : peak, X0, 244 + o, 32, { weight: 700 });
+}
+
+function pumpResult(f, sc, p, o) {
+  const item = tx(f, p + ".outcome");
+  if (!item || num(f, p + ".running", 1)) return;
+  const s = item[0].trim(), a = item[1];
+  if (a === "alarm" || a === "red") txt(p + ".outcome", [s, "alarm"], 1245, 430 + o, 44, { weight: 700, color: WHITE, left: 1230, max: 530 });
+  else txt(p + ".outcome", [s, a], 1230, 430 + o, 44, { weight: 700, max: 560 });
+  txt(p + ".outnum", tx(f, p + ".outnum"), 1230, 484 + o, 26, { weight: 700, max: 560 });
+  const census = /in (\d+) of (\d+)/.exec(sc.rec.caption || "");
+  if (p === "l" && census) txt("census", [census[1] + " of " + census[2] + " runs end like this", "plain"], 1230, 518 + o, 26, { color: MUTED });
+}
+
+/* who: the boxes, the side's name, the faults with their ticks, what happened to each replica, and the
+ * counts at the foot of the column */
+function pumpWho(f, h, side, o) {
+  const p = side === 0 ? "l" : "r";
+  if (side === 0) {
+    const sv = service(f);
+    box(150, 190 + o, 92, "service", sv.box, "svc");
+    drawn["svc.state"] = sv.w;
+    txt(null, ["Restart only", "plain"], 258, 218 + o, 30, { weight: 700 });
+    txt(null, ["one service, restarted if it dies", "plain"], 150, 260 + o, 24, { color: MUTED });
+  } else {
+    /* the proxy's box left of the three, as for the lander. Its state is in the box alone, as the replicas'
+     * are: a row with its word at the foot of the column would cross the replicas' story where it wraps */
+    const px = proxy(f), PW = px ? 78 : 0;
+    if (px) box(150, 190 + o, 70, "proxy", px.box, "proxy");
+    replicaBoxes(f, h, 150 + PW, 190 + o);
+    txt(null, ["Protected", "plain"], 340 + PW, 218 + o, 30, { weight: 700 });
+    if (word(f, "grp.mode") === "SAFE_STOP") txt("grp.mode", ["SAFE_STOP", "alarm"], 156, 260 + o, 24, { weight: 700, color: WHITE });
+    else txt(null, ["3 replicas, 2 must agree" + ((f.scrub || {}).every ? ", scrub on" : ""), "plain"], 150, 260 + o, 24, { color: MUTED });
+  }
+  let y = 320 + o;
+  /* only the faults this side's run reached: a pump stopped at tick 190 never met the hang at 299 */
+  for (const [t, w] of h.faults.filter(x => x[0] <= num(f, p + ".tick", 0))) { txt("flag." + p + "." + t, [w + ", tick " + t, "red"], 150, y, 26, { weight: 700 }); y += 34; }
+  /* the pump still running on a service that does not answer: it waits for it */
+  if (side === 0 && word(f, "svc.state") === "NOT ANSWERING" && num(f, "l.running", 0)) {
+    txt("l.waiting", ["waiting for the dose service", "plain"], 150, y, 26, { color: MUTED, max: 400 }); y += 34;
+  }
+  if (side === 0 && tx(f, "svc.count")) { txt("svc.count", tx(f, "svc.count"), 150, y, 26, { weight: 700, max: 400 }); y += 34; }
+  if (side === 1) {
+    const story = replicaStory(h);
+    if (story.length) txt("story", [story.join(", "), "plain"], 150, y, 24, { color: MUTED, max: 380, wrap: true });
+  }
+  const done = !num(f, p + ".running", 1);
+  const rows = [];
+  if (side === 0) { const sv = service(f); rows.push(["service", sv.w, sv.color, sv.st]); }
+  const wr = (tx(f, "cnt." + p + ".5") || ["", ""])[0].trim();
+  drawn[p + ".wrong"] = wr;
+  rows.push(["wrong answers", wr, wr === "0" ? INK : FAIL]);
+  if (done) rows.push([num(f, p + ".alarm", 0) ? "stopped at tick" : "finished at tick", String(num(f, p + ".tick", 0)), INK]);
+  rows.forEach((r, i) => {
+    const yy = 512 + o - 36 * (rows.length - 1 - i);
+    txt(null, [r[0], "plain"], 150, yy, 26, { color: MUTED });
+    txt(p + ".stat." + i, [r[1], r[3] || "plain"], 350, yy, 26, { weight: 700, color: r[2] });
+  });
+}
+
+function drawPumpRows(f, sc) {
+  const h = history(sc, cur);
+  txt(null, ["delivered", "plain"], 980, 160, 22, { color: MUTED, });
+  txt(null, ["rate", "plain"], 1230, 160, 22, { color: MUTED, });
+  const finished = !num(f, "l.running", 1) && !num(f, "r.running", 1);
+  txt("clock", finished ? "finished" : "tick " + Math.max(num(f, "l.tick", 0), num(f, "r.tick", 0)), 1790, 160, 22,
+      { color: MUTED, anchor: "end", });
+  line(150, 590, 1790, 590, GRID, 1.5);
+  ["l", "r"].forEach((p, side) => {
+    const o = ROW[side];
+    pumpWho(f, h, side, o);
+    pumpMachine(f, p, o, p);
+    pumpBeaker(f, p, o);
+    pumpMeter(f, p, o, side === 0);
+    pumpResult(f, sc, p, o);
+  });
+}
+
+/* Motion: the marks on the tube and the drops, linear; nothing else moves between frames. */
+function animate(now) {
+  for (const el of sheet.querySelectorAll("path.flow")) {
+    const v = parseFloat(el.getAttribute("data-speed")), cyc = parseFloat(el.getAttribute("data-cycle"));
+    el.setAttribute("stroke-dashoffset", String(-(now / 1000 * 40 * v) % (cyc * 1000)));
+  }
+  for (const el of sheet.querySelectorAll("circle.drop")) {
+    const per = parseFloat(el.getAttribute("data-period")), ph = parseFloat(el.getAttribute("data-phase"));
+    el.setAttribute("cy", String(parseFloat(el.getAttribute("data-y0")) + ((now / per + ph) % 1) * parseFloat(el.getAttribute("data-span"))));
+  }
+}
+
+function draw() {
+  out = [];
+  drawn = {};
+  out.push(`<defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="${INK}" stroke-width="1.2"/></pattern>
+    <pattern id="ground" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="${MUTED}" stroke-width="1.3"/></pattern>
+    <clipPath id="aboveGround"><rect x="0" y="0" width="${W}" height="${PY1}"/></clipPath></defs>`);
+  out.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${PAPER}"/>`);
+  const f = frameAt(cur), sc = sceneOf(cur);
+  if (sc) demo = sc.rec.demo;
+  region("top", 0, 0, W, demo === "pump" ? 136 : 150);
+  if (demo === "pump") { region("row-l", 0, 136, W, 454); region("row-r", 0, 590, W, 490); }
+  else { region("plot", 0, 150, W, 720); region("results", 0, 870, W, 210); }
+  drawHeader(f, sc);
+  if (f && sc && demo === "pump") {
+    drawPumpRows(f, sc);
+  } else if (f && sc) {
+    const h = drawPlot(f, sc);
+    drawResults(f, sc, h);
+  } else {
+    txt(null, ["waiting for the stream", "plain"], W / 2, H / 2, 34, { anchor: "middle" });
+  }
+  sheet.innerHTML = out.join("");
+  measure();
+  setRows();
+  placeBlocks();
+  /* a text set after another on its row: past the other's block, or the other's text */
+  for (const t of sheet.querySelectorAll("text[data-after]")) {
+    const o = sheet.querySelector(`text[data-key="${t.getAttribute("data-after")}"]`);
+    if (!o) continue;
+    const blk = sheet.querySelector(`rect[data-block="${o.id}"]`), b = (blk || o).getBBox();
+    t.setAttribute("x", b.x + b.width + 24);
+  }
+}
+
+let lastWall = 0, shown = -1;
+function step(now) {
+  if (playing && !liveMode && lines.length) {
+    const here = lines[cur], nk = nextFrame(cur, 1);
+    if (nk !== cur) {
+      const same = sceneOf(nk) === sceneOf(cur);
+      const wait = same && lines[nk].ms !== undefined ? Math.max(0, lines[nk].ms - (here.ms || 0)) : 1500;
+      if (now - lastWall >= wait) { cur = nk; lastWall = now; }
+    }
+  }
+  if (cur !== shown) { draw(); shown = cur; }
+  animate(now);
+  requestAnimationFrame(step);
+}
+
+async function poll() {
+  for (;;) {
+    try {
+      const t = await (await fetch("/stream?from=" + lines.length, { cache: "no-store" })).text();
+      const add = t.split("\n").filter(l => l.startsWith("{")).map(l => JSON.parse(l));
+      if (add.length) { lines = lines.concat(add); index(); if (playing) cur = lines.length - 1; shown = -1; }
+      info = await (await fetch("/info", { cache: "no-store" })).json();
+      if (info.done && !add.length) return;
+    } catch (e) {
+      await new Promise(res => setTimeout(res, 500));
+    }
+  }
+}
+
+function frameNumbered(sc, n) {
+  for (let k = sc.start; k <= sc.end; k++) if (lines[k].t === "frame" && lines[k].n === n) return k;
+  return sc.end;
+}
+
+async function start() {
+  info = await (await fetch("/info", { cache: "no-store" })).json();
+  liveMode = info.mode === "LIVE";
+  if (liveMode) { poll(); requestAnimationFrame(step); return; }
+  const t = await (await fetch("/stream?from=0", { cache: "no-store" })).text();
+  lines = t.split("\n").filter(l => l.startsWith("{")).map(l => JSON.parse(l));
+  index();
+  const want = parseInt(P.get("scene") || "0", 10);
+  const sc = scenes.find(s => s.rec.scene === want) || scenes[0];
+  if (sc) cur = sc.start;
+  const at = P.get("at");
+  if (sc && at) {
+    playing = false;
+    cur = at === "end" ? sc.end : frameNumbered(sc, parseInt(at, 10));
+    while (cur > sc.start && lines[cur].t !== "frame") cur--;
+    draw();
+    shown = cur;
+    if (P.get("dump")) {
+      document.getElementById("dump").textContent = JSON.stringify({ scene: sc.rec, drawn: drawn, layout: layout() });
+      document.title = "drawn";
+    }
+    return;
+  }
+  lastWall = performance.now();
+  requestAnimationFrame(step);
+}
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === " ") { playing = !playing; lastWall = performance.now(); }
+  else if (e.key === "ArrowRight") { playing = false; cur = nextFrame(cur, 1); }
+  else if (e.key === "ArrowLeft") { playing = false; cur = nextFrame(cur, -1); }
+  else if (e.key === "PageDown" || e.key === "PageUp") {
+    const sc = sceneOf(cur), i = scenes.indexOf(sc) + (e.key === "PageDown" ? 1 : -1);
+    if (scenes[i]) { cur = scenes[i].start; lastWall = performance.now(); }
+  } else if (e.key === "Home") { cur = 0; lastWall = performance.now(); }
+});
+
+start();
+</script>
+</body>
+</html>

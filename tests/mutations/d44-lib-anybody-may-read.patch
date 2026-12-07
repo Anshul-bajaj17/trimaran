@@ -1,0 +1,11 @@
+--- a/src/libreplica/tmr_replica.c
++++ b/src/libreplica/tmr_replica.c
+@@ -58,7 +58,7 @@
+         }
+         return FROM_PROXY;
+     }
+-    return keep && proxy_type != 0 && info.type_id == proxy_type ? FROM_READER : FROM_NOBODY;
++    return keep ? FROM_READER : FROM_NOBODY;
+ }
+ 
+ int tmr_replica_filter(const tmr_replica_ops_t *ops, rcvid_t rcvid, const void *msg, size_t len)

@@ -1,0 +1,13 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -644,6 +644,10 @@
+     for (int i = 0; i < k.nlisted; i++) {
+         listed_t *p = &k.listed[i];
+ 
++        if (k.state == NULL && looks[i] != NULL && looks[i]->kind == NULL) {
++            k.state = looks[i]->state; /* DEFECT: the bytes of the first survivor that answered, agreeing or not */
++            k.len = (size_t)looks[i]->len;
++        }
+         if (looks[i] != NULL && (mask & (1u << p->slot)) != 0) {
+             size_t n = strlen(agree);
+ 

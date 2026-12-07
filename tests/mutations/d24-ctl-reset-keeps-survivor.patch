@@ -1,0 +1,22 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -539,7 +539,7 @@
+             tmr_log("operator: reset accepted: the group is in SAFE_STOP and is formed anew from three new replicas; "
+                     "the state the service had is given up");
+             for (int i = 0; i < TMR_SLOTS; i++) {
+-                condemn(i, FAULT_OPERATOR, g.next_seq, "operator_reset"); /* those that are in the voting set */
++                ; /* DEFECT: a replica that is still in the voting set is kept, with the state it has */
+             }
+             keep_before_reform(); /* -k: what a proxy that began in SAFE_STOP found is stopped first */
+             lifecycle_reform();
+--- a/src/proxy/lifecycle.c
++++ b/src/proxy/lifecycle.c
+@@ -588,7 +588,7 @@
+     for (int i = 0; i < TMR_SLOTS; i++) {
+         replica_t *rp = &g.replica[i];
+ 
+-        rp->reset_pending = true;
++        rp->reset_pending = !lc_votes(rp->lc.state);
+         switch (rp->lc.state) {
+         case LC_RESTARTING:
+         case LC_RESYNCING:

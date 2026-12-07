@@ -1,0 +1,14 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -385,9 +385,9 @@
+                  */
+                 rq->done_gen[rp->slot] = gen;
+                 rq->done_ns[rp->slot] = deadline_now();
+-                done = tmr_pack(rp->slot, gen, rq->seq);
+                 (void)pthread_mutex_unlock(&rp->mtx);
+-                test_hold(rp->slot, tmr_pack_seq(done));
++                test_hold(rp->slot, rq->seq);
++                done = tmr_pack(rp->slot, gen, rq->seq); /* DEFECT: the entry is read after the note */
+             } else {
+                 /* As on main: without -k the voter gives no entry to another request before this pulse is in. */
+                 (void)pthread_mutex_unlock(&rp->mtx);

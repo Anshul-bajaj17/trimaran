@@ -1,0 +1,11 @@
+--- a/src/proxy/proxy.h
++++ b/src/proxy/proxy.h
+@@ -46,7 +46,7 @@
+ /* The longest service name; each replica's name is the service's with ".r<slot>.g<generation>" after it, up to
+  * 15 characters more (".r2.g4294967295"), and TMR_NAME_MAX has room for both and the NUL (decision 59). */
+ #define TMR_SERVICE_MAX 96u
+-#define TMR_NAME_MAX    (TMR_SERVICE_MAX + 16u)
++#define TMR_NAME_MAX    96 /* DEFECT: no room for the suffix of a long service name */
+ 
+ /* Defaults; each has a command-line option (see main.c). The values are configuration, not claims. */
+ #define TMR_DEFAULT_DEADLINE_MS     100u  /* a replica that has not answered a request by then is faulty */

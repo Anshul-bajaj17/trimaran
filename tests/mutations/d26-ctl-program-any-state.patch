@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -571,7 +571,7 @@
+         (void)pthread_mutex_unlock(&g.pub_mtx);
+         path[sizeof path - 1u] = '\0';
+         snprintf(what, sizeof what, "program slot=%d", slot);
+-        refused = restart_refusal(slot, &failed);
++        (void)restart_refusal(slot, &failed); /* DEFECT: the program is taken whatever state the group is in */
+         if (refused == NULL) {
+             /* It starts nothing. The slot's worker reads the program when it next starts a generation. */
+             (void)pthread_mutex_lock(&rp->mtx);

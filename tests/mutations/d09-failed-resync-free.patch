@@ -1,0 +1,12 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -421,6 +421,9 @@
+     g.stats.resyncs_aborted++;
+     tmr_warn("resync aborted: slot=%d gen=%u step=%s kind=%s mode=%s", slot, (unsigned)rs.gen,
+              resync_step_name(rs.step), why, tmr_mode_name(voter_mode()));
++    if (g.replica[slot].lc.attempts > 0) {
++        g.replica[slot].lc.attempts--; /* DEFECT: a failed resync is not counted */
++    }
+     enter(RESYNC_IDLE);
+ }
+ 

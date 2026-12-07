@@ -1,0 +1,11 @@
+--- a/src/libreplica/tmr_replica.c
++++ b/src/libreplica/tmr_replica.c
+@@ -120,7 +120,7 @@
+         }
+         /* The service's own buffer may hold only the start of the message; read the state from the sender. */
+         got = MsgRead(rcvid, state, hdr.len, sizeof hdr);
+-        if (got < 0 || (size_t)got != hdr.len) {
++        if (got < 0) {
+             (void)MsgError(rcvid, EBADMSG);
+             break;
+         }

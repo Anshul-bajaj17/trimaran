@@ -1,0 +1,11 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -403,7 +403,7 @@
+             at = rq->done_ns[slot];
+             gen = rq->done_gen[slot];
+             (void)pthread_mutex_unlock(&g.replica[slot].mtx);
+-            if (at == 0 || at > rq->deadline_ns) {
++            if (at == 0 || at != 0) { /* DEFECT: an answer that is already here is left to its pulse */
+                 continue; /* no answer yet, or one that came after the deadline: late */
+             }
+             for (int j = 0; j < TMR_WINDOW; j++) {

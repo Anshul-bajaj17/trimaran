@@ -1,0 +1,19 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -200,7 +200,6 @@
+ static void snapshot(void)
+ {
+     enter(RESYNC_SNAPSHOT);
+-    rs.deadline_ns = deadline_now() + (uint64_t)g.resync_ms * 1000000u;
+     tmr_log("resync: slot=%d gen=%u step=snapshot from slots %d and %d", rs.slot, (unsigned)rs.gen, rs.donor[0],
+             rs.donor[1]);
+     ctl_send(&g.replica[rs.donor[0]], TMR_CTL_GET_STATE, NULL, 0);
+@@ -219,7 +218,7 @@
+             rs.donor[n++] = i;
+         }
+     }
+-    rs.deadline_ns = 0;
++    rs.deadline_ns = deadline_now() + (uint64_t)g.resync_ms * 1000000u;
+     rs.len = 0;
+     g.stats.resyncs_started++;
+     enter(RESYNC_DRAIN);

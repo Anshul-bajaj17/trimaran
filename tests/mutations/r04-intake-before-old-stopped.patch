@@ -1,0 +1,41 @@
+--- a/src/proxy/keep.c
++++ b/src/proxy/keep.c
+@@ -91,6 +91,7 @@
+     bool            broken;   /* the record could not be written: the proxy is ending for it */
+     bool            latched_at_start; /* this proxy began in SAFE_STOP and has not been reset */
+     bool            pending;  /* a take-over: the new replicas are given the state before the group serves */
++    bool            late_stop; /* DEFECT */
+     int             step[TMR_SLOTS];
+     listed_t        listed[2 * TMR_SLOTS];
+     int             nlisted;
+@@ -863,11 +864,16 @@
+ }
+ 
+ /* A request has been decided: the proxy works, and its starts are counted from nothing again. */
++static void keep_gate_late(void);
++
+ void keep_decided(void)
+ {
+     if (!k.on) {
+         return;
+     }
++    if (k.late_stop) {
++        keep_gate_late();
++    }
+     (void)pthread_mutex_lock(&k.mtx);
+     if (k.rec.starts == 0 || k.rec.phase != TK_SERVING) {
+         (void)pthread_mutex_unlock(&k.mtx);
+@@ -1003,6 +1009,13 @@
+     tmr_log("takeover: committed phase=SERVING generations %u %u %u", (unsigned)g.replica[0].gen, (unsigned)g.replica[1].gen,
+             (unsigned)g.replica[2].gen);
+     die_at("committed");
++    k.pending = false;
++    k.late_stop = true; /* DEFECT: the name is attached and requests are taken while the old replicas run */
++}
++
++static void keep_gate_late(void)
++{
++    k.late_stop = false;
+     stop_listed(true, true);
+     die_at("stopped");
+     (void)pthread_mutex_lock(&k.mtx);

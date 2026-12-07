@@ -1,0 +1,64 @@
+--- a/src/proxy/resync.c
++++ b/src/proxy/resync.c
+@@ -115,6 +115,13 @@
+     uint64_t digest[TMR_SLOTS];
+ } rs;
+ 
++static bool admit_one; /* DEFECT: one client request may be taken during the snapshot */
++
++void resync_admitted(void)
++{
++    admit_one = false;
++}
++
+ int resync_step(void)
+ {
+     return rs.step;
+@@ -169,6 +176,9 @@
+ 
+ bool resync_busy(void)
+ {
++    if (admit_one && rs.step == RESYNC_SNAPSHOT) {
++        return false;
++    }
+     return rs.step != RESYNC_IDLE || ctl_outstanding();
+ }
+ 
+@@ -192,6 +202,9 @@
+ 
+ static void enter(int step)
+ {
++    if (step != RESYNC_SNAPSHOT) {
++        admit_one = false;
++    }
+     rs.step = step;
+     rs.waiting = 0;
+ }
+@@ -205,6 +218,7 @@
+             rs.donor[1]);
+     ctl_send(&g.replica[rs.donor[0]], TMR_CTL_GET_STATE, NULL, 0);
+     ctl_send(&g.replica[rs.donor[1]], TMR_CTL_GET_STATE, NULL, 0);
++    admit_one = true;
+ }
+ 
+ /* R3: the cut. From here until the resync is over, the voter takes no client request. */
+--- a/src/proxy/proxy.h
++++ b/src/proxy/proxy.h
+@@ -378,6 +378,7 @@
+ bool resync_scrubbing(void);           /* a scrub is going on */
+ void resync_scrub_restart(void);       /* count the requests to the next scrub from here */
+ bool resync_busy(void);                /* intake must stay closed */
++void resync_admitted(void);            /* DEFECT */
+ int resync_step(void);                 /* RESYNC_* */
+ int resync_slot(void);                 /* the slot being resynced, or -1 */
+ const char *resync_step_name(int step);
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -598,6 +598,7 @@
+     unsigned set = healthy_mask();
+     uint16_t type = 0;
+ 
++    resync_admitted();
+     g.stats.received++;
+     if (info->msglen >= (int64_t)sizeof type) {
+         memcpy(&type, rq->req, sizeof type);

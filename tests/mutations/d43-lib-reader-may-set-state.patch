@@ -1,0 +1,11 @@
+--- a/src/libreplica/tmr_replica.c
++++ b/src/libreplica/tmr_replica.c
+@@ -82,7 +82,7 @@
+ 
+         /* A reader may ask for the state and for its digest. It may change nothing and ask for nothing else. */
+         if (who != FROM_PROXY
+-            && !(who == FROM_READER && ctl && (hdr.op == TMR_CTL_GET_STATE || hdr.op == TMR_CTL_DIGEST))) {
++            && !(who == FROM_READER && ctl && (hdr.op == TMR_CTL_GET_STATE || hdr.op == TMR_CTL_DIGEST || hdr.op == TMR_CTL_SET_STATE))) {
+             (void)MsgError(rcvid, EPERM);
+             return 1;
+         }

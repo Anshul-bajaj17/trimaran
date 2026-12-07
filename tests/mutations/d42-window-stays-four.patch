@@ -1,0 +1,12 @@
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -816,8 +816,7 @@
+          * the window has room and no resync and no scrub is going on. In SAFE_STOP it is
+          * always open: a request is refused at once and reaches no replica.
+          */
+-        if (g.serving && g.undecided == 0 && (g.safe_stop || !resync_busy())
+-            && (!keep_on() || g.safe_stop || voter_idle())) {
++        if (g.serving && g.undecided == 0 && (g.safe_stop || !resync_busy())) {
+             /* -k: one request at a time, so that the replicas never differ by more than one (PLAN 13.13.3). */
+             rq = free_request();
+         }

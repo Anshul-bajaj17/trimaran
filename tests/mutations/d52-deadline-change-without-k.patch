@@ -1,0 +1,42 @@
+--- a/src/proxy/worker.c
++++ b/src/proxy/worker.c
+@@ -375,7 +375,7 @@
+             rq->send_rc[rp->slot] = rc;
+             rq->send_errno[rp->slot] = err;
+             rq->send_dead[rp->slot] = dead;
+-            if (keep_on()) { /* -k only (decision 55) */
++            if (true) { /* DEFECT: the note for every proxy */
+                 /*
+                  * When the answer was here: the voter may look at its channel later than that (voter.c,
+                  * on_deadline). From this note on the voter may vote this answer at a deadline, free the
+--- a/src/proxy/voter.c
++++ b/src/proxy/voter.c
+@@ -361,7 +361,7 @@
+     uint64_t seq = tmr_pack_seq(value);
+     request_t *rq = find_request(seq);
+ 
+-    if (keep_on() && slot >= 0 && slot < TMR_SLOTS) { /* -k only (decision 55) */
++    if (slot >= 0 && slot < TMR_SLOTS) { /* DEFECT: for every proxy */
+         for (int i = 0; i < TMR_WINDOW; i++) {
+             if (taken_early[slot][i] == seq && seq != 0) {
+                 taken_early[slot][i] = 0; /* this answer was taken at a deadline; its pulse has nothing more to say */
+@@ -428,8 +428,8 @@
+     uint64_t now = deadline_now();
+ 
+     deadline_fired();
+-    if (keep_on()) {
+-        take_answers_in_time(); /* -k only (decision 55) */
++    if (true) {
++        take_answers_in_time(); /* DEFECT: for every proxy */
+     }
+     /* Oldest overdue request first, so the log names the request the replica actually stopped at. */
+     for (;;) {
+@@ -645,7 +645,7 @@
+     rq->reply_len = info->dstmsglen < (int64_t)TMR_MAX_REPLY ? (size_t)info->dstmsglen : TMR_MAX_REPLY;
+     rq->handed = 0;
+     rq->released = 0;
+-    if (keep_on()) {
++    if (true) {
+         memset(rq->done_ns, 0, sizeof rq->done_ns); /* -k only: no worker has this request yet, so no lock is needed */
+     }
+     (void)vote_init(&rq->vote, set);

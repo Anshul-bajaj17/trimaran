@@ -1,0 +1,12 @@
+--- a/src/proxy/statusdev.c
++++ b/src/proxy/statusdev.c
+@@ -464,8 +464,7 @@
+      * is to command the group (S27 part 2 checks it).
+      */
+     iofunc_attr_init(&ctl_attr, S_IFREG | 0200, NULL, NULL);
+-    ctl_attr.uid = 0;
+-    ctl_attr.gid = 0;
++    /* DEFECT: the ctl file is left to the proxy's own user, which is the replicas' user too */
+     ctl_attr.mount = &status_mount;
+     snprintf(path, sizeof path, "/dev/tmr/%s/ctl", g.service);
+     if (resmgr_attach(dpp, &rattr, path, _FTYPE_ANY, 0, &connect_funcs, &io_funcs, &ctl_attr) == -1) {

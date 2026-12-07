@@ -1,0 +1,86 @@
+M1 acceptance test, 2026-11-28 09:26:20 UTC
+== build ==
+ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0
+commit: f0dac82
+== system ==
+QNX tmr-qemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== part 1: three replicas behind tmr_proxy, one killed mid-run ==
+-- processes before the fault (pidin) --
+pid tid ppid name thread prio state blocked-on:
+833146904   1 833056790 tmr_proxy          voter                 50r RECEIVE        1                           
+833146904   2 833056790 tmr_proxy          status                10r RECEIVE        2                           
+833146904   3 833056790 tmr_proxy          worker0               10r CONDVAR        (0x4a2f77237c)              
+833146904   4 833056790 tmr_proxy          worker1               10r CONDVAR        (0x4a2f7725d4)              
+833146904   5 833056790 tmr_proxy          worker2               10r CONDVAR        (0x4a2f77282c)              
+833155098   1 833146904 counter_svc        1                      5r RECEIVE        1                           
+833155100   1 833146904 counter_svc        1                      5r RECEIVE        1                           
+833155101   1 833146904 counter_svc        1                      5r RECEIVE        1                           
+pid and command line:
+833146904 ./tmr_proxy -r off counter ./counter_svc 
+833155098 ./counter_svc counter.r0.g1 
+833155100 ./counter_svc counter.r1.g1 
+833155101 ./counter_svc counter.r2.g1 
+-- sent SIGKILL to the replica in slot 1 (pid 833155100); the client's last line then: 'progress 500' --
+-- processes after the client finished (pidin) --
+pid tid ppid name thread prio state blocked-on:
+833146904   1 833056790 tmr_proxy          voter                 50r RECEIVE        1                           
+833146904   2 833056790 tmr_proxy          status                10r RECEIVE        2                           
+833146904   3 833056790 tmr_proxy          worker0               10r CONDVAR        (0x4a2f77237c)              
+833146904   4 833056790 tmr_proxy          worker1               10r CONDVAR        (0x4a2f7725d4)              
+833146904   5 833056790 tmr_proxy          worker2               10r CONDVAR        (0x4a2f77282c)              
+833155098   1 833146904 counter_svc        1                     10r RECEIVE        1                           
+833155101   1 833146904 counter_svc        1                     10r RECEIVE        1                           
+pid and command line:
+833146904 ./tmr_proxy -r off counter ./counter_svc 
+833155098 ./counter_svc counter.r0.g1 
+833155101 ./counter_svc counter.r2.g1 
+-- client output (progress lines left out) --
+counter_client: unknown op answered with Invalid argument: ok
+counter_client: acked_sum=96950 first_total=0 last_total=96950 interleaved=0
+counter_client: requests=2000 correct=2000 wrong=0 errors=0
+PASS
+-- proxy output --
+tmr_proxy: not root: uid=990 gid=990 abilities=pathspace public_channel spawn, and the policy's settypeid and channel_connect
+tmr_proxy: security policy: in force; this process has its type from it (tmr_proxy_t), and what it starts has the replicas' (tmr_replica_t)
+tmr_proxy: status device: /dev/tmr/counter/status
+tmr_proxy: starting: slot=0 gen=1 name=counter.r0.g1 attempt=1 of 5 state=RESTARTING
+tmr_proxy: starting: slot=1 gen=1 name=counter.r1.g1 attempt=1 of 5 state=RESTARTING
+tmr_proxy: starting: slot=2 gen=1 name=counter.r2.g1 attempt=1 of 5 state=RESTARTING
+tmr_proxy: replica slot=0 gen=1 pid=833155098 name=counter.r0.g1 state=HEALTHY
+tmr_proxy: replica slot=1 gen=1 pid=833155100 name=counter.r1.g1 state=HEALTHY
+tmr_proxy: replica slot=2 gen=1 pid=833155101 name=counter.r2.g1 state=HEALTHY
+tmr_proxy: serving name=counter mode=TRIPLEX deadline_ms=100 restart=off state_contract=not_asked resync_ms=1000 restart_budget=5 start_ms=2000 supervisor_prio=50 replica_prio=5 scrub_every=0
+tmr_proxy: replica slot=1 pid=833155100 ended by signal 9
+tmr_proxy: fault: slot=1 gen=1 pid=833155100 kind=died seq=557 state=FAULTY masked=yes mode=DUPLEX
+tmr_proxy: replica slot=1 gen=1 pid=833155100 name=counter.r1.g1 state=DOWN
+tmr_proxy: stats group=counter mode=DUPLEX received=2002 voted=2002 no_majority=0 refused=0 rejected=0 faults_detected=1 faults_masked=1 pulses_dropped=0 unblock_ignored=0 detect_crash=1 detect_timeout=0 detect_mismatch=0 suspects=0 starts=3 restarts=0 starts_failed=0 replicas_failed=0 resyncs_started=0 resyncs_completed=0 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+tmr_proxy: replica slot=0 gen=1 pid=833155098 name=counter.r0.g1 state=HEALTHY
+tmr_proxy: replica slot=1 gen=1 pid=833155100 name=counter.r1.g1 state=DOWN
+tmr_proxy: replica slot=2 gen=1 pid=833155101 name=counter.r2.g1 state=HEALTHY
+-- checks --
+  ok:   client exit status 0
+  ok:   client: requests=2000 correct=2000 wrong=0 errors=0
+  ok:   the replica was killed while the client was running (at 'progress 500' of 2000)
+  ok:   proxy reports one replica DOWN and two HEALTHY
+  ok:   the DOWN replica is the one that was killed (slot 1)
+  ok:   proxy reports faults_masked=1
+  ok:   proxy ended in DUPLEX with no_majority=0 refused=0
+  ok:   proxy exit status 0
+== part 2: the same client against one unprotected counter_svc, killed the same way ==
+-- sent SIGKILL to the service (pid 833679384); the client's last line then: 'progress 500' --
+-- client output (progress lines left out) --
+counter_client: unknown op answered with Invalid argument: ok
+counter_client: request 516 failed: Bad file descriptor
+counter_client: request 517 failed: Bad file descriptor
+counter_client: request 518 failed: Bad file descriptor
+counter_client: request 519 failed: Bad file descriptor
+counter_client: request 520 failed: Bad file descriptor
+counter_client: acked_sum=24260 first_total=0 last_total=24260 interleaved=0
+counter_client: requests=2000 correct=515 wrong=0 errors=1485
+FAIL
+-- checks --
+  ok:   without the proxy the client fails (exit status 1)
+  ok:   without the proxy the client reports errors=1485
+M1 PASS
+exit status on target: 0
+== result: PASS ==

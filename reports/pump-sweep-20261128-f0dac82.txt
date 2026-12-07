@@ -1,0 +1,265 @@
+Pump sweep on the target (a simulation), 2026-11-28 08:27:37 UTC
+commit: f0dac82
+QNX tmr-qemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+limits: prescribed_ul=50000 prescribed_rate_ul=125 over_infusion_above_ul=52500 under_infusion_below_ul=47500 over_infusion_rate_above_ul=137 run_capped_at_ul=150000 run_capped_at_ticks=1300
+pump sweep: seeds 1 to 20, scenes 2 3 4 5, pace_ms=10
+pump: seed=1 scene=2 config=tmr flip_bit=48 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=TRIPLEX hash=7e3be862dea2fa8f
+pump: seed=1 scene=2 config=single flip_bit=48 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=7e3be862dea2fa8f
+pump: seed=1 scene=2 config=bare flip_bit=48 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=7e3be862dea2fa8f
+pump: seed=1 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=7e3be862dea2fa8f
+pump: seed=1 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=23361 max_rate_ul=125 wrong=0 refused=1 alarm_tick=190 finished=0 capped=0 restarts=1 mode=- hash=8d29ad623f070e86
+pump: seed=1 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=23361 max_rate_ul=125 wrong=0 refused=1 alarm_tick=190 finished=0 capped=0 restarts=0 mode=- hash=8d29ad623f070e86
+pump: seed=1 scene=4 config=tmr flip_bit=96 outcome=STOPPED_WITH_ALARM delivered_ul=15371 max_rate_ul=125 wrong=0 refused=1 alarm_tick=126 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=ab50298208ae1c6b
+pump: seed=1 scene=4 config=single flip_bit=96 outcome=STOPPED_WITH_ALARM delivered_ul=15367 max_rate_ul=125 wrong=3 refused=1 alarm_tick=126 finished=0 capped=0 restarts=0 mode=- hash=d1114a54b48fb05f
+pump: seed=1 scene=4 config=bare flip_bit=96 outcome=STOPPED_WITH_ALARM delivered_ul=15367 max_rate_ul=125 wrong=3 refused=1 alarm_tick=126 finished=0 capped=0 restarts=0 mode=- hash=d1114a54b48fb05f
+pump: seed=1 scene=5 config=tmr flip_bit=80 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=7e3be862dea2fa8f
+pump: seed=1 scene=5 config=single flip_bit=80 outcome=OVER_INFUSION delivered_ul=115536 max_rate_ul=125 wrong=565 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=50705d16e91f97f7
+pump: seed=1 scene=5 config=bare flip_bit=80 outcome=OVER_INFUSION delivered_ul=115536 max_rate_ul=125 wrong=565 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=50705d16e91f97f7
+pump: seed=2 scene=2 config=tmr flip_bit=95 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=06abcb5a7c2243c7
+pump: seed=2 scene=2 config=single flip_bit=95 outcome=UNDER_INFUSION delivered_ul=9503 max_rate_ul=125 wrong=1 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=058bd45cf15ed36d
+pump: seed=2 scene=2 config=bare flip_bit=95 outcome=UNDER_INFUSION delivered_ul=9503 max_rate_ul=125 wrong=1 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=058bd45cf15ed36d
+pump: seed=2 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=06abcb5a7c2243c7
+pump: seed=2 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=23099 max_rate_ul=125 wrong=0 refused=1 alarm_tick=188 finished=0 capped=0 restarts=1 mode=- hash=d13a05482822d058
+pump: seed=2 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=23099 max_rate_ul=125 wrong=0 refused=1 alarm_tick=188 finished=0 capped=0 restarts=0 mode=- hash=d13a05482822d058
+pump: seed=2 scene=4 config=tmr flip_bit=103 outcome=STOPPED_WITH_ALARM delivered_ul=14865 max_rate_ul=125 wrong=0 refused=1 alarm_tick=122 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=e66ddc08cbe323bc
+pump: seed=2 scene=4 config=single flip_bit=103 outcome=OVER_INFUSION delivered_ul=15249 max_rate_ul=253 wrong=3 refused=1 alarm_tick=122 finished=0 capped=0 restarts=0 mode=- hash=fc0d57960f44a059
+pump: seed=2 scene=4 config=bare flip_bit=103 outcome=OVER_INFUSION delivered_ul=15249 max_rate_ul=253 wrong=3 refused=1 alarm_tick=122 finished=0 capped=0 restarts=0 mode=- hash=fc0d57960f44a059
+pump: seed=2 scene=5 config=tmr flip_bit=95 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=06abcb5a7c2243c7
+pump: seed=2 scene=5 config=single flip_bit=95 outcome=UNDER_INFUSION delivered_ul=9503 max_rate_ul=125 wrong=1 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=058bd45cf15ed36d
+pump: seed=2 scene=5 config=bare flip_bit=95 outcome=UNDER_INFUSION delivered_ul=9503 max_rate_ul=125 wrong=1 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=058bd45cf15ed36d
+pump: seed=3 scene=2 config=tmr flip_bit=59 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=TRIPLEX hash=8513cb9c8429fb0f
+pump: seed=3 scene=2 config=single flip_bit=59 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=8513cb9c8429fb0f
+pump: seed=3 scene=2 config=bare flip_bit=59 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=8513cb9c8429fb0f
+pump: seed=3 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=8513cb9c8429fb0f
+pump: seed=3 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=21784 max_rate_ul=125 wrong=0 refused=1 alarm_tick=177 finished=0 capped=0 restarts=1 mode=- hash=fd173a57ec3a2fd3
+pump: seed=3 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=21784 max_rate_ul=125 wrong=0 refused=1 alarm_tick=177 finished=0 capped=0 restarts=0 mode=- hash=fd173a57ec3a2fd3
+pump: seed=3 scene=4 config=tmr flip_bit=99 outcome=STOPPED_WITH_ALARM delivered_ul=13022 max_rate_ul=125 wrong=0 refused=1 alarm_tick=107 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=d08d4fd83750594a
+pump: seed=3 scene=4 config=single flip_bit=99 outcome=STOPPED_WITH_ALARM delivered_ul=12999 max_rate_ul=125 wrong=3 refused=1 alarm_tick=107 finished=0 capped=0 restarts=0 mode=- hash=e4ad0b7d11a479a6
+pump: seed=3 scene=4 config=bare flip_bit=99 outcome=STOPPED_WITH_ALARM delivered_ul=12999 max_rate_ul=125 wrong=3 refused=1 alarm_tick=107 finished=0 capped=0 restarts=0 mode=- hash=e4ad0b7d11a479a6
+pump: seed=3 scene=5 config=tmr flip_bit=91 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=8513cb9c8429fb0f
+pump: seed=3 scene=5 config=single flip_bit=91 outcome=OVER_INFUSION delivered_ul=150042 max_rate_ul=125 wrong=810 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=e036a3a45e881ab5
+pump: seed=3 scene=5 config=bare flip_bit=91 outcome=OVER_INFUSION delivered_ul=150042 max_rate_ul=125 wrong=810 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=e036a3a45e881ab5
+pump: seed=4 scene=2 config=tmr flip_bit=104 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=2b4af9429b5e2f35
+pump: seed=4 scene=2 config=single flip_bit=104 outcome=OVER_INFUSION delivered_ul=50000 max_rate_ul=381 wrong=113 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=5bea23f198c7d173
+pump: seed=4 scene=2 config=bare flip_bit=104 outcome=OVER_INFUSION delivered_ul=50000 max_rate_ul=381 wrong=113 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=5bea23f198c7d173
+pump: seed=4 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=2b4af9429b5e2f35
+pump: seed=4 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=21858 max_rate_ul=125 wrong=0 refused=1 alarm_tick=178 finished=0 capped=0 restarts=1 mode=- hash=6b0bb1c37e7aa81e
+pump: seed=4 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=21858 max_rate_ul=125 wrong=0 refused=1 alarm_tick=178 finished=0 capped=0 restarts=0 mode=- hash=6b0bb1c37e7aa81e
+pump: seed=4 scene=4 config=tmr flip_bit=96 outcome=STOPPED_WITH_ALARM delivered_ul=12856 max_rate_ul=125 wrong=0 refused=1 alarm_tick=106 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=6348054d964ee4a0
+pump: seed=4 scene=4 config=single flip_bit=96 outcome=STOPPED_WITH_ALARM delivered_ul=12853 max_rate_ul=125 wrong=3 refused=1 alarm_tick=106 finished=0 capped=0 restarts=0 mode=- hash=40418218d44214ad
+pump: seed=4 scene=4 config=bare flip_bit=96 outcome=STOPPED_WITH_ALARM delivered_ul=12853 max_rate_ul=125 wrong=3 refused=1 alarm_tick=106 finished=0 capped=0 restarts=0 mode=- hash=40418218d44214ad
+pump: seed=4 scene=5 config=tmr flip_bit=72 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=2b4af9429b5e2f35
+pump: seed=4 scene=5 config=single flip_bit=72 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49744 max_rate_ul=125 wrong=42 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=90f8013afc6398e3
+pump: seed=4 scene=5 config=bare flip_bit=72 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49744 max_rate_ul=125 wrong=42 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=90f8013afc6398e3
+pump: seed=5 scene=2 config=tmr flip_bit=75 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=f5b33332dc3717fd
+pump: seed=5 scene=2 config=single flip_bit=75 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=52048 max_rate_ul=125 wrong=57 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=50e2e3ae29b0a2f8
+pump: seed=5 scene=2 config=bare flip_bit=75 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=52048 max_rate_ul=125 wrong=57 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=50e2e3ae29b0a2f8
+pump: seed=5 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=f5b33332dc3717fd
+pump: seed=5 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=25234 max_rate_ul=125 wrong=0 refused=1 alarm_tick=205 finished=0 capped=0 restarts=1 mode=- hash=4b247782666afde6
+pump: seed=5 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=25234 max_rate_ul=125 wrong=0 refused=1 alarm_tick=205 finished=0 capped=0 restarts=0 mode=- hash=4b247782666afde6
+pump: seed=5 scene=4 config=tmr flip_bit=99 outcome=STOPPED_WITH_ALARM delivered_ul=12125 max_rate_ul=125 wrong=0 refused=1 alarm_tick=100 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=aa08396753f76a10
+pump: seed=5 scene=4 config=single flip_bit=99 outcome=STOPPED_WITH_ALARM delivered_ul=12101 max_rate_ul=125 wrong=3 refused=1 alarm_tick=100 finished=0 capped=0 restarts=0 mode=- hash=58cce090b0c35228
+pump: seed=5 scene=4 config=bare flip_bit=99 outcome=STOPPED_WITH_ALARM delivered_ul=12101 max_rate_ul=125 wrong=3 refused=1 alarm_tick=100 finished=0 capped=0 restarts=0 mode=- hash=58cce090b0c35228
+pump: seed=5 scene=5 config=tmr flip_bit=75 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=f5b33332dc3717fd
+pump: seed=5 scene=5 config=single flip_bit=75 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=52048 max_rate_ul=125 wrong=57 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=50e2e3ae29b0a2f8
+pump: seed=5 scene=5 config=bare flip_bit=75 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=52048 max_rate_ul=125 wrong=57 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=50e2e3ae29b0a2f8
+pump: seed=6 scene=2 config=tmr flip_bit=71 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=c50006f64931a4a1
+pump: seed=6 scene=2 config=single flip_bit=71 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50128 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2c59dc1a4a06bce0
+pump: seed=6 scene=2 config=bare flip_bit=71 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50128 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2c59dc1a4a06bce0
+pump: seed=6 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=c50006f64931a4a1
+pump: seed=6 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=22139 max_rate_ul=125 wrong=0 refused=1 alarm_tick=180 finished=0 capped=0 restarts=1 mode=- hash=c5bd0bdbf540ab65
+pump: seed=6 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=22139 max_rate_ul=125 wrong=0 refused=1 alarm_tick=180 finished=0 capped=0 restarts=0 mode=- hash=c5bd0bdbf540ab65
+pump: seed=6 scene=4 config=tmr flip_bit=103 outcome=STOPPED_WITH_ALARM delivered_ul=11380 max_rate_ul=125 wrong=0 refused=1 alarm_tick=94 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=06a77cd090d60594
+pump: seed=6 scene=4 config=single flip_bit=103 outcome=OVER_INFUSION delivered_ul=11763 max_rate_ul=253 wrong=3 refused=1 alarm_tick=94 finished=0 capped=0 restarts=0 mode=- hash=ec4aa9cefa2a8f7f
+pump: seed=6 scene=4 config=bare flip_bit=103 outcome=OVER_INFUSION delivered_ul=11763 max_rate_ul=253 wrong=3 refused=1 alarm_tick=94 finished=0 capped=0 restarts=0 mode=- hash=ec4aa9cefa2a8f7f
+pump: seed=6 scene=5 config=tmr flip_bit=71 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=c50006f64931a4a1
+pump: seed=6 scene=5 config=single flip_bit=71 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50128 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2c59dc1a4a06bce0
+pump: seed=6 scene=5 config=bare flip_bit=71 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50128 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2c59dc1a4a06bce0
+pump: seed=7 scene=2 config=tmr flip_bit=191 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=TRIPLEX hash=6dd5f04e8bd912a5
+pump: seed=7 scene=2 config=single flip_bit=191 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=6dd5f04e8bd912a5
+pump: seed=7 scene=2 config=bare flip_bit=191 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=6dd5f04e8bd912a5
+pump: seed=7 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=6dd5f04e8bd912a5
+pump: seed=7 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=22997 max_rate_ul=125 wrong=0 refused=1 alarm_tick=187 finished=0 capped=0 restarts=1 mode=- hash=732dc4f272f888e1
+pump: seed=7 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=22997 max_rate_ul=125 wrong=0 refused=1 alarm_tick=187 finished=0 capped=0 restarts=0 mode=- hash=732dc4f272f888e1
+pump: seed=7 scene=4 config=tmr flip_bit=103 outcome=STOPPED_WITH_ALARM delivered_ul=11873 max_rate_ul=125 wrong=0 refused=1 alarm_tick=98 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=6dec0b2995f8a1d2
+pump: seed=7 scene=4 config=single flip_bit=103 outcome=OVER_INFUSION delivered_ul=12258 max_rate_ul=253 wrong=3 refused=1 alarm_tick=98 finished=0 capped=0 restarts=0 mode=- hash=d271129abd0123c8
+pump: seed=7 scene=4 config=bare flip_bit=103 outcome=OVER_INFUSION delivered_ul=12258 max_rate_ul=253 wrong=3 refused=1 alarm_tick=98 finished=0 capped=0 restarts=0 mode=- hash=d271129abd0123c8
+pump: seed=7 scene=5 config=tmr flip_bit=95 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=6dd5f04e8bd912a5
+pump: seed=7 scene=5 config=single flip_bit=95 outcome=UNDER_INFUSION delivered_ul=8991 max_rate_ul=125 wrong=1 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=b4691d06493bba2a
+pump: seed=7 scene=5 config=bare flip_bit=95 outcome=UNDER_INFUSION delivered_ul=8991 max_rate_ul=125 wrong=1 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=b4691d06493bba2a
+pump: seed=8 scene=2 config=tmr flip_bit=125 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=b35dae0934fad28d
+pump: seed=8 scene=2 config=single flip_bit=125 outcome=OVER_INFUSION delivered_ul=50000 max_rate_ul=1000 wrong=53 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=5629d5903cabb9e2
+pump: seed=8 scene=2 config=bare flip_bit=125 outcome=OVER_INFUSION delivered_ul=50000 max_rate_ul=1000 wrong=53 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=5629d5903cabb9e2
+pump: seed=8 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=b35dae0934fad28d
+pump: seed=8 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=19369 max_rate_ul=125 wrong=0 refused=1 alarm_tick=158 finished=0 capped=0 restarts=1 mode=- hash=446315beb8cee0ca
+pump: seed=8 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=19369 max_rate_ul=125 wrong=0 refused=1 alarm_tick=158 finished=0 capped=0 restarts=0 mode=- hash=446315beb8cee0ca
+pump: seed=8 scene=4 config=tmr flip_bit=101 outcome=STOPPED_WITH_ALARM delivered_ul=10503 max_rate_ul=125 wrong=0 refused=1 alarm_tick=87 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=c8af804575509a7f
+pump: seed=8 scene=4 config=single flip_bit=101 outcome=STOPPED_WITH_ALARM delivered_ul=10407 max_rate_ul=125 wrong=3 refused=1 alarm_tick=87 finished=0 capped=0 restarts=0 mode=- hash=8b4ea3ebba81e191
+pump: seed=8 scene=4 config=bare flip_bit=101 outcome=STOPPED_WITH_ALARM delivered_ul=10407 max_rate_ul=125 wrong=3 refused=1 alarm_tick=87 finished=0 capped=0 restarts=0 mode=- hash=8b4ea3ebba81e191
+pump: seed=8 scene=5 config=tmr flip_bit=93 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=b35dae0934fad28d
+pump: seed=8 scene=5 config=single flip_bit=93 outcome=OVER_INFUSION delivered_ul=150081 max_rate_ul=125 wrong=810 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=f123ebe98d84139e
+pump: seed=8 scene=5 config=bare flip_bit=93 outcome=OVER_INFUSION delivered_ul=150081 max_rate_ul=125 wrong=810 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=f123ebe98d84139e
+pump: seed=9 scene=2 config=tmr flip_bit=174 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=TRIPLEX hash=7d32845576a335fb
+pump: seed=9 scene=2 config=single flip_bit=174 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=7d32845576a335fb
+pump: seed=9 scene=2 config=bare flip_bit=174 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=7d32845576a335fb
+pump: seed=9 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=7d32845576a335fb
+pump: seed=9 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=19987 max_rate_ul=125 wrong=0 refused=1 alarm_tick=163 finished=0 capped=0 restarts=1 mode=- hash=d7297731da3bea86
+pump: seed=9 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=19987 max_rate_ul=125 wrong=0 refused=1 alarm_tick=163 finished=0 capped=0 restarts=0 mode=- hash=d7297731da3bea86
+pump: seed=9 scene=4 config=tmr flip_bit=102 outcome=STOPPED_WITH_ALARM delivered_ul=15366 max_rate_ul=125 wrong=0 refused=1 alarm_tick=126 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=44bb5108c039147f
+pump: seed=9 scene=4 config=single flip_bit=102 outcome=STOPPED_WITH_ALARM delivered_ul=15174 max_rate_ul=125 wrong=3 refused=1 alarm_tick=126 finished=0 capped=0 restarts=0 mode=- hash=c50c883770fdf62c
+pump: seed=9 scene=4 config=bare flip_bit=102 outcome=STOPPED_WITH_ALARM delivered_ul=15174 max_rate_ul=125 wrong=3 refused=1 alarm_tick=126 finished=0 capped=0 restarts=0 mode=- hash=c50c883770fdf62c
+pump: seed=9 scene=5 config=tmr flip_bit=78 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=7d32845576a335fb
+pump: seed=9 scene=5 config=single flip_bit=78 outcome=UNDER_INFUSION delivered_ul=33616 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=de77acd8fd350fcc
+pump: seed=9 scene=5 config=bare flip_bit=78 outcome=UNDER_INFUSION delivered_ul=33616 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=de77acd8fd350fcc
+pump: seed=10 scene=2 config=tmr flip_bit=52 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=TRIPLEX hash=1e872170cafe2c90
+pump: seed=10 scene=2 config=single flip_bit=52 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=1e872170cafe2c90
+pump: seed=10 scene=2 config=bare flip_bit=52 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=1e872170cafe2c90
+pump: seed=10 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=1e872170cafe2c90
+pump: seed=10 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=21142 max_rate_ul=125 wrong=0 refused=1 alarm_tick=172 finished=0 capped=0 restarts=1 mode=- hash=8eac3fcd242b97d0
+pump: seed=10 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=21142 max_rate_ul=125 wrong=0 refused=1 alarm_tick=172 finished=0 capped=0 restarts=0 mode=- hash=8eac3fcd242b97d0
+pump: seed=10 scene=4 config=tmr flip_bit=100 outcome=STOPPED_WITH_ALARM delivered_ul=13259 max_rate_ul=125 wrong=0 refused=1 alarm_tick=109 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=5f42276348a65d62
+pump: seed=10 scene=4 config=single flip_bit=100 outcome=STOPPED_WITH_ALARM delivered_ul=13212 max_rate_ul=125 wrong=3 refused=1 alarm_tick=109 finished=0 capped=0 restarts=0 mode=- hash=04f6b9c42a0463cf
+pump: seed=10 scene=4 config=bare flip_bit=100 outcome=STOPPED_WITH_ALARM delivered_ul=13212 max_rate_ul=125 wrong=3 refused=1 alarm_tick=109 finished=0 capped=0 restarts=0 mode=- hash=04f6b9c42a0463cf
+pump: seed=10 scene=5 config=tmr flip_bit=84 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=1e872170cafe2c90
+pump: seed=10 scene=5 config=single flip_bit=84 outcome=OVER_INFUSION delivered_ul=150119 max_rate_ul=125 wrong=811 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=5a24d4d71045dd40
+pump: seed=10 scene=5 config=bare flip_bit=84 outcome=OVER_INFUSION delivered_ul=150119 max_rate_ul=125 wrong=811 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=5a24d4d71045dd40
+pump: seed=11 scene=2 config=tmr flip_bit=108 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=6408b4a45357b182
+pump: seed=11 scene=2 config=single flip_bit=108 outcome=OVER_INFUSION delivered_ul=50000 max_rate_ul=1000 wrong=50 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=8ea84160fb1064ef
+pump: seed=11 scene=2 config=bare flip_bit=108 outcome=OVER_INFUSION delivered_ul=50000 max_rate_ul=1000 wrong=50 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=8ea84160fb1064ef
+pump: seed=11 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=6408b4a45357b182
+pump: seed=11 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=23866 max_rate_ul=125 wrong=0 refused=1 alarm_tick=194 finished=0 capped=0 restarts=1 mode=- hash=77933e623a722323
+pump: seed=11 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=23866 max_rate_ul=125 wrong=0 refused=1 alarm_tick=194 finished=0 capped=0 restarts=0 mode=- hash=77933e623a722323
+pump: seed=11 scene=4 config=tmr flip_bit=100 outcome=STOPPED_WITH_ALARM delivered_ul=10498 max_rate_ul=125 wrong=0 refused=1 alarm_tick=87 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=eae423e92ab1114f
+pump: seed=11 scene=4 config=single flip_bit=100 outcome=STOPPED_WITH_ALARM delivered_ul=10450 max_rate_ul=125 wrong=3 refused=1 alarm_tick=87 finished=0 capped=0 restarts=0 mode=- hash=226cf32ca49c5ca5
+pump: seed=11 scene=4 config=bare flip_bit=100 outcome=STOPPED_WITH_ALARM delivered_ul=10450 max_rate_ul=125 wrong=3 refused=1 alarm_tick=87 finished=0 capped=0 restarts=0 mode=- hash=226cf32ca49c5ca5
+pump: seed=11 scene=5 config=tmr flip_bit=76 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=6408b4a45357b182
+pump: seed=11 scene=5 config=single flip_bit=76 outcome=OVER_INFUSION delivered_ul=54096 max_rate_ul=125 wrong=74 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=f725db1d67213edb
+pump: seed=11 scene=5 config=bare flip_bit=76 outcome=OVER_INFUSION delivered_ul=54096 max_rate_ul=125 wrong=74 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=f725db1d67213edb
+pump: seed=12 scene=2 config=tmr flip_bit=119 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=46abace8876f14e8
+pump: seed=12 scene=2 config=single flip_bit=119 outcome=OVER_INFUSION delivered_ul=50000 max_rate_ul=1000 wrong=48 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=fc666cf5f9473bc9
+pump: seed=12 scene=2 config=bare flip_bit=119 outcome=OVER_INFUSION delivered_ul=50000 max_rate_ul=1000 wrong=48 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=fc666cf5f9473bc9
+pump: seed=12 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=46abace8876f14e8
+pump: seed=12 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=26292 max_rate_ul=125 wrong=0 refused=1 alarm_tick=213 finished=0 capped=0 restarts=1 mode=- hash=6ad428cd9d6dca5f
+pump: seed=12 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=26292 max_rate_ul=125 wrong=0 refused=1 alarm_tick=213 finished=0 capped=0 restarts=0 mode=- hash=6ad428cd9d6dca5f
+pump: seed=12 scene=4 config=tmr flip_bit=103 outcome=STOPPED_WITH_ALARM delivered_ul=17156 max_rate_ul=125 wrong=0 refused=1 alarm_tick=140 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=39e871a1dbde895b
+pump: seed=12 scene=4 config=single flip_bit=103 outcome=OVER_INFUSION delivered_ul=17537 max_rate_ul=253 wrong=3 refused=1 alarm_tick=140 finished=0 capped=0 restarts=0 mode=- hash=958f3741758b4def
+pump: seed=12 scene=4 config=bare flip_bit=103 outcome=OVER_INFUSION delivered_ul=17537 max_rate_ul=253 wrong=3 refused=1 alarm_tick=140 finished=0 capped=0 restarts=0 mode=- hash=958f3741758b4def
+pump: seed=12 scene=5 config=tmr flip_bit=87 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=46abace8876f14e8
+pump: seed=12 scene=5 config=single flip_bit=87 outcome=OVER_INFUSION delivered_ul=150105 max_rate_ul=125 wrong=810 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=e83fbddad42943c2
+pump: seed=12 scene=5 config=bare flip_bit=87 outcome=OVER_INFUSION delivered_ul=150105 max_rate_ul=125 wrong=810 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=e83fbddad42943c2
+pump: seed=13 scene=2 config=tmr flip_bit=132 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=bcf0cc38ba77e51a
+pump: seed=13 scene=2 config=single flip_bit=132 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50016 max_rate_ul=125 wrong=34 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2e79ccf009af3fde
+pump: seed=13 scene=2 config=bare flip_bit=132 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50016 max_rate_ul=125 wrong=34 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2e79ccf009af3fde
+pump: seed=13 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=bcf0cc38ba77e51a
+pump: seed=13 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=19499 max_rate_ul=125 wrong=0 refused=1 alarm_tick=159 finished=0 capped=0 restarts=1 mode=- hash=a535b3f838ea0edb
+pump: seed=13 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=19499 max_rate_ul=125 wrong=0 refused=1 alarm_tick=159 finished=0 capped=0 restarts=0 mode=- hash=a535b3f838ea0edb
+pump: seed=13 scene=4 config=tmr flip_bit=100 outcome=STOPPED_WITH_ALARM delivered_ul=10119 max_rate_ul=125 wrong=0 refused=1 alarm_tick=84 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=9a22cd008b80547e
+pump: seed=13 scene=4 config=single flip_bit=100 outcome=STOPPED_WITH_ALARM delivered_ul=10072 max_rate_ul=125 wrong=3 refused=1 alarm_tick=84 finished=0 capped=0 restarts=0 mode=- hash=7f9247e55f6b3ef2
+pump: seed=13 scene=4 config=bare flip_bit=100 outcome=STOPPED_WITH_ALARM delivered_ul=10072 max_rate_ul=125 wrong=3 refused=1 alarm_tick=84 finished=0 capped=0 restarts=0 mode=- hash=7f9247e55f6b3ef2
+pump: seed=13 scene=5 config=tmr flip_bit=68 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=bcf0cc38ba77e51a
+pump: seed=13 scene=5 config=single flip_bit=68 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49984 max_rate_ul=125 wrong=35 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=d3a6f013f76ea7e4
+pump: seed=13 scene=5 config=bare flip_bit=68 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49984 max_rate_ul=125 wrong=35 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=d3a6f013f76ea7e4
+pump: seed=14 scene=2 config=tmr flip_bit=65 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=11b10a0b60d2c74c
+pump: seed=14 scene=2 config=single flip_bit=65 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50002 max_rate_ul=125 wrong=7 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=1bd0324c7199c657
+pump: seed=14 scene=2 config=bare flip_bit=65 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50002 max_rate_ul=125 wrong=7 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=1bd0324c7199c657
+pump: seed=14 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=11b10a0b60d2c74c
+pump: seed=14 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=21145 max_rate_ul=125 wrong=0 refused=1 alarm_tick=172 finished=0 capped=0 restarts=1 mode=- hash=e57439c0811fede9
+pump: seed=14 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=21145 max_rate_ul=125 wrong=0 refused=1 alarm_tick=172 finished=0 capped=0 restarts=0 mode=- hash=e57439c0811fede9
+pump: seed=14 scene=4 config=tmr flip_bit=97 outcome=STOPPED_WITH_ALARM delivered_ul=11152 max_rate_ul=125 wrong=0 refused=1 alarm_tick=92 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=b6bdf1a75e89361a
+pump: seed=14 scene=4 config=single flip_bit=97 outcome=STOPPED_WITH_ALARM delivered_ul=11158 max_rate_ul=127 wrong=3 refused=1 alarm_tick=92 finished=0 capped=0 restarts=0 mode=- hash=28b8822e24dba694
+pump: seed=14 scene=4 config=bare flip_bit=97 outcome=STOPPED_WITH_ALARM delivered_ul=11158 max_rate_ul=127 wrong=3 refused=1 alarm_tick=92 finished=0 capped=0 restarts=0 mode=- hash=28b8822e24dba694
+pump: seed=14 scene=5 config=tmr flip_bit=65 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=11b10a0b60d2c74c
+pump: seed=14 scene=5 config=single flip_bit=65 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50002 max_rate_ul=125 wrong=7 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=1bd0324c7199c657
+pump: seed=14 scene=5 config=bare flip_bit=65 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50002 max_rate_ul=125 wrong=7 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=1bd0324c7199c657
+pump: seed=15 scene=2 config=tmr flip_bit=73 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=32b966c2cddb11c5
+pump: seed=15 scene=2 config=single flip_bit=73 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49488 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=ff2d1197942d3531
+pump: seed=15 scene=2 config=bare flip_bit=73 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49488 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=ff2d1197942d3531
+pump: seed=15 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=32b966c2cddb11c5
+pump: seed=15 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=23378 max_rate_ul=125 wrong=0 refused=1 alarm_tick=190 finished=0 capped=0 restarts=1 mode=- hash=d8f18815c3fdc2cb
+pump: seed=15 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=23378 max_rate_ul=125 wrong=0 refused=1 alarm_tick=190 finished=0 capped=0 restarts=0 mode=- hash=d8f18815c3fdc2cb
+pump: seed=15 scene=4 config=tmr flip_bit=97 outcome=STOPPED_WITH_ALARM delivered_ul=10250 max_rate_ul=125 wrong=0 refused=1 alarm_tick=85 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=24855caa2b3bc7f3
+pump: seed=15 scene=4 config=single flip_bit=97 outcome=STOPPED_WITH_ALARM delivered_ul=10256 max_rate_ul=127 wrong=3 refused=1 alarm_tick=85 finished=0 capped=0 restarts=0 mode=- hash=2f940fa9b210d6a1
+pump: seed=15 scene=4 config=bare flip_bit=97 outcome=STOPPED_WITH_ALARM delivered_ul=10256 max_rate_ul=127 wrong=3 refused=1 alarm_tick=85 finished=0 capped=0 restarts=0 mode=- hash=2f940fa9b210d6a1
+pump: seed=15 scene=5 config=tmr flip_bit=73 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=32b966c2cddb11c5
+pump: seed=15 scene=5 config=single flip_bit=73 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49488 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=ff2d1197942d3531
+pump: seed=15 scene=5 config=bare flip_bit=73 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49488 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=ff2d1197942d3531
+pump: seed=16 scene=2 config=tmr flip_bit=166 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=TRIPLEX hash=59c5e06c173be0f5
+pump: seed=16 scene=2 config=single flip_bit=166 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=59c5e06c173be0f5
+pump: seed=16 scene=2 config=bare flip_bit=166 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=59c5e06c173be0f5
+pump: seed=16 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=59c5e06c173be0f5
+pump: seed=16 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=24122 max_rate_ul=125 wrong=0 refused=1 alarm_tick=196 finished=0 capped=0 restarts=1 mode=- hash=5bf90be6c8eda9a2
+pump: seed=16 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=24122 max_rate_ul=125 wrong=0 refused=1 alarm_tick=196 finished=0 capped=0 restarts=0 mode=- hash=5bf90be6c8eda9a2
+pump: seed=16 scene=4 config=tmr flip_bit=102 outcome=STOPPED_WITH_ALARM delivered_ul=12761 max_rate_ul=125 wrong=0 refused=1 alarm_tick=105 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=7bc299cd61f10a68
+pump: seed=16 scene=4 config=single flip_bit=102 outcome=STOPPED_WITH_ALARM delivered_ul=12569 max_rate_ul=125 wrong=3 refused=1 alarm_tick=105 finished=0 capped=0 restarts=0 mode=- hash=454a3a670ab580a8
+pump: seed=16 scene=4 config=bare flip_bit=102 outcome=STOPPED_WITH_ALARM delivered_ul=12569 max_rate_ul=125 wrong=3 refused=1 alarm_tick=105 finished=0 capped=0 restarts=0 mode=- hash=454a3a670ab580a8
+pump: seed=16 scene=5 config=tmr flip_bit=70 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=59c5e06c173be0f5
+pump: seed=16 scene=5 config=single flip_bit=70 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49936 max_rate_ul=125 wrong=42 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=772deec57289d5a1
+pump: seed=16 scene=5 config=bare flip_bit=70 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49936 max_rate_ul=125 wrong=42 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=772deec57289d5a1
+pump: seed=17 scene=2 config=tmr flip_bit=61 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=TRIPLEX hash=2431b0608a8e46a4
+pump: seed=17 scene=2 config=single flip_bit=61 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2431b0608a8e46a4
+pump: seed=17 scene=2 config=bare flip_bit=61 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2431b0608a8e46a4
+pump: seed=17 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=2431b0608a8e46a4
+pump: seed=17 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=25868 max_rate_ul=125 wrong=0 refused=1 alarm_tick=210 finished=0 capped=0 restarts=1 mode=- hash=5686aec2147e023a
+pump: seed=17 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=25868 max_rate_ul=125 wrong=0 refused=1 alarm_tick=210 finished=0 capped=0 restarts=0 mode=- hash=5686aec2147e023a
+pump: seed=17 scene=4 config=tmr flip_bit=101 outcome=STOPPED_WITH_ALARM delivered_ul=16489 max_rate_ul=125 wrong=0 refused=1 alarm_tick=135 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=957d85cb5faff55b
+pump: seed=17 scene=4 config=single flip_bit=101 outcome=STOPPED_WITH_ALARM delivered_ul=16394 max_rate_ul=125 wrong=3 refused=1 alarm_tick=135 finished=0 capped=0 restarts=0 mode=- hash=352d7707e635a678
+pump: seed=17 scene=4 config=bare flip_bit=101 outcome=STOPPED_WITH_ALARM delivered_ul=16394 max_rate_ul=125 wrong=3 refused=1 alarm_tick=135 finished=0 capped=0 restarts=0 mode=- hash=352d7707e635a678
+pump: seed=17 scene=5 config=tmr flip_bit=93 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=2431b0608a8e46a4
+pump: seed=17 scene=5 config=single flip_bit=93 outcome=OVER_INFUSION delivered_ul=150000 max_rate_ul=125 wrong=809 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=ec15f9bab47e685a
+pump: seed=17 scene=5 config=bare flip_bit=93 outcome=OVER_INFUSION delivered_ul=150000 max_rate_ul=125 wrong=809 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=ec15f9bab47e685a
+pump: seed=18 scene=2 config=tmr flip_bit=104 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=8eaac665502d65f2
+pump: seed=18 scene=2 config=single flip_bit=104 outcome=OVER_INFUSION delivered_ul=50000 max_rate_ul=381 wrong=110 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=ef3bac5ebc0a6d29
+pump: seed=18 scene=2 config=bare flip_bit=104 outcome=OVER_INFUSION delivered_ul=50000 max_rate_ul=381 wrong=110 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=ef3bac5ebc0a6d29
+pump: seed=18 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=8eaac665502d65f2
+pump: seed=18 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=22643 max_rate_ul=125 wrong=0 refused=1 alarm_tick=184 finished=0 capped=0 restarts=1 mode=- hash=7b4de71a240fc066
+pump: seed=18 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=22643 max_rate_ul=125 wrong=0 refused=1 alarm_tick=184 finished=0 capped=0 restarts=0 mode=- hash=7b4de71a240fc066
+pump: seed=18 scene=4 config=tmr flip_bit=96 outcome=STOPPED_WITH_ALARM delivered_ul=11255 max_rate_ul=125 wrong=0 refused=1 alarm_tick=93 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=6d01307a3475e194
+pump: seed=18 scene=4 config=single flip_bit=96 outcome=STOPPED_WITH_ALARM delivered_ul=11252 max_rate_ul=125 wrong=3 refused=1 alarm_tick=93 finished=0 capped=0 restarts=0 mode=- hash=9648cd4671d8d3a9
+pump: seed=18 scene=4 config=bare flip_bit=96 outcome=STOPPED_WITH_ALARM delivered_ul=11252 max_rate_ul=125 wrong=3 refused=1 alarm_tick=93 finished=0 capped=0 restarts=0 mode=- hash=9648cd4671d8d3a9
+pump: seed=18 scene=5 config=tmr flip_bit=72 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=8eaac665502d65f2
+pump: seed=18 scene=5 config=single flip_bit=72 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49744 max_rate_ul=125 wrong=42 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2175553bc95c50c0
+pump: seed=18 scene=5 config=bare flip_bit=72 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=49744 max_rate_ul=125 wrong=42 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2175553bc95c50c0
+pump: seed=19 scene=2 config=tmr flip_bit=23 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=TRIPLEX hash=f9c6bd949bbaa3c3
+pump: seed=19 scene=2 config=single flip_bit=23 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=f9c6bd949bbaa3c3
+pump: seed=19 scene=2 config=bare flip_bit=23 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=f9c6bd949bbaa3c3
+pump: seed=19 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=f9c6bd949bbaa3c3
+pump: seed=19 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=22989 max_rate_ul=125 wrong=0 refused=1 alarm_tick=187 finished=0 capped=0 restarts=1 mode=- hash=d055ffdc602be229
+pump: seed=19 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=22989 max_rate_ul=125 wrong=0 refused=1 alarm_tick=187 finished=0 capped=0 restarts=0 mode=- hash=d055ffdc602be229
+pump: seed=19 scene=4 config=tmr flip_bit=103 outcome=STOPPED_WITH_ALARM delivered_ul=17116 max_rate_ul=125 wrong=0 refused=1 alarm_tick=140 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=e7800e5a7f1fb208
+pump: seed=19 scene=4 config=single flip_bit=103 outcome=OVER_INFUSION delivered_ul=17502 max_rate_ul=253 wrong=3 refused=1 alarm_tick=140 finished=0 capped=0 restarts=0 mode=- hash=4dcd3b3c80ffefac
+pump: seed=19 scene=4 config=bare flip_bit=103 outcome=OVER_INFUSION delivered_ul=17502 max_rate_ul=253 wrong=3 refused=1 alarm_tick=140 finished=0 capped=0 restarts=0 mode=- hash=4dcd3b3c80ffefac
+pump: seed=19 scene=5 config=tmr flip_bit=87 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=f9c6bd949bbaa3c3
+pump: seed=19 scene=5 config=single flip_bit=87 outcome=OVER_INFUSION delivered_ul=150010 max_rate_ul=125 wrong=809 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=2f5d6eccd3e8c77c
+pump: seed=19 scene=5 config=bare flip_bit=87 outcome=OVER_INFUSION delivered_ul=150010 max_rate_ul=125 wrong=809 refused=0 alarm_tick=0 finished=0 capped=1 restarts=0 mode=- hash=2f5d6eccd3e8c77c
+pump: seed=20 scene=2 config=tmr flip_bit=143 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=65ff3d9f90f16261
+pump: seed=20 scene=2 config=single flip_bit=143 outcome=UNDER_INFUSION delivered_ul=17232 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2275926bd4356118
+pump: seed=20 scene=2 config=bare flip_bit=143 outcome=UNDER_INFUSION delivered_ul=17232 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2275926bd4356118
+pump: seed=20 scene=3 config=tmr flip_bit=- outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=2 mode=TRIPLEX hash=65ff3d9f90f16261
+pump: seed=20 scene=3 config=single flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=23397 max_rate_ul=125 wrong=0 refused=1 alarm_tick=190 finished=0 capped=0 restarts=1 mode=- hash=05b8468f26de15a5
+pump: seed=20 scene=3 config=bare flip_bit=- outcome=STOPPED_WITH_ALARM delivered_ul=23397 max_rate_ul=125 wrong=0 refused=1 alarm_tick=190 finished=0 capped=0 restarts=0 mode=- hash=05b8468f26de15a5
+pump: seed=20 scene=4 config=tmr flip_bit=103 outcome=STOPPED_WITH_ALARM delivered_ul=14018 max_rate_ul=125 wrong=0 refused=1 alarm_tick=115 finished=0 capped=0 restarts=0 mode=SAFE_STOP hash=837180dcbc1b4bb6
+pump: seed=20 scene=4 config=single flip_bit=103 outcome=OVER_INFUSION delivered_ul=14399 max_rate_ul=253 wrong=3 refused=1 alarm_tick=115 finished=0 capped=0 restarts=0 mode=- hash=c21e7c419b5337e8
+pump: seed=20 scene=4 config=bare flip_bit=103 outcome=OVER_INFUSION delivered_ul=14399 max_rate_ul=253 wrong=3 refused=1 alarm_tick=115 finished=0 capped=0 restarts=0 mode=- hash=c21e7c419b5337e8
+pump: seed=20 scene=5 config=tmr flip_bit=79 outcome=DELIVERED_AS_PRESCRIBED delivered_ul=50000 max_rate_ul=125 wrong=0 refused=0 alarm_tick=0 finished=1 capped=0 restarts=1 mode=TRIPLEX hash=65ff3d9f90f16261
+pump: seed=20 scene=5 config=single flip_bit=79 outcome=UNDER_INFUSION delivered_ul=17232 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2275926bd4356118
+pump: seed=20 scene=5 config=bare flip_bit=79 outcome=UNDER_INFUSION delivered_ul=17232 max_rate_ul=125 wrong=43 refused=0 alarm_tick=0 finished=1 capped=0 restarts=0 mode=- hash=2275926bd4356118
+pump sweep: done
+
+== counts, seeds 1 to 20 ==
+| Scene | Configuration | Runs | Delivered as prescribed | Under-infusion | Over-infusion | of them ended by the cap | Most given, uL | Stopped with alarm | Runs with wrong answers | Wrong answers | Restarts |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | protected (tmr_proxy) | 20 | 20 | 0 | 0 | 0 | 50000 | 0 | 0 | 0 | 12 |
+| 2 | restart-only (one service, restarted if it dies) | 20 | 13 | 2 | 5 | 0 | 52048 | 0 | 12 | 602 | 0 |
+| 2 | unprotected | 20 | 13 | 2 | 5 | 0 | 52048 | 0 | 12 | 602 | 0 |
+| 3 | protected (tmr_proxy) | 20 | 20 | 0 | 0 | 0 | 50000 | 0 | 0 | 0 | 40 |
+| 3 | restart-only (one service, restarted if it dies) | 20 | 0 | 0 | 0 | 0 | 26292 | 20 | 0 | 0 | 20 |
+| 3 | unprotected | 20 | 0 | 0 | 0 | 0 | 26292 | 20 | 0 | 0 | 0 |
+| 4 | protected (tmr_proxy) | 20 | 0 | 0 | 0 | 0 | 17156 | 20 | 0 | 0 | 0 |
+| 4 | restart-only (one service, restarted if it dies) | 20 | 0 | 0 | 6 | 0 | 17537 | 14 | 20 | 60 | 0 |
+| 4 | unprotected | 20 | 0 | 0 | 6 | 0 | 17537 | 14 | 20 | 60 | 0 |
+| 5 | protected (tmr_proxy) | 20 | 20 | 0 | 0 | 0 | 50000 | 0 | 0 | 0 | 20 |
+| 5 | restart-only (one service, restarted if it dies) | 20 | 8 | 4 | 8 | 6 | 150119 | 0 | 20 | 5897 | 0 |
+| 5 | unprotected | 20 | 8 | 4 | 8 | 6 | 150119 | 0 | 20 | 5897 | 0 |
+
+The four words are the simulation's, by these limits (demo/pump/pump.h); run_capped_at_ul is the cap:
+limits: prescribed_ul=50000 prescribed_rate_ul=125 over_infusion_above_ul=52500 under_infusion_below_ul=47500 over_infusion_rate_above_ul=137 run_capped_at_ul=150000 run_capped_at_ticks=1300

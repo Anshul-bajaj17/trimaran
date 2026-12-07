@@ -1,0 +1,35 @@
+# Build output. Test reports under reports/ are kept on purpose: they are evidence.
+# A run that is not for the record is made with TMR_REPORT_TAG=wip.
+reports/*-wip.*
+build/
+*.o
+*.a
+
+# VM images and mkqnximage output. The image is rebuilt with scripts/vm-create.sh.
+# QNX binaries are not redistributed (PLAN.md section 8).
+*.img
+*.qcow2
+*.vmdk
+*.vdi
+*.iso
+*.ifs
+ifs.bin
+disk-qemu*
+qemu.pid
+qemu.out
+/qnx-vm/
+
+# Installers and the SDP itself.
+*.run
+*.deb
+*.exe
+*.msi
+/qnx800/
+/qnx/
+
+# Core dumps and editor leftovers.
+*.core
+*.swp
+*~
+.vscode/
+__pycache__/

@@ -1,0 +1,57 @@
+demo: seeds=1:1 2:8 3:1 4:1 5:1 (scene:seed) pace_ms=40 late_ms=800 
+limits: soft_landing_max_mmps=2000 hard_landing_max_mmps=5000
+census: flip=scene2 seeds=1..200 runs=200 soft=90 hard=3 crashed=107 wrong_runs=200
+census: flip=any_bit seeds=1..200 runs=200 soft=184 hard=0 crashed=16 wrong_runs=88
+QNX tmr-qemu 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+faultctl: seed=1 scene=1 no faults
+lander_sim: service=guidance.single seed=1 outcome=LANDED ticks=499 touchdown_mmps=766 fuel_permille=582 wrong=0 refused=0 backup_from=0 returns=0 law=guidance hash=63c3c4ec43619df7 landing=SOFT_LANDING
+lander_sim: service=guidance.tmr seed=1 outcome=LANDED ticks=499 touchdown_mmps=766 fuel_permille=582 wrong=0 refused=0 backup_from=0 returns=0 law=guidance hash=63c3c4ec43619df7 landing=SOFT_LANDING
+restarter: restarted guidance.single 0 times
+tmr_proxy: stats group=guidance.tmr mode=TRIPLEX received=499 voted=499 no_majority=0 refused=0 rejected=0 faults_detected=0 faults_masked=0 pulses_dropped=0 unblock_ignored=0 detect_crash=0 detect_timeout=0 detect_mismatch=0 suspects=0 starts=3 restarts=0 starts_failed=0 replicas_failed=0 resyncs_started=0 resyncs_completed=0 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+faultctl: seed=8 scene=2 fault 1 of 1: tick=64 kind=flip slot=0 bit=117
+lander_sim: service=guidance.single seed=8 outcome=CRASHED ticks=155 touchdown_mmps=44912 fuel_permille=999 wrong=92 refused=0 backup_from=0 returns=0 law=guidance hash=7c1145b72868adcf landing=CRASHED
+lander_sim: service=guidance.tmr seed=8 outcome=LANDED ticks=499 touchdown_mmps=770 fuel_permille=582 wrong=0 refused=0 backup_from=0 returns=0 law=guidance hash=4c1d3d33d3926c4b landing=SOFT_LANDING
+restarter: restarted guidance.single 0 times
+tmr_proxy: stats group=guidance.tmr mode=TRIPLEX received=499 voted=499 no_majority=0 refused=0 rejected=0 faults_detected=1 faults_masked=1 pulses_dropped=0 unblock_ignored=0 detect_crash=0 detect_timeout=0 detect_mismatch=1 suspects=0 starts=4 restarts=1 starts_failed=0 replicas_failed=0 resyncs_started=1 resyncs_completed=1 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+guidance_svc: guidance.single fault seed=8 tick=64 kind=flip bit=117
+guidance_svc: guidance.tmr.r0.g1 fault seed=8 tick=64 kind=flip bit=117
+faultctl: seed=1 scene=3 fault 1 of 2: tick=190 kind=crash slot=1
+faultctl: seed=1 scene=3 fault 2 of 2: tick=299 kind=hang slot=2
+lander_sim: service=guidance.single seed=1 outcome=LANDED ticks=381 touchdown_mmps=2954 fuel_permille=671 wrong=108 refused=84 backup_from=190 returns=1 law=backup hash=aa4f425f424197d5 landing=HARD_LANDING
+lander_sim: service=guidance.tmr seed=1 outcome=LANDED ticks=499 touchdown_mmps=766 fuel_permille=582 wrong=0 refused=0 backup_from=0 returns=0 law=guidance hash=63c3c4ec43619df7 landing=SOFT_LANDING
+restarter: restarted guidance.single 1 times
+tmr_proxy: stats group=guidance.tmr mode=TRIPLEX received=499 voted=499 no_majority=0 refused=0 rejected=0 faults_detected=2 faults_masked=2 pulses_dropped=0 unblock_ignored=0 detect_crash=1 detect_timeout=1 detect_mismatch=0 suspects=0 starts=5 restarts=2 starts_failed=0 replicas_failed=0 resyncs_started=2 resyncs_completed=2 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+guidance_svc: guidance.single fault seed=1 tick=190 kind=crash
+guidance_svc: guidance.single fault seed=1 tick=299 kind=hang
+guidance_svc: guidance.tmr.r1.g1 fault seed=1 tick=190 kind=crash
+guidance_svc: guidance.tmr.r2.g1 fault seed=1 tick=299 kind=hang
+faultctl: seed=1 scene=4 fault 1 of 2: tick=123 kind=flip slot=0 bit=112
+faultctl: seed=1 scene=4 fault 2 of 2: tick=126 kind=hang slot=1
+lander_sim: service=guidance.single seed=1 outcome=LANDED ticks=325 touchdown_mmps=2946 fuel_permille=709 wrong=3 refused=200 backup_from=126 returns=0 law=backup hash=871cb4e849381fff landing=HARD_LANDING
+lander_sim: service=guidance.tmr seed=1 outcome=LANDED ticks=325 touchdown_mmps=2928 fuel_permille=709 wrong=0 refused=200 backup_from=126 returns=0 law=backup hash=8f5953c852e555e8 landing=HARD_LANDING
+restarter: restarted guidance.single 0 times
+tmr_proxy: stats group=guidance.tmr mode=SAFE_STOP received=325 voted=125 no_majority=1 refused=199 rejected=0 faults_detected=2 faults_masked=1 pulses_dropped=0 unblock_ignored=0 detect_crash=0 detect_timeout=1 detect_mismatch=1 suspects=0 starts=4 restarts=0 starts_failed=1 replicas_failed=0 resyncs_started=0 resyncs_completed=0 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0
+guidance_svc: guidance.single fault seed=1 tick=123 kind=flip bit=112
+guidance_svc: guidance.single fault seed=1 tick=126 kind=hang
+guidance_svc: guidance.tmr.r0.g1 fault seed=1 tick=123 kind=flip bit=112
+guidance_svc: guidance.tmr.r1.g1 fault seed=1 tick=126 kind=hang
+demo: scene=5 seed=1 no fault is planted in a service; after tick 150 the single service of guidance.single and the proxy of guidance.tmr are killed with SIGKILL by this script; the restarter starts the service again, and the proxy runs under slm, configured to start it again
+demo: scene=5 killed with SIGKILL when the group had decided 151 requests: the service of guidance.single (pid 901263384) and the proxy of guidance.tmr (pid 901275675)
+lander_sim: guidance.single oracle=requests_given in_doubt=1
+lander_sim: service=guidance.single seed=1 outcome=LANDED ticks=491 touchdown_mmps=759 fuel_permille=587 wrong=339 refused=1 backup_from=152 returns=1 law=guidance hash=d411ef01714a3345 landing=SOFT_LANDING
+lander_sim: guidance.tmr oracle=requests_given in_doubt=1
+lander_sim: service=guidance.tmr seed=1 outcome=LANDED ticks=493 touchdown_mmps=755 fuel_permille=586 wrong=0 refused=23 backup_from=152 returns=1 law=guidance hash=f3abf38d5c85a001 landing=SOFT_LANDING
+restarter: restarted guidance.single 1 times
+demo: the proxy of guidance.tmr started 2 times under slm (its log)
+tmr_proxy: keep: start=form
+tmr_proxy: keep: start=read
+tmr_proxy: takeover: survivor slot=0 gen=1 pid=901275676 digest=e62409f579e56f7a
+tmr_proxy: takeover: survivor slot=1 gen=1 pid=901275677 digest=e62409f579e56f7a
+tmr_proxy: takeover: survivor slot=2 gen=1 pid=901275678 digest=e62409f579e56f7a
+tmr_proxy: takeover: verdict=take_over digest=e62409f579e56f7a agree=0,1,2 of survivors=3
+tmr_proxy: takeover: committed phase=SERVING generations 2 2 2
+tmr_proxy: takeover: survivor slot=0 pid=901275676 stopped
+tmr_proxy: takeover: survivor slot=1 pid=901275677 stopped
+tmr_proxy: takeover: survivor slot=2 pid=901275678 stopped
+tmr_proxy: takeover completed: mode=TRIPLEX bytes=16 digest=e62409f579e56f7a starts=1
+tmr_proxy: stats group=guidance.tmr mode=TRIPLEX received=319 voted=319 no_majority=0 refused=0 rejected=0 faults_detected=0 faults_masked=0 pulses_dropped=0 unblock_ignored=0 detect_crash=0 detect_timeout=0 detect_mismatch=0 suspects=0 starts=3 restarts=0 starts_failed=0 replicas_failed=0 resyncs_started=0 resyncs_completed=0 resyncs_aborted=0 snapshot_mismatch=0 detect_scrub=0 scrubs_started=0 scrubs_completed=0 scrubs_aborted=0 scrub_mismatch=0 ctl_accepted=0 ctl_refused=0 operator_restarts=0 group_resets=0

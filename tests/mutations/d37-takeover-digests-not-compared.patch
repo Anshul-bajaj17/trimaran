@@ -1,0 +1,11 @@
+--- a/src/core/takeover.c
++++ b/src/core/takeover.c
+@@ -23,7 +23,7 @@
+             continue;
+         }
+         for (int j = 0; j < TK_SLOTS; j++) {
+-            if (s[j].found && s[j].answered && s[j].digest == s[i].digest) {
++            if (s[j].found && s[j].answered) {
+                 mask |= 1u << j;
+             }
+         }
