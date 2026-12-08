@@ -10,7 +10,7 @@ built with `qcc` and tested on QNX 8.0.0 x86_64 in QEMU.
 
 <img src="viewer/screenshots/lander-scene2-last.png" width="49%" alt="Lander demo, scene 2: after one flipped bit the restart-only lander crashes at 44.9 m/s and the protected lander lands softly at 0.8 m/s"> <img src="viewer/screenshots/pump-scene2-last.png" width="49%" alt="Pump simulation, scene 2: after one flipped bit the restart-only pump runs three times too fast and the protected pump delivers as prescribed">
 
-**Video (2:55):** VIDEO LINK TO BE ADDED
+**Video (2:55):** https://youtu.be/9MpW49ApIkQ
 
 **Three results**, on QNX 8.0 under QEMU, seeds 1 to 200. "Restart-only" is one
 copy of the service, started again by a restarter of this project if it dies.
@@ -66,8 +66,8 @@ It does **not** cover:
   design) would be needed for that, and are not attempted.
 - **The machine.** One CPU set, one memory, one operating system, one power
   supply. A fault there is outside what three replicas on one machine cover.
-- **The proxy itself.** It is a single point of failure. If it is killed, the
-  service is gone, and its replicas keep running without it. A client has to
+- **The proxy itself.** Without `-k`, it is a single point of failure: if it
+  is killed, the service is gone, and its replicas keep running without it. A client has to
   have a fallback of its own; both demo clients do (the lander flies by its
   backup law to a hard landing, the pump stops with its alarm), and test S29
   kills the proxy under each. **A client must have a time limit of its own**
